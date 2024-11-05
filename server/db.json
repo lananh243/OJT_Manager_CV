@@ -1,0 +1,35 @@
+{
+    "user": [
+    {
+        "id": 1,
+        "name": "Trang",
+        "email": "trang@gmail.com",
+        "password": 1234567
+    },
+    {
+        "id": 2,
+        "name": "Huyen",
+        "email": "huyen@gmail.com",
+        "password": 1333567
+    },
+    {
+        "id": 3,
+        "name": "Minh",
+        "email": "minh@gmail.com",
+        "password": 44444444
+    },
+    {
+        "id": 4,
+        "name": "Linh",
+        "email": "linh@gmail.com",
+        "password": 7654321
+    },
+    {
+        "id": 5,
+        "name": "Anh",
+        "email": "anh@gmail.com",
+        "password": 6575778
+    }
+]
+
+}
