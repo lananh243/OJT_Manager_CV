@@ -25,7 +25,7 @@ export default function Register() {
                     </div>
                     <button className="text-white bg-red-500 w-[481px] h-[35px] rounded-[8px]">Đăng nhập</button>
                 </div>
-                <p>Bạn đã có tài khoản? <b className="text-red-500">Đăng kí</b></p>
+                <p>Bạn đã có tài khoản chưa? <b className="text-red-500">Đăng kí </b></p>
             </div>
             <div>
                 <img src="../src/assets/images/IMG.png" alt="" />
