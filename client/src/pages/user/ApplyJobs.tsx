@@ -70,7 +70,7 @@ export default function ApplyJobs() {
         </button>
       </div>
       <div className="flex justify-between mt-[48px] h-[56px] ">
-        <h1 className="text-2xl font-bold">Tất cả việc làm</h1>
+        <h1 className="text-2xl font-bold">Tất cả việc làm cần làm</h1>
         <div className="flex items-center">
           Sắp xếp theo :
           <div className="flex pl-4 items-center gap-6">
