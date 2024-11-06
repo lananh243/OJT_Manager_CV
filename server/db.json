@@ -4,31 +4,37 @@
         "id": 1,
         "name": "Trang",
         "email": "trang@gmail.com",
-        "password": 1234567
+        "password": "1234567",
+        "confimPassword": "1234567"
     },
     {
         "id": 2,
         "name": "Huyen",
         "email": "huyen@gmail.com",
-        "password": 1333567
+        "password": "1333567",
+        "confimPassword": "1333567"
+
     },
     {
         "id": 3,
         "name": "Minh",
         "email": "minh@gmail.com",
-        "password": 44444444
+        "password": "44444444",
+        "confimPassword":"44444444"
     },
     {
         "id": 4,
         "name": "Linh",
         "email": "linh@gmail.com",
-        "password": 7654321
+        "password": "7654321",
+        "confimPassword": "7654321"
     },
     {
         "id": 5,
         "name": "Anh",
         "email": "anh@gmail.com",
-        "password": 6575778
+        "password": "6575778",
+        "confimPassword": "6575778"
     }
 ]
 
