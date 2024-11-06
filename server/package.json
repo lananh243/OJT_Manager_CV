@@ -4,11 +4,13 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start":"json-server --w db.json --port 8080",
-    "server": "json-server --watch db.json --port 3000"
+    "server": "json-server --watch db.json --port 8080"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
 }
