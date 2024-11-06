@@ -1,5 +1,5 @@
 {
-    "user": [
+  "users": [
     {
         "id": 1,
         "name": "Trang",
@@ -35,7 +35,50 @@
         "email": "anh@gmail.com",
         "password": "6575778",
         "confimPassword": "6575778"
+    },
+    {
+      "id": 1,
+      "firstName": "Lan Anh",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "userName": "johndoe",
+      "status": "active",
+      "createAt": "2024-01-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "password": "password123",
+      "avatar": "https://example.com/avatars/johndoe.jpg",
+      "address": "123 Main St, Cityville, Country",
+      "emailVerified": 1,
+      "phone": "01234567890",
+      "role": "admin",
+      "deletedAt": "",
+      "permissionList": [
+        "read",
+        "write",
+        "delete"
+      ]
+    },
+    {
+      "id": 2,
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "userName": "johndoe",
+      "status": "active",
+      "createAt": "2024-01-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "password": "password123",
+      "avatar": "https://example.com/avatars/johndoe.jpg",
+      "address": "123 Main St, Cityville, Country",
+      "emailVerified": 1,
+      "phone": 1234567890,
+      "role": "admin",
+      "deletedAt": "",
+      "permissionList": [
+        "read",
+        "write",
+        "delete"
+      ]
     }
-]
-
+  ]
 }
