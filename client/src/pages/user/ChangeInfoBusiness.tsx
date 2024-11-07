@@ -1,7 +1,5 @@
-import React from "react";
 import Header from "../../components/Header";
-import { UploadOutlined } from "@ant-design/icons";
-import { Button, message, Upload } from "antd";
+import { Upload } from "antd";
 
 export default function ChangeInfoBusiness() {
   return (
