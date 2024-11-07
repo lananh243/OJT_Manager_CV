@@ -79,6 +79,24 @@
         "write",
         "delete"
       ]
+    },
+    {
+      "email": "admin123@gmail.com",
+      "password": "123",
+      "status": "active",
+      "id": 1730882680065,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "createAt": "2024-11-06T08:44:40.065Z",
+      "updateAt": "2024-11-06T08:44:40.066Z",
+      "avatar": "",
+      "address": "",
+      "emailVerified": 0,
+      "phone": "",
+      "role": "admin",
+      "deletedAt": "",
+      "permissionList": []
     }
   ]
 }

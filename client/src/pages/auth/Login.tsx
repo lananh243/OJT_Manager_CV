@@ -1,37 +1,63 @@
 
 import React, { useState } from 'react';
-import { User } from '../../interface/index';
+import { User } from '../../interface/user/user';
 
 export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [errorField, setErrorField] = useState({ email: '', password: '' });
+
+    const validateEmail = (email: string) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
 
     const handleLogin = async () => {
+        setError('');
+        setErrorField({ email: '', password: '' });
+
+        // Kiểm tra các trường trống
+        if (!email) {
+            setErrorField(prev => ({ ...prev, email: 'Email không được để trống' }));
+            return;
+        }
+        if (!validateEmail(email)) {
+            setErrorField(prev => ({ ...prev, email: 'Email không đúng định dạng' }));
+            return;
+        }
+        if (!password) {
+            setErrorField(prev => ({ ...prev, password: 'Mật khẩu không được để trống' }));
+            return;
+        }
+
         try {
-            const response = await fetch('http://localhost:3000/user');
-            const data: User[] = await response.json(); // Xác định kiểu là User[]
-    
-            // Tìm người dùng có email và password khớp
+            const response = await fetch('http://localhost:8080/users');
+            const data: User[] = await response.json();
+
+            // Tìm người dùng có email và mật khẩu khớp
             const user = data.find(
                 (user: User) => user.email === email && user.password === password
             );
-    
+
             if (user) {
-                // Đăng nhập thành công
+                // Kiểm tra status của người dùng
+                if (user.status !== 'active') {
+                    setError('Tài khoản của bạn không hoạt động');
+                    return;
+                }
+
                 alert('Đăng nhập thành công');
                 setError('');
-                // Có thể lưu thông tin vào localStorage hoặc context tại đây
             } else {
-                // Sai thông tin đăng nhập
-                setError('Email hoặc mật khẩu không đúng');
+                // Không tìm thấy người dùng
+                setError('Tài khoản không tồn tại');
             }
         } catch (error) {
             console.error('Lỗi khi gọi API:', error);
             setError('Có lỗi xảy ra, vui lòng thử lại sau');
         }
     };
-    
 
     return (
         <div className="flex gap-[135px] w-[1408px]">
@@ -40,7 +66,7 @@ export default function Login() {
 
                 <div className="border-none w-[481px] h-[468px] flex-col flex gap-6 ml-[120px]">
                     <div>
-                        <img className="relative  bottom-24 w-[138px] h-[32px]" src="../src/assets/images/Logo.png" alt="" />
+                        <img className="relative bottom-24 w-[138px] h-[32px]" src="../src/assets/images/Logo.png" alt="" />
                         <h1 className="font-bold text-[32px]">Đăng Nhập</h1>
                         <p>Cùng phát triển con đường sự nghiệp với Rikkei Jobs</p>
                     </div>
@@ -53,6 +79,7 @@ export default function Login() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
+                        {errorField.email && <p className="text-red-500">{errorField.email}</p>}
                     </div>
                     <div className="flex flex-col">
                         <p>Mật khẩu</p>
@@ -63,6 +90,7 @@ export default function Login() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
+                        {errorField.password && <p className="text-red-500">{errorField.password}</p>}
                     </div>
                     <div className="flex justify-between gap">
                         <div>
