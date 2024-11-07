@@ -64,7 +64,7 @@ export default function AboutUs() {
           <img
             src="../src/assets/images/1 - Banner.png"
             alt="Banner"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover "
           />
         </div>
         {/* Main Content Section */}
@@ -282,9 +282,9 @@ export default function AboutUs() {
               alt=""
             />
           </div>
+      <Footer></Footer>
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 }
