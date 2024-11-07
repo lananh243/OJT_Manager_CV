@@ -8,9 +8,10 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
 
+
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
-  const [locations, setLocations] = useState<string[]>([]);
+  const [uniqueLocations, setUniqueLocations] = useState<string[]>([]);
   const [selectedLocation, setSelectedLocation] = useState<string>("");
   const [searchPosition, setSearchPosition] = useState("");
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
@@ -21,8 +22,8 @@ export default function JobSearch() {
         `http://localhost:8080/jobs?positionEmployee_like=${searchPosition}`
       );
       setAllJob(response.data);
-      const uniqueLocations = Array.from(new Set(response.data.map(item => item.location)));
-      setLocations(uniqueLocations);
+      const locations = Array.from(new Set(response.data.map(item => item.location)));
+      setUniqueLocations(locations);
     } catch (error) {
       console.log(error);
     }
@@ -63,14 +64,14 @@ export default function JobSearch() {
                 className="w-full h-12 pl-10 pr-4 border rounded-md"
                 placeholder="Vị trí ứng tuyển"
               />
-                <img
+              <img
                 src="../src/assets/images/search-normal.svg"
                 alt="icon"
                 className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
               />
             </div>
             <div className="relative w-full md:w-1/4">
-            <img
+              <img
                 src="../src/assets/images/briefcase.svg"
                 alt="icon"
                 className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
@@ -80,7 +81,7 @@ export default function JobSearch() {
               </select>
             </div>
             <div className="relative w-full md:w-1/4">
-            <img
+              <img
                 src="../src/assets/images/location.svg"
                 alt="icon"
                 className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
@@ -92,7 +93,7 @@ export default function JobSearch() {
                 {selectedLocation || "Tất cả các địa điểm"}
               </button>
               {isLocationDropdownOpen && (
-                <div className="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg">
+                <div className="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg max-h-60 overflow-y-auto">
                   <ul>
                     <li
                       className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
@@ -100,7 +101,7 @@ export default function JobSearch() {
                     >
                       Tất cả các địa điểm
                     </li>
-                    {locations.map((location, index) => (
+                    {uniqueLocations.map((location, index) => (
                       <li
                         key={index}
                         className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
@@ -135,8 +136,8 @@ export default function JobSearch() {
               />
             </div>
             <div className="flex gap-2">
-            <img src="../src/assets/images/Row.jpg" alt="" />
-            <img src="../src/assets/images/List.jpg" alt="" />
+              <img src="../src/assets/images/Row.jpg" alt="" />
+              <img src="../src/assets/images/List.jpg" alt="" />
             </div>
           </div>
         </div>
@@ -153,7 +154,7 @@ export default function JobSearch() {
 
         {filteredJobs.length === 0 ? (
           <div className="flex flex-col justify-center items-center mt-14">
-            <img src="/images/Frame.png" alt="No Results" />
+            <img src="../src/assets/images/Frame.png" alt="No Results" />
             <p className="font-bold text-[20px] mt-4">
               Không có kết quả phù hợp với kết quả tìm kiếm của bạn
             </p>
@@ -163,7 +164,7 @@ export default function JobSearch() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredJobs.map((job:any) => (
+            {filteredJobs.map((job: any) => (
               <div key={job.id} className="bg-white rounded-md border p-5">
                 <div className="flex gap-5">
                   <div className="w-36">
@@ -193,7 +194,7 @@ export default function JobSearch() {
                 <div className="flex flex-wrap gap-4 mt-4">
                   <div className="flex items-center">
                     <img
-                      src="/images/money.svg"
+                      src="../src/assets/images/money.svg"
                       alt=""
                       className="w-6 h-6 mr-2"
                     />
@@ -210,11 +211,11 @@ export default function JobSearch() {
                     <p className="text-[#3D3D3D]">{job.location}</p>
                   </div>
                   <div className="flex items-center">
-                  <img
-                        src="../src/assets/images/briefcase.png"
-                        alt=""
-                        className="w-6 h-6 mr-2"
-                      />
+                    <img
+                      src="../src/assets/images/briefcase.png"
+                      alt=""
+                      className="w-6 h-6 mr-2"
+                    />
                     <p className="text-[#3D3D3D]">{job.jobType}</p>
                   </div>
                 </div>
@@ -223,12 +224,12 @@ export default function JobSearch() {
                     Cập nhật {job.createAt} - Còn <b>{job.updateAt}</b> ngày
                     để ứng tuyển
                   </span>
-                  <button className="w-10 h-8 bg-white flex items-center justify-center rounded-md border border-[#DDDDDD] shadow-sm">
-                  <img
-                        src="../src/assets/images/heart.svg"
-                        alt=""
-                        className="w-4 h-4"
-                      />
+                  <button className="w-8 h-8 bg-white flex items-center justify-center rounded-md border border-[#DDDDDD] shadow-sm">
+                    <img
+                      src="../src/assets/images/heart.svg"
+                      alt=""
+                      className="w-4 h-4"
+                    />
                   </button>
                 </div>
               </div>
