@@ -191,7 +191,7 @@ export default function JobList() {
                     className="w-6 h-6"
                   />
                   <p className="text-[#3D3D3D] whitespace-nowrap">
-                    {job.salaryFrom} - {job.salaryTo}
+                    {job.salaryFrom} - {job.salaryTo} man
                   </p>
                 </div>
                 <div className="flex gap-2 items-center">
@@ -271,7 +271,7 @@ export default function JobList() {
                     className="w-6 h-6"
                   />
                   <p className="text-[#3D3D3D] whitespace-nowrap">
-                    {job.salaryFrom} - {job.salaryTo}
+                    {job.salaryFrom} - {job.salaryTo} man
                   </p>
                 </div>
                 <div className="flex gap-2 items-center">
