@@ -3,13 +3,13 @@ import React from 'react'
 export default function Footer() {
   return (
     <>
-      <div className='bg-red-600  '>
-        <div className=' w-[1200px] h-[213px] ml-[120px]  '>
+      <div className='bg-red-600 w-[full] pr-[120px] relative '>
+        <div className=' w-[full] h-[213px] ml-[120px]  '>
           <br /><br />
           <img className='w-[203px] h-[47px] ' src="../src/assets/images/Frame 54.png" alt="" />
           <p className='text-white text-[20px]'>KHƠI DẬY TIỀM LỰC - MỞ LỐI THÀNH CÔNG</p>
           <br />
-          <hr className='w-[1000px]' />
+          <hr className='w-[full]' />
         </div>
         <div className='flex gap-[32px]'>
           <div className='w-[481px] h-[192px] ml-[120px] flex flex-col gap-[16px]'>
@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
         </div>
         <br />
-        <hr className='w-[1000px] ml-[120px]' />
+        <hr className='w-[full] ml-[120px]' />
         <br />
         <div className='flex gap-[32px] ml-[120px]'>
           <div className='w-[379px] h-[128px]'>
