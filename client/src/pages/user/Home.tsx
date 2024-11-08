@@ -483,7 +483,55 @@ export default function Home() {
 
     {/*  */}
 
-    <img className="w-[full]" src="../src/assets/images/4 - con số nổi bật.png" alt="" />
+    {/* <img className="w-[full]" src="../src/assets/images/4 - con số nổi bật.png" alt="" /> */}
+
+
+
+    <div className="relative w-full h-[480px] py-[10px]">
+      {/* Background Image */}
+      <img
+        src="../src/assets/images/Img 1.png"
+        alt=""
+        className="w-full h-full object-cover"
+      />
+
+      {/* Statistics Cards */}
+      <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Single Statistic Card */}
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Số năm kinh nghiệm</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">10+</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Khách hàng quốc tế</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">500+</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Dự án thành công</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">1000+</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Văn phòng và chi nhánh</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">10</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Top công ty Công nghệ Việt Nam</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">Top 3</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-md pt-4 px-6 pb-6 w-full sm:w-[400px] h-[120px] flex flex-col justify-start">
+            <p className="text-lg text-[#505050] font-bold mb-0.5">Tỷ lệ khách hàng hài lòng</p>
+            <p className="text-[48px] text-[#BC2228] font-bold leading-tight">97%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <img className="w-[full]" src="../src/assets/images/5 - đối tác.png" alt="" />
 
 
