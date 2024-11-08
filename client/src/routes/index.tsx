@@ -1,4 +1,3 @@
-import { createBrowserRouter } from "react-router-dom";
 import ApplyJobs from "../pages/user/ApplyJobs";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
