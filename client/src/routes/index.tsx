@@ -7,6 +7,7 @@ import CandidateDetail from "../pages/user/CandidateDetail";
 import JobList from "../pages/user/JobList";
 import InfoBusiness from "../pages/user/InfoBusiness";
 import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
+import JobDetail from "../pages/user/JobDetail";
 
 export const routes = createBrowserRouter([
   { path: "/home-page", element: <ApplyJobs />, children: [{}] },
@@ -17,4 +18,6 @@ export const routes = createBrowserRouter([
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
   { path: "/inforbusiness", element: <InfoBusiness />, children: [{}] },
+  { path: "/apply-job", element: <ApplyJobs /> },
+  { path: "/job-detail/:id", element: <JobDetail /> },
 ]);

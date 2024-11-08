@@ -2,6 +2,8 @@ import axios from "axios";
 import Footer from "../../components/Footer";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { Job } from "../../interface/user/user";
+import Header from "../../components/Header";
+import { useNavigate } from "react-router-dom";
 
 export default function JobList() {
   const [listJob, setListJob] = useState<Job[]>([]); // Cập nhật kiểu nếu cần
@@ -58,8 +60,15 @@ export default function JobList() {
   const handleChangePage = (page: number) => {
     setCurrentPage(page);
   };
+
+  const navigate = useNavigate();
+  const handleDetaiJob = (id: number) => {
+    navigate(`/job-detail/${id}`);
+    window.scrollTo(0, 0);
+  };
   return (
     <div>
+      <Header />
       <div className="w-full h-[340px] m-auto">
         <img
           src="../src/assets/images/1 - Banner copy.png"
@@ -154,7 +163,7 @@ export default function JobList() {
               className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
             >
               <div className="flex gap-5">
-                <div className="w-36">
+                <div className="w-36" onClick={() => handleDetaiJob(job.id)}>
                   <img src={job.thumbnail} alt="" />
                 </div>
                 <div className="w-full">
@@ -234,7 +243,7 @@ export default function JobList() {
               className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
             >
               <div className="flex gap-5">
-                <div className="w-36">
+                <div onClick={() => handleDetaiJob(job.id)} className="w-36">
                   <img src={job.thumbnail} alt="" />
                 </div>
                 <div className="w-full">
