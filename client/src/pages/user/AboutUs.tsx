@@ -219,7 +219,7 @@ export default function AboutUs() {
         
         {/* Timeline items */}
         <div className="flex gap-6 overflow-x-auto pb-8 relative">
-          {milestones.map((milestone, index) => (
+          {milestones.map((milestone) => (
             <div
               key={milestone.year}
               className="flex flex-col items-center flex-shrink-0 w-64"

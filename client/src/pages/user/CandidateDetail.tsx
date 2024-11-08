@@ -1,6 +1,10 @@
+import Footer from "../../components/Footer";
+import Header from "../../components/Header";
+
 export default function CandidateDetail() {
   return (
     <div>
+      <Header />
       <div className="w-[1270px] h-[204px] m-auto mt-[48px]">
         <div className="flex justify-between">
           <div className="flex gap-6">
@@ -600,6 +604,9 @@ export default function CandidateDetail() {
             </div>
           </div>
         </div>
+      </div>
+      <div className="mt-[630px]">
+        <Footer />
       </div>
     </div>
   );
