@@ -8,7 +8,6 @@ import InfoBusiness from "../pages/user/InfoBusiness";
 import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
 import JobDetail from "../pages/user/JobDetail";
 import { createBrowserRouter } from "react-router-dom";
-import Home from "../pages/user/Home";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
