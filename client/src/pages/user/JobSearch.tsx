@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import React, { useEffect, useState } from "react";
 
@@ -6,8 +6,6 @@ import axios from "axios";
 import { Job } from "../../interface/user/JobList";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-
-
 
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
@@ -22,7 +20,9 @@ export default function JobSearch() {
         `http://localhost:8080/jobs?positionEmployee_like=${searchPosition}`
       );
       setAllJob(response.data);
-      const locations = Array.from(new Set(response.data.map(item => item.location)));
+      const locations = Array.from(
+        new Set(response.data.map((item) => item.location))
+      );
       setUniqueLocations(locations);
     } catch (error) {
       console.log(error);
@@ -47,7 +47,7 @@ export default function JobSearch() {
   };
 
   const filteredJobs = selectedLocation
-    ? allJob.filter(job => job.location === selectedLocation)
+    ? allJob.filter((job) => job.location === selectedLocation)
     : allJob;
 
   return (
@@ -143,7 +143,9 @@ export default function JobSearch() {
         </div>
         <p className="text-[16px]">
           Tìm thấy{" "}
-          <span className="text-[#BC2228] font-medium">{filteredJobs.length}</span>{" "}
+          <span className="text-[#BC2228] font-medium">
+            {filteredJobs.length}
+          </span>{" "}
           việc làm phù hợp "
           <span className="text-[#BC2228] font-medium">
             {searchPosition || "Tất cả"}
@@ -171,9 +173,7 @@ export default function JobSearch() {
                     <img src={job.thumbnail} alt="" className="w-full" />
                   </div>
                   <div className="flex-1">
-                    <h2 className="font-semibold text-lg mb-2">
-                      {job.title}
-                    </h2>
+                    <h2 className="font-semibold text-lg mb-2">{job.title}</h2>
                     <button
                       className={`px-3 py-1 text-sm font-medium rounded-full ${
                         job.positionEmployee === "Senior"
@@ -203,11 +203,7 @@ export default function JobSearch() {
                     </p>
                   </div>
                   <div className="flex items-center">
-                    <img
-                      src={job.flagImage}
-                      alt=""
-                      className="w-6 h-6 mr-2"
-                    />
+                    <img src={job.flagImage} alt="" className="w-6 h-6 mr-2" />
                     <p className="text-[#3D3D3D]">{job.location}</p>
                   </div>
                   <div className="flex items-center">
@@ -221,8 +217,8 @@ export default function JobSearch() {
                 </div>
                 <div className="flex justify-between items-center mt-4">
                   <span className="text-[#848484] text-sm">
-                    Cập nhật {job.createAt} - Còn <b>{job.updateAt}</b> ngày
-                    để ứng tuyển
+                    Cập nhật {job.createAt} - Còn <b>{job.updateAt}</b> ngày để
+                    ứng tuyển
                   </span>
                   <button className="w-8 h-8 bg-white flex items-center justify-center rounded-md border border-[#DDDDDD] shadow-sm">
                     <img

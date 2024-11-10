@@ -1,40 +1,44 @@
 {
   "users": [
     {
-        "id": 1,
-        "name": "Trang",
-        "email": "trang@gmail.com",
-        "password": "1234567",
-        "confimPassword": "1234567"
+      "id": 1,
+      "name": "Trang",
+      "email": "trang@gmail.com",
+      "password": "1234567",
+      "confimPassword": "1234567",
+      "gender": "female",
+      "firstName": "Lan anh",
+      "userName": "TrangPia",
+      "phone": "089252455",
+      "createAt": "2004-02-11"
     },
     {
-        "id": 2,
-        "name": "Huyen",
-        "email": "huyen@gmail.com",
-        "password": "1333567",
-        "confimPassword": "1333567"
-
+      "id": 2,
+      "name": "Huyen",
+      "email": "huyen@gmail.com",
+      "password": "1333567",
+      "confimPassword": "1333567"
     },
     {
-        "id": 3,
-        "name": "Minh",
-        "email": "minh@gmail.com",
-        "password": "44444444",
-        "confimPassword":"44444444"
+      "id": 3,
+      "name": "Minh",
+      "email": "minh@gmail.com",
+      "password": "44444444",
+      "confimPassword": "44444444"
     },
     {
-        "id": 4,
-        "name": "Linh",
-        "email": "linh@gmail.com",
-        "password": "7654321",
-        "confimPassword": "7654321"
+      "id": 4,
+      "name": "Linh",
+      "email": "linh@gmail.com",
+      "password": "7654321",
+      "confimPassword": "7654321"
     },
     {
-        "id": 5,
-        "name": "Anh",
-        "email": "anh@gmail.com",
-        "password": "6575778",
-        "confimPassword": "6575778"
+      "id": 5,
+      "name": "Anh",
+      "email": "anh@gmail.com",
+      "password": "6575778",
+      "confimPassword": "6575778"
     },
     {
       "id": 1,
@@ -42,8 +46,9 @@
       "lastName": "Doe",
       "email": "john.doe@example.com",
       "userName": "johndoe",
+      "gender": "female",
       "status": "active",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "11/11/2004",
       "updateAt": "2024-10-01T15:00:00Z",
       "password": "password123",
       "avatar": "https://example.com/avatars/johndoe.jpg",
@@ -64,6 +69,7 @@
       "lastName": "Doe",
       "email": "john.doe@example.com",
       "userName": "johndoe",
+      "gender": "male",
       "status": "active",
       "createAt": "2024-01-01T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
@@ -103,7 +109,9 @@
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": ["Fresher"],
+      "positionEmployee": [
+        "Fresher"
+      ],
       "description": "Develop and maintain software applications",
       "company": "XYZ Corp",
       "location": "Nhật Bản",
@@ -124,7 +132,9 @@
     {
       "id": 2,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -145,7 +155,9 @@
     {
       "id": 3,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -166,7 +178,9 @@
     {
       "id": 4,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật bản",
@@ -184,9 +198,15 @@
       "applyAcount": 2,
       "experion": "2-3 năm"
     },
-    {"id": 5,
+    {
+      "id": 5,
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior",
+        "Middle",
+        "+1"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Hà Nội",
@@ -207,7 +227,9 @@
     {
       "id": 6,
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
@@ -225,69 +247,75 @@
       "applyAcount": 1,
       "experion": "4-5 năm"
     },
-      {
-        "id": 7,
-        "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-        "positionEmployee": ["Fresher"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Nhật Bản",
-        "createAt": "2024-01-01T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Group3-IMG.png",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "applyAcount": 1,
-        "experion": "4-5 năm"
-      },
-      {
-        "id": 8,
-        "title": "Junior/Middle VueJS",
-        "positionEmployee": ["Junior", "Middle"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Hà Nội",
-        "createAt": "2024-01-01T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Goup2-IMG.png",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/VN.svg",
-        "applyAcount": 1,
-        "experion": "4-5 năm"
-      },
-      {
-        "id": 9,
-        "title": "Senior .NET Developer (Rikkei Huế)",
-        "positionEmployee":  ["Senior"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Huế",
-        "createAt": "2024-01-01T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/VN.svg",
-        "applyAcount": 1,
-        "experion": "4-5 năm"
-      }
-    
+    {
+      "id": 7,
+      "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
+      "positionEmployee": [
+        "Fresher"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Nhật Bản",
+      "createAt": "2024-01-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Group3-IMG.png",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/JP.jpg",
+      "applyAcount": 1,
+      "experion": "4-5 năm"
+    },
+    {
+      "id": 8,
+      "title": "Junior/Middle VueJS",
+      "positionEmployee": [
+        "Junior",
+        "Middle"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Hà Nội",
+      "createAt": "2024-01-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Goup2-IMG.png",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/VN.svg",
+      "applyAcount": 1,
+      "experion": "4-5 năm"
+    },
+    {
+      "id": 9,
+      "title": "Senior .NET Developer (Rikkei Huế)",
+      "positionEmployee": [
+        "Senior"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Huế",
+      "createAt": "2024-01-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/VN.svg",
+      "applyAcount": 1,
+      "experion": "4-5 năm"
+    }
   ]
 }

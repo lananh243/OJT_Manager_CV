@@ -5,6 +5,7 @@ import { routes } from "./routes/index.tsx";
 import { RouterProvider } from "react-router-dom";
 
 createRoot(document.getElementById("root")!).render(
+
   <StrictMode>
     <RouterProvider router={routes} />
   </StrictMode>
