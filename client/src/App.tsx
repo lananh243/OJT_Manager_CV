@@ -3,7 +3,6 @@
 // import Login from "./pages/auth/Login";
 // import AboutUs from "./pages/user/AboutUs";
 
-
 export default function App() {
   return <>
 
