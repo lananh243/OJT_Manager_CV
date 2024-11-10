@@ -1,18 +1,86 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { useEffect, useState } from "react";
+import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { Job } from "../../interface/user/user";
 import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ApplyJobs() {
   const [listJob, setListJob] = useState<Job[]>([]);
-  const fetchDataListJob = async () => {
-    const response = await axios.get("http://localhost:8080/jobs");
-    setListJob(response.data);
-  };
+  const [inputValue, setInputValue] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(5);
+  const [totalRecord, setTotalRecord] = useState<number>(0);
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [filterByAddress, setFilterByAddress] = useState("");
+  const [filterByProfession, setFilterByProfession] = useState("");
+  const [sortCreationDate, setSortCreationDate] = useState("");
+  const fetchDataListJob = useCallback(async () => {
+    try {
+      const locationFilter = filterByAddress
+        ? `&location=${filterByAddress}`
+        : "";
+
+      const professionFilter = filterByProfession
+        ? `&profession=${filterByProfession}`
+        : "";
+      const response = await axios.get(
+        `http://localhost:8080/jobs?positionEmployee_like=${searchTerm.trim()}&_page=${currentPage}&_limit=${pageSize}${locationFilter}${professionFilter}&_sort=createAt&_order=${sortCreationDate}`
+      );
+      if (response.headers["x-total-count"]) {
+        const totalRecords = parseInt(response.headers["x-total-count"]);
+        setTotalRecord(totalRecords);
+        setTotalPages(Math.ceil(totalRecords / pageSize));
+      }
+      setListJob(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  }, [
+    searchTerm,
+    currentPage,
+    pageSize,
+    filterByAddress,
+    filterByProfession,
+    sortCreationDate,
+  ]);
   useEffect(() => {
     fetchDataListJob();
-  }, []);
+  }, [fetchDataListJob]);
+
+  const handleSearchValue = (e: ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
+  };
+
+  const handleSearchClick = () => {
+    setSearchTerm(inputValue);
+  };
+
+  // Chuyển tới trang tiếp theo
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage((prev) => prev + 1);
+    }
+  };
+
+  // Quay lại trang trước
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+    }
+  };
+
+  // Chọn vào trang chỉ định
+  const handleChangePage = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const navigate = useNavigate();
+  const handleDetaiJob = (id: number) => {
+    navigate(`/job-detail/${id}`);
+    window.scrollTo(0, 0);
+  };
   return (
     <div>
       <Header />
@@ -32,6 +100,8 @@ export default function ApplyJobs() {
                   type="text"
                   className="w-full h-[48px] pl-10 pr-20 border rounded-md"
                   placeholder="Vị trí ứng tuyển"
+                  value={inputValue}
+                  onChange={handleSearchValue}
                 />
                 <img
                   src="../src/assets/images/Vector.svg"
@@ -55,8 +125,22 @@ export default function ApplyJobs() {
                   name=""
                   id=""
                   className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
+                  onChange={(e) => setFilterByProfession(e.target.value)}
+                  value={filterByProfession}
                 >
                   <option value="">Tất cả các ngành nghề</option>
+                  <option value="Lập trình viên">Lập trình viên</option>
+                  <option value="Quản trị hệ thống">Quản trị hệ thống</option>
+                  <option value="Quản trị cơ sở dữ liệu">
+                    Quản trị cơ sở dữ liệu
+                  </option>
+                  <option value="Kỹ sư mạng">Kỹ sư mạng</option>
+                  <option value="Kỹ sư kiểm thử phần mềm">
+                    Kỹ sư kiểm thử phần mềm
+                  </option>
+                  <option value="Chuyên viên thực tế ảo">
+                    Chuyên viên thực tế ảo
+                  </option>
                 </select>
               </div>
 
@@ -70,13 +154,21 @@ export default function ApplyJobs() {
                   name=""
                   id=""
                   className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
+                  onChange={(e) => setFilterByAddress(e.target.value)}
+                  value={filterByAddress}
                 >
                   <option value="">Tất cả các địa điểm</option>
+                  <option value="Việt Nam">Việt Nam</option>
+                  <option value="Nhật Bản">Nhật Bản</option>
+                  <option value="Mỹ">Mỹ</option>
                 </select>
               </div>
             </div>
 
-            <button className="w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white">
+            <button
+              onClick={handleSearchClick}
+              className="w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white"
+            >
               Tìm kiếm
             </button>
           </div>
@@ -84,18 +176,28 @@ export default function ApplyJobs() {
             <h1 className="text-2xl font-bold">Tất cả việc làm</h1>
             <div className="flex items-center">
               Sắp xếp theo :
-              <div className="flex pl-4 items-center gap-6">
-                <span className=" text-[#BC2228] text-lg">Mới nhất</span>
-                <img
-                  src="../src/assets/images/arrow-down.svg"
-                  className=" w-[20px] h-[20px]"
-                  alt=""
-                />
-              </div>
+              <select
+                name=""
+                id=""
+                className="ml-2"
+                onChange={(e) => setSortCreationDate(e.target.value)}
+                value={sortCreationDate}
+              >
+                <option className=" text-[#BC2228] text-lg" value="asc">
+                  Mới nhất
+                </option>
+                <option className=" text-[#BC2228] text-lg" value="desc">
+                  Cũ nhất
+                </option>
+              </select>
               <div className="flex gap-2 pl-5">
-                <img src="../src/assets/images/Row.jpg" alt="" />
+                <Link to="/apply-job" className="cursor-pointer">
+                  <img src="../src/assets/images/Row.jpg" alt="" />
+                </Link>
 
-                <img src="../src/assets/images/List.jpg" alt="" />
+                <Link to="/list-job" className="cursor-pointer">
+                  <img src="../src/assets/images/List.jpg" alt="" />
+                </Link>
               </div>
             </div>
           </div>
@@ -104,9 +206,15 @@ export default function ApplyJobs() {
           <div className="w-full">
             {listJob.map((job) => {
               return (
-                <div className="flex mt-[22px] border rounded-md justify-between items-center">
+                <div
+                  className="flex mt-[22px] border rounded-md justify-between items-center"
+                  key={job.id}
+                >
                   <div className="h-[160px] pt-[20px] p-4 flex">
-                    <div className="w-[120px] mr-6">
+                    <div
+                      className="w-[120px] mr-6"
+                      onClick={() => handleDetaiJob(job.id)}
+                    >
                       <img
                         src={job.thumbnail}
                         alt=""
@@ -198,29 +306,32 @@ export default function ApplyJobs() {
           </div>
 
           <div className="mt-12 float-end flex">
-            <button className="w-[40px] h-[40px] rounded-full bg-[#F8E9EA] text-[#AB1F24]">
-              1
-            </button>
-            <button className="w-[40px] h-[40px] rounded-full text-[#919191]">
-              2
-            </button>
-            <button className="w-[40px] h-[40px] rounded-full text-[#919191]">
-              3
-            </button>
-            <button className="w-[40px] h-[40px] rounded-full text-[#919191]">
-              ..
-            </button>
-            <button className="w-[40px] h-[40px] rounded-full text-[#919191]">
-              8
-            </button>
-            <button className="w-[40px] h-[40px] rounded-full text-[#919191]">
-              9
-            </button>
+            {Array.from({ length: totalPages }, (_, index) => (
+              <button
+                key={index + 1}
+                onClick={() => handleChangePage(index + 1)}
+                className={`w-[40px] h-[40px] rounded-full ${
+                  index + 1 === currentPage
+                    ? "bg-[#F8E9EA] text-[#AB1F24]"
+                    : "text-[#919191]"
+                }`}
+              >
+                {index + 1}
+              </button>
+            ))}
             <div className="flex gap-3 ml-2">
-              <button className="w-[40px] h-[40px] bg-[#F4F4F4] flex justify-center items-center rounded-full">
+              <button
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+                className="w-[40px] h-[40px] bg-[#F4F4F4] flex justify-center items-center rounded-full"
+              >
                 <img src="../src/assets/images/arrow-left.svg" alt="" />
               </button>
-              <button className="w-[40px] h-[40px] bg-[#F4F4F4] flex justify-center items-center rounded-full">
+              <button
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+                className="w-[40px] h-[40px] bg-[#F4F4F4] flex justify-center items-center rounded-full"
+              >
                 <img src="../src/assets/images/arrow-right.png" alt="" />
               </button>
             </div>
