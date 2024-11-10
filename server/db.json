@@ -62,5 +62,18 @@
       "deletedAt": "",
       "permissionList": []
     }
+  ],
+  "related":[
+    {
+      "id":1,
+    "description":"Công việc tốt",
+    "name":"Lập trình viên"
+    },
+    {
+      "id":1,
+    "description":"Công việc tốt",
+    "name":"Kĩ sư"
+    }
+    
   ]
 }
