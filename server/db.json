@@ -1,6 +1,42 @@
 {
   "users": [
     {
+        "id": 1,
+        "name": "Trang",
+        "email": "trang@gmail.com",
+        "password": "1234567",
+        "confimPassword": "1234567"
+    },
+    {
+        "id": 2,
+        "name": "Huyen",
+        "email": "huyen@gmail.com",
+        "password": "1333567",
+        "confimPassword": "1333567"
+
+    },
+    {
+        "id": 3,
+        "name": "Minh",
+        "email": "minh@gmail.com",
+        "password": "44444444",
+        "confimPassword":"44444444"
+    },
+    {
+        "id": 4,
+        "name": "Linh",
+        "email": "linh@gmail.com",
+        "password": "7654321",
+        "confimPassword": "7654321"
+    },
+    {
+        "id": 5,
+        "name": "Anh",
+        "email": "anh@gmail.com",
+        "password": "6575778",
+        "confimPassword": "6575778"
+    },
+    {
       "id": 1,
       "firstName": "Lan Anh",
       "lastName": "Doe",
@@ -71,7 +107,7 @@
       "description": "Develop and maintain software applications",
       "company": "XYZ Corp",
       "location": "Nhật Bản",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 400,
@@ -83,7 +119,8 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
-      "experion": "1-3 năm"
+      "experion": "1-3 năm",
+      "profession":"Lập trình viên"
     },
     {
       "id": 2,
@@ -92,7 +129,7 @@
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "2024-04-02T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 500,
@@ -104,7 +141,8 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 3,
-      "experion": "1-3 năm"
+      "experion": "1-3 năm",
+      "profession":"Quản trị hệ thống"
     },
     {
       "id": 3,
@@ -113,7 +151,7 @@
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "2024-020-03T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 500,
@@ -125,7 +163,8 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 3,
-      "experion": "1-3 năm"
+      "experion": "1-3 năm",
+      "profession":"Quản trị cơ sở dữ liệu"
     },
     {
       "id": 4,
@@ -134,7 +173,7 @@
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "2024-04-09T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 500,
@@ -146,15 +185,16 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
-      "experion": "2-3 năm"
+      "experion": "2-3 năm",
+      "profession":"Lập trình viên"
     },
     {"id": 5,
       "title": "  Business Analyst (Global Market)",
       "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
-      "location": "Hà Nội",
-      "createAt": "2024-01-01T10:00:00Z",
+      "location": "Việt Nam",
+      "createAt": "2024-07-02T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 15,
@@ -166,7 +206,8 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/VN.svg",
       "applyAcount": 2,
-      "experion": "2-3 năm"
+      "experion": "2-3 năm",
+      "profession":"Quản trị hệ thống"
     },
     {
       "id": 6,
@@ -175,7 +216,7 @@
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
-      "createAt": "2024-01-01T10:00:00Z",
+      "createAt": "2024-23-01T10:00:00Z",
       "updateAt": "2024-10-01T15:00:00Z",
       "jobType": "Toàn thời gian ",
       "salaryFrom": 15,
@@ -187,7 +228,8 @@
       "applyDateEnd": "2024-01-01T10:00:00Z",
       "flagImage": "../src/assets/images/US.svg",
       "applyAcount": 1,
-      "experion": "4-5 năm"
+      "experion": "4-5 năm",
+      "profession":"Kỹ sư mạng"
     },
       {
         "id": 7,
@@ -196,7 +238,7 @@
         "description": "Develop and maintain software applications",
         "company": "ABC Corp",
         "location": "Nhật Bản",
-        "createAt": "2024-01-01T10:00:00Z",
+        "createAt": "2024-14-01T10:00:00Z",
         "updateAt": "2024-10-01T15:00:00Z",
         "jobType": "Toàn thời gian ",
         "salaryFrom": 400,
@@ -208,7 +250,8 @@
         "applyDateEnd": "2024-01-01T10:00:00Z",
         "flagImage": "../src/assets/images/JP.jpg",
         "applyAcount": 1,
-        "experion": "4-5 năm"
+        "experion": "4-5 năm",
+        "profession":"Kỹ sư kiểm thử phần mềm"
       },
       {
         "id": 8,
@@ -216,8 +259,8 @@
         "positionEmployee": ["Junior", "Middle"],
         "description": "Develop and maintain software applications",
         "company": "ABC Corp",
-        "location": "Hà Nội",
-        "createAt": "2024-01-01T10:00:00Z",
+        "location": "Việt Nam",
+        "createAt": "2024-09-12T10:00:00Z",
         "updateAt": "2024-10-01T15:00:00Z",
         "jobType": "Toàn thời gian ",
         "salaryFrom": 400,
@@ -229,7 +272,8 @@
         "applyDateEnd": "2024-01-01T10:00:00Z",
         "flagImage": "../src/assets/images/VN.svg",
         "applyAcount": 1,
-        "experion": "4-5 năm"
+        "experion": "4-5 năm",
+        "profession":"Chuyên viên thực tế ảo"
       },
       {
         "id": 9,
@@ -237,8 +281,8 @@
         "positionEmployee":  ["Senior"],
         "description": "Develop and maintain software applications",
         "company": "ABC Corp",
-        "location": "Huế",
-        "createAt": "2024-01-01T10:00:00Z",
+        "location": "Việt Nam",
+        "createAt": "2024-02-04T10:00:00Z",
         "updateAt": "2024-10-01T15:00:00Z",
         "jobType": "Toàn thời gian ",
         "salaryFrom": 400,
@@ -250,7 +294,8 @@
         "applyDateEnd": "2024-01-01T10:00:00Z",
         "flagImage": "../src/assets/images/VN.svg",
         "applyAcount": 1,
-        "experion": "4-5 năm"
+        "experion": "4-5 năm",
+        "profession":"Quản trị hệ thống"
       }
     
   ]

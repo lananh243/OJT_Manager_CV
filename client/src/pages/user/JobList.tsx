@@ -3,45 +3,63 @@ import Footer from "../../components/Footer";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { Job } from "../../interface/user/user";
 import Header from "../../components/Header";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function JobList() {
   const [listJob, setListJob] = useState<Job[]>([]); // Cập nhật kiểu nếu cần
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [inputValue, setInputValue] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(3);
   const [totalRecord, setTotalRecord] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(0); // Thêm biến này để lưu số trang
+  const [filterByAddress, setFilterByAddress] = useState("");
+  const [filterByProfession, setFilterByProfession] = useState("");
 
+  const [sortCreationDate, setSortCreationDate] = useState("");
   const fetchDataListJob = useCallback(async () => {
     try {
+      const locationFilter = filterByAddress
+        ? `&location=${filterByAddress}`
+        : "";
+
+      const professionFilter = filterByProfession
+        ? `&profession=${filterByProfession}`
+        : "";
       const response = await axios.get(
-        `http://localhost:8080/jobs?title_like=${searchTerm.trim()}&_page=${currentPage}&_limit=${pageSize}`
+        `http://localhost:8080/jobs?positionEmployee_like=${searchTerm.trim()}&_page=${currentPage}&_limit=${pageSize}${locationFilter}${professionFilter}&_sort=createAt&_order=${sortCreationDate}`
       );
 
       if (response.headers["x-total-count"]) {
         const totalRecords = parseInt(response.headers["x-total-count"]);
         setTotalRecord(totalRecords);
-
-        // Tính số trang
-        const totalPages = Math.ceil(totalRecords / pageSize);
-        setTotalPages(totalPages);
+        setTotalPages(Math.ceil(totalRecords / pageSize));
       }
 
       setListJob(response.data);
     } catch (error) {
       console.log(error);
     }
-  }, [searchTerm, currentPage, pageSize]);
+  }, [
+    searchTerm,
+    currentPage,
+    pageSize,
+    filterByAddress,
+    filterByProfession,
+    sortCreationDate,
+  ]);
 
   useEffect(() => {
     fetchDataListJob();
   }, [fetchDataListJob]);
 
   const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value);
+    setInputValue(event.target.value);
   };
 
+  const handleSearchClick = () => {
+    setSearchTerm(inputValue);
+  };
   // Chuyển tới trang tiếp theo
   const handleNextPage = () => {
     if (currentPage < totalPages) {
@@ -66,6 +84,7 @@ export default function JobList() {
     navigate(`/job-detail/${id}`);
     window.scrollTo(0, 0);
   };
+
   return (
     <div>
       <Header />
@@ -84,7 +103,7 @@ export default function JobList() {
                 type="text"
                 className="w-full h-[48px] pl-10 pr-20 border rounded-md"
                 placeholder="Vị trí ứng tuyển"
-                value={searchTerm}
+                value={inputValue}
                 onChange={handleSearchChange}
               />
               <img
@@ -109,8 +128,22 @@ export default function JobList() {
                 name=""
                 id=""
                 className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
+                onChange={(e) => setFilterByProfession(e.target.value)}
+                value={filterByProfession}
               >
                 <option value="">Tất cả các ngành nghề</option>
+                <option value="Lập trình viên">Lập trình viên</option>
+                <option value="Quản trị hệ thống">Quản trị hệ thống</option>
+                <option value="Quản trị cơ sở dữ liệu">
+                  Quản trị cơ sở dữ liệu
+                </option>
+                <option value="Kỹ sư mạng">Kỹ sư mạng</option>
+                <option value="Kỹ sư kiểm thử phần mềm">
+                  Kỹ sư kiểm thử phần mềm
+                </option>
+                <option value="Chuyên viên thực tế ảo">
+                  Chuyên viên thực tế ảo
+                </option>
               </select>
             </div>
 
@@ -124,13 +157,21 @@ export default function JobList() {
                 name=""
                 id=""
                 className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
+                onChange={(e) => setFilterByAddress(e.target.value)}
+                value={filterByAddress}
               >
                 <option value="">Tất cả các địa điểm</option>
+                <option value="Việt Nam">Việt Nam</option>
+                <option value="Nhật Bản">Nhật Bản</option>
+                <option value="Mỹ">Mỹ</option>
               </select>
             </div>
           </div>
 
-          <button className="w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white">
+          <button
+            onClick={handleSearchClick}
+            className="w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white"
+          >
             Tìm kiếm
           </button>
         </div>
@@ -138,18 +179,28 @@ export default function JobList() {
           <h1 className="text-2xl font-bold">Tất cả việc làm</h1>
           <div className="flex items-center">
             Sắp xếp theo :
-            <div className="flex pl-4 items-center gap-6">
-              <span className=" text-[#BC2228] text-lg">Mới nhất</span>
-              <img
-                src="../src/assets/images/arrow-down.svg"
-                className=" w-[20px] h-[20px]"
-                alt=""
-              />
-            </div>
+            <select
+              name=""
+              id=""
+              className="ml-2"
+              onChange={(e) => setSortCreationDate(e.target.value)}
+              value={sortCreationDate}
+            >
+              <option className=" text-[#BC2228] text-lg" value="asc">
+                Mới nhất
+              </option>
+              <option className=" text-[#BC2228] text-lg" value="desc">
+                Cũ nhất
+              </option>
+            </select>
             <div className="flex gap-2 pl-5">
-              <img src="../src/assets/images/Row.jpg" alt="" />
+              <Link to="/apply-job" className="cursor-pointer">
+                <img src="../src/assets/images/Row.jpg" alt="" />
+              </Link>
 
-              <img src="../src/assets/images/List.jpg" alt="" />
+              <Link to="/list-job" className="cursor-pointer">
+                <img src="../src/assets/images/List.jpg" alt="" />
+              </Link>
             </div>
           </div>
         </div>

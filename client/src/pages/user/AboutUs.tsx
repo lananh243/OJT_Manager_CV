@@ -205,48 +205,50 @@ export default function AboutUs() {
               />
             </div>
           </div>
-          <div 
-      className="w-full py-12 px-4 text-white bg-cover bg-center"
-      style={{ backgroundImage: "url('../src/assets/images/Img 1.png')" }}
-    >
-      <h1 className="text-center text-3xl font-bold mb-12">
-        HÀNH TRÌNH 12 NĂM PHÁT TRIỂN
-      </h1>
-      
-      <div className="relative">
-        {/* Timeline line */}
-        <div className="absolute h-1 bg-white/20 top-32 left-0 right-0" />
-        
-        {/* Timeline items */}
-        <div className="flex gap-6 overflow-x-auto pb-8 relative">
-          {milestones.map((milestone) => (
-            <div
-              key={milestone.year}
-              className="flex flex-col items-center flex-shrink-0 w-64"
-            >
-              <div className="relative mb-4">
-                <img
-                  src={milestone.image}
-                  alt={`Milestone ${milestone.year}`}
-                  className="w-[390px] h-[300px] object-cover rounded"
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                  <span className="text-2xl font-bold">{milestone.year}</span>
-                </div>
+          <div
+            className="w-full py-12 px-4 text-white bg-cover bg-center"
+            style={{ backgroundImage: "url('../src/assets/images/Img 1.png')" }}
+          >
+            <h1 className="text-center text-3xl font-bold mb-12">
+              HÀNH TRÌNH 12 NĂM PHÁT TRIỂN
+            </h1>
+
+            <div className="relative">
+              {/* Timeline line */}
+              <div className="absolute h-1 bg-white/20 top-32 left-0 right-0" />
+
+              {/* Timeline items */}
+              <div className="flex gap-6 overflow-x-auto pb-8 relative">
+                {milestones.map((milestone, index) => (
+                  <div
+                    key={milestone.year}
+                    className="flex flex-col items-center flex-shrink-0 w-64"
+                  >
+                    <div className="relative mb-4">
+                      <img
+                        src={milestone.image}
+                        alt={`Milestone ${milestone.year}`}
+                        className="w-[390px] h-[300px] object-cover rounded"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <span className="text-2xl font-bold">
+                          {milestone.year}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="h-8 w-1 bg-white relative">
+                      <div className="absolute -top-1 -left-1.5 w-4 h-4 bg-white rounded-full" />
+                    </div>
+
+                    <p className="text-sm text-center mt-4 whitespace-pre-line">
+                      {milestone.description}
+                    </p>
+                  </div>
+                ))}
               </div>
-              
-              <div className="h-8 w-1 bg-white relative">
-                <div className="absolute -top-1 -left-1.5 w-4 h-4 bg-white rounded-full" />
-              </div>
-              
-              <p className="text-sm text-center mt-4 whitespace-pre-line">
-                {milestone.description}
-              </p>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </div>
           <div>
             <img
               src="../src/assets/images/giatricotloi.png"
