@@ -8,6 +8,10 @@ import InfoBusiness from "../pages/user/InfoBusiness";
 import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
 import JobDetail from "../pages/user/JobDetail";
 import { createBrowserRouter } from "react-router-dom";
+import Home from "../pages/user/Home";
+import AboutUs from "../pages/user/AboutUs";
+import Contact from "../pages/user/Contact";
+import MangerCV from "../pages/user/MangerCV";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -21,4 +25,12 @@ export const routes = createBrowserRouter([
   { path: "/inforbusiness", element: <InfoBusiness />, children: [{}] },
   { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
   { path: "/job-detail/:id", element: <JobDetail /> },
+  { path: '/', element: <Home/>},
+  { path: '/aboutUs', element: <AboutUs/>},
+  { path: '/contact', element: <Contact/>},
+  { path: '/profile', element: <MangerCV/>}
+
+
+
+
 ]);
