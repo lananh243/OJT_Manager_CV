@@ -96,6 +96,7 @@ export default function Register() {
         firstName: "",
         lastName: "",
         userName: "",
+        gender:"",
         createAt: new Date().toISOString(), // Thời gian tạo người dùng
         updateAt: new Date().toISOString(), // Thời gian cập nhật người dùng
         avatar: "", // Đặt avatar mặc định là chuỗi rỗng hoặc URL mặc định

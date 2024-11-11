@@ -4,6 +4,7 @@ export interface User {
     lastName: string,
     email: string,
     userName: string,
+    gender:  string,
     status: 'active',
     createAt: string,
     updateAt: string

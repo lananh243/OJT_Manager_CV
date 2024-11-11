@@ -1,0 +1,167 @@
+import { useNavigate } from "react-router-dom";
+import Footer from "../../components/Footer";
+import Header from "../../components/Header";
+import MenuBusiness from "../../components/MenuBusiness";
+import { useEffect, useState } from "react";
+
+export default function ManageCV() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<{ userName: string; email: string } | null>(
+    null
+  );
+
+  const fetchDataUser = async () => {
+    try {
+      const response = await fetch("http://localhost:8080/users");
+      const data = await response.json();
+      setUser(data[0]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchDataUser();
+  }, []);
+
+  const handleManageCVClick = () => {
+    navigate("/manage-cv");
+  };
+
+  const handlePersonalInfoClick = () => {
+    navigate("/changeinfo");
+  };
+
+  return (
+    <>
+      <Header />
+      <div className="flex gap-[24px]">
+        <div className="w-[320px] h-full border-r border-gray-200 p-8">
+          <div className="flex items-center gap-4 mb-8">
+            <img src="../src/assets/images/Dropdown.png" alt="Profile" />
+            <div>
+              <h1 className="font-bold text-lg">
+                {user?.userName}
+              </h1>
+              <p className="text-gray-500">
+                {user?.email}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center gap-3">
+              <img src="../src/assets/icons/icon1.png" alt="Info" />
+              <h1
+                className="text-gray-900 font-semibold"
+                onClick={handlePersonalInfoClick}
+              >
+                Thông tin cá nhân
+              </h1>
+            </div>
+            <div
+              className="flex items-center gap-3"
+              onClick={handleManageCVClick}
+            >
+              <img src="../src/assets/icons/note-2.png" alt="CV" />
+              <h1 className="text-gray-900 font-semibold">Quản lý CV</h1>
+            </div>
+            <div className="flex items-center gap-3">
+              <img src="../src/assets/icons/award.png" alt="Schedule" />
+              <h1 className="text-gray-900 font-semibold">Quản lý chứng chỉ</h1>
+            </div>
+            <div className="flex items-center gap-3">
+              <img src="../src/assets/icons/icon3.png" alt="Schedule" />
+              <h1 className="text-gray-900 font-semibold">Lịch phỏng vấn</h1>
+            </div>
+            <div className="flex items-center gap-3">
+              <img src="../src/assets/icons/icon4.png" alt="Password" />
+              <h1 className="text-gray-900 font-semibold">Đổi mật khẩu</h1>
+            </div>
+          </div>
+        </div>
+
+        {/* Div hiển thị CVs */}
+        <div className="bg-gray-100 flex flex-col w-full">
+          <div className="flex pt-[32px] px-[24px]">
+            <div>
+              <h1 className="font-bold">CV đã tải lên</h1>
+              <p className="text-gray-500 pt-2">
+                Hãy xem và cập nhật CV mới nhất của bạn.
+              </p>
+            </div>
+            <button className="ml-auto flex items-center gap-2 bg-red-100 w-[149px] h-12 px-4 rounded-lg">
+              <img src="../src/assets/icons/export.png" alt="" />
+              <p className="text-red-700">Tải CV lên</p>
+            </button>
+          </div>
+
+          {/* Nội dung CV */}
+          <div className="flex gap-[26px] px-[24px] mt-[24px] pt-[20px]">
+            {/* Card CV */}
+            {/* CV card 1 */}
+            <CVCard
+              title="[CV] Front-End Developer - Đỗ Phú Quý"
+              updateDate="30-12-2023 16:11 PM"
+              imgSrc="../src/assets/images/CV1.jpg"
+            />
+
+            {/* CV card 2 */}
+            <CVCard
+              title="[CV] Front-End Developer - Đỗ Phú Quý. PDF"
+              updateDate="30-12-2023 16:11 PM"
+              imgSrc="../src/assets/images/CV2.png"
+            />
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </>
+  );
+}
+
+function CVCard({
+  title,
+  updateDate,
+  imgSrc,
+}: {
+  title: string;
+  updateDate: string;
+  imgSrc: string;
+}) {
+  return (
+    <div className="relative w-[299px] h-[210px]">
+      <img src={imgSrc} alt="CV Image" className="w-full rounded-md" />
+      <img
+        src="../src/assets/images/Rectangle 139.png"
+        alt="Overlay"
+        className="absolute top-0 left-0 w-full rounded-md"
+      />
+      <div className="absolute inset-0 flex flex-col justify-end bg-black bg-opacity-40 text-white p-4">
+        <h2 className="text-base font-semibold w-[227px]">{title}</h2>
+        <p className="text-xs font-normal">Cập nhật lần cuối {updateDate}</p>
+        <div className="flex justify-between items-center mt-4">
+          <div className="flex gap-4">
+            <button className="w-[75px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2">
+              <img
+                src="../src/assets/images/eye.svg"
+                alt="Eye Icon"
+                className="w-4 h-4"
+              />
+              <span className="text-xs">Xem CV</span>
+            </button>
+            <button className="w-[85px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2">
+              <span className="text-xs">Tải xuống</span>
+            </button>
+          </div>
+          <button className="h-[24px] w-[24px] rounded-full bg-[#abaaaa] flex justify-center items-center">
+            <img
+              src="../src/assets/images/trash.svg"
+              alt="Trash Icon"
+              className="w-[12px] h-[12px]"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
