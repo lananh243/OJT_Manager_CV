@@ -16,10 +16,7 @@ export default function MenuBusiness() {
           <hr />
           <div className="border-none w-[338px] h-[392px] pt-[24px]">
             <div className="flex gap-[12px]">
-              <Link
-                to="/"
-                className="flex gap-[12px] items-center "
-              >
+              <Link to="/changeinfo " className="flex gap-[12px] items-center ">
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon1.png"
@@ -33,7 +30,7 @@ export default function MenuBusiness() {
             <br></br>
             <br />
             <div className="flex gap-[12px]">
-              <Link to="/managerCV" className="flex gap-[12px] items-center ">
+              <Link to="/manage-cv" className="flex gap-[12px] items-center ">
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon2.png"
@@ -81,25 +78,10 @@ export default function MenuBusiness() {
             </div>
             <br></br>
             <br></br>
-            <div className="flex gap-[12px]">
-            <Link
-                to="/homepagebusiness"
-                className="flex gap-[12px] items-center "
-              >
-                <img
-                  className="w-[20px] h-[20px]"
-                  src="../src/assets/icons/icon4.png"
-                  alt="Icon 1"
-                />
-                <h1 className="text-gray-900 font-semibold text-[16px]">
-                Quản lý doanh nghiệp
-                </h1>
-              </Link>
-            </div>
-            <br></br>
+
             <br></br>
             <div className="flex gap-[12px]">
-            <Link
+              <Link
                 to="/changepassbusiness"
                 className="flex gap-[12px] items-center "
               >
@@ -109,7 +91,7 @@ export default function MenuBusiness() {
                   alt="Icon 1"
                 />
                 <h1 className="text-gray-900 font-semibold text-[16px]">
-                Đổi mật khẩu
+                  Đổi mật khẩu
                 </h1>
               </Link>
             </div>
