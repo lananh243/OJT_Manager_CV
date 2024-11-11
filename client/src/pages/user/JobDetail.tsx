@@ -1,8 +1,29 @@
-import React from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { getAllJob, getDetailJob } from "../../services/job.service";
 
 export default function JobDetail() {
+  const { id } = useParams();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (id) {
+      dispatch(getDetailJob(Number(id)));
+    }
+  }, [dispatch, id]);
+
+  useEffect(() => {
+    dispatch(getAllJob());
+  }, [dispatch]);
+
+  const jobDetail = useSelector((state: any) => state.job.jobDetail);
+  console.log(jobDetail);
+  if (!jobDetail) {
+    return <p>Loading...</p>;
+  }
   return (
     <div>
       <Header />
@@ -73,7 +94,7 @@ export default function JobDetail() {
             <img src="../src/assets/images/Vector-right.svg" alt="" />
           </div>
           <h2 className="text-xl text-gray-900 font-semibold">
-            Sales IT làm việc tại Tokyo - Nagoya - Osaka
+            {jobDetail.title}
           </h2>
         </div>
         <div className="flex gap-6 ">
@@ -82,18 +103,34 @@ export default function JobDetail() {
               <div className="flex justify-between">
                 <div className="flex items-center gap-6">
                   <div>
-                    <img
-                      src="../src/assets/images/Group1-IMG copy.jpg"
-                      alt=""
-                    />
+                    <img src={jobDetail.thumbnail} alt="" />
                   </div>
                   <div className=" h-[120px]">
                     <h1 className="text-lg font-bold mt-2">
-                      Software Engineer
+                      {jobDetail.title}
                     </h1>
-                    <button className="[w-64px] h-[26px] bg-slate-200 mt-3">
-                      Semior
-                    </button>
+                    <div className="flex flex-wrap gap-2">
+                      {jobDetail.positionEmployee.map(
+                        (position: any, index: number) => (
+                          <button
+                            key={index}
+                            className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                              position === "Senior"
+                                ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                                : position === "Fresher"
+                                ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                                : position === "Junior"
+                                ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                                : position === "Middle"
+                                ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                                : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                            }`}
+                          >
+                            {position}
+                          </button>
+                        )
+                      )}
+                    </div>
                     <div className="flex gap-3">
                       <img
                         src="../src/assets/images/clock.svg"
@@ -163,7 +200,7 @@ export default function JobDetail() {
                       <div>
                         <p className="text-[3D3D3D] text-sm">Mức lương</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          400 - 600 man
+                          {jobDetail.salaryFrom} - {jobDetail.salaryTo} man
                         </p>
                       </div>
                     </div>
@@ -184,7 +221,7 @@ export default function JobDetail() {
                           Hình thức làm việc
                         </p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          Toàn thời gian
+                          {jobDetail.jobType}
                         </p>
                       </div>
                     </div>
@@ -201,11 +238,9 @@ export default function JobDetail() {
                       </button>
 
                       <div>
-                        <p className="text-[3D3D3D] text-sm">
-                          Hình thức làm việc
-                        </p>
+                        <p className="text-[3D3D3D] text-sm">Giới tính</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          Toàn thời gian
+                          Không yêu cầu
                         </p>
                       </div>
                     </div>
@@ -264,7 +299,7 @@ export default function JobDetail() {
                       <div>
                         <p className="text-[3D3D3D] text-sm">Kinh nghiệm</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          1 - 3 năm
+                          {jobDetail.experion}
                         </p>
                       </div>
                     </div>

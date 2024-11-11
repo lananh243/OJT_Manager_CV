@@ -14,6 +14,7 @@ import JobSearch from "../pages/user/JobSearch";
 import ManageCV from "../pages/user/ManageCV";
 
 export const routes = createBrowserRouter([
+  { path: "/", element: <Home /> },
   { path: "/home-page", element: <ApplyJobs />, children: [{}] },
   { path: "/login", element: <Login />, children: [{}] },
   { path: "/register", element: <Register />, children: [{}] },
@@ -22,7 +23,7 @@ export const routes = createBrowserRouter([
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
   { path: "/inforbusiness", element: <InfoBusiness />, children: [{}] },
-  { path: "/apply-job", element: <ApplyJobs /> },
+  { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
   { path: "/job-detail/:id", element: <JobDetail /> },
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },

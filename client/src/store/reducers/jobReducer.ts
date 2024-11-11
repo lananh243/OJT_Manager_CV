@@ -1,21 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { Job } from "../../interface/user/user";
-import { getAllJob } from "../../services/job.service";
+import { getAllJob, getDetailJob } from "../../services/job.service";
 
 const jobState: Job[] = [];
 
-const jobReducer = createSlice({
+const jobSlice = createSlice({
     name: "job",
     initialState: {
-        jobs: jobState
+        jobs: jobState,
+        jobDetail: null
     },
     reducers: {},
-    extraReducers(builder) {
-        builder
-            .addCase(getAllJob.fulfilled, (state, action) => {
-                state.jobs = action.payload
+    extraReducers: (builder) => {
+        builder.addCase(getAllJob.fulfilled, (state, action) => {
+            state.jobs = action.payload;
+        })
+            .addCase(getDetailJob.fulfilled, (state, action) => {
+                state.jobDetail = action.payload
             })
-    },
-})
 
-export default jobReducer.reducer
+    },
+});
+
+export default jobSlice.reducer; 
