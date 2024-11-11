@@ -12,6 +12,9 @@ import AboutUs from "../pages/user/AboutUs";
 import Contact from "../pages/user/Contact";
 import JobSearch from "../pages/user/JobSearch";
 import ManageCV from "../pages/user/ManageCV";
+import AdminHome from "../pages/admin/AdminHome";
+import Home from "../pages/user/Home";
+import User from "../pages/admin/User";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -28,6 +31,7 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path:"/manage-cv" ,element:<ManageCV/> ,children:[{}]}
-
+  { path:"/manage-cv" ,element:<ManageCV/> ,children:[{}]},
+  { path:"/admin" ,element:<AdminHome/> ,children:[{}]},
+  { path:"/admin/user" ,element:<User/> ,children:[{}]}
 ]);

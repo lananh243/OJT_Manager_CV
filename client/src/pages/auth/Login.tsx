@@ -47,7 +47,7 @@ export default function Login() {
                     return;
                 }
 
-                alert('Đăng nhập thành công');
+                // alert('Đăng nhập thành công');
                 setError('');
             } else {
                 // Không tìm thấy người dùng
