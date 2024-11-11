@@ -105,7 +105,7 @@
       "permissionList": []
     }
   ],
-  "related":[
+  "related": [
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
@@ -128,7 +128,7 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
       "experion": "1-3 năm",
-      "profession":"Lập trình viên"
+      "profession": "Lập trình viên"
     },
     {
       "id": 2,
@@ -152,7 +152,7 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 3,
       "experion": "1-3 năm",
-      "profession":"Quản trị hệ thống"
+      "profession": "Quản trị hệ thống"
     },
     {
       "id": 3,
@@ -176,7 +176,7 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 3,
       "experion": "1-3 năm",
-      "profession":"Quản trị cơ sở dữ liệu"
+      "profession": "Quản trị cơ sở dữ liệu"
     },
     {
       "id": 4,
@@ -200,7 +200,7 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
       "experion": "2-3 năm",
-      "profession":"Lập trình viên"
+      "profession": "Lập trình viên"
     },
     {
       "id": 5,
@@ -227,7 +227,7 @@
       "flagImage": "../src/assets/images/VN.svg",
       "applyAcount": 2,
       "experion": "2-3 năm",
-      "profession":"Quản trị hệ thống"
+      "profession": "Quản trị hệ thống"
     },
     {
       "id": 6,
@@ -251,74 +251,112 @@
       "flagImage": "../src/assets/images/US.svg",
       "applyAcount": 1,
       "experion": "4-5 năm",
-      "profession":"Kỹ sư mạng"
+      "profession": "Kỹ sư mạng"
     },
-      {
-        "id": 7,
-        "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-        "positionEmployee": ["Fresher"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Nhật Bản",
-        "createAt": "2024-14-01T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Group3-IMG.png",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "applyAcount": 1,
-        "experion": "4-5 năm",
-        "profession":"Kỹ sư kiểm thử phần mềm"
-      },
-      {
-        "id": 8,
-        "title": "Junior/Middle VueJS",
-        "positionEmployee": ["Junior", "Middle"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Việt Nam",
-        "createAt": "2024-09-12T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Goup2-IMG.png",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/VN.svg",
-        "applyAcount": 1,
-        "experion": "4-5 năm",
-        "profession":"Chuyên viên thực tế ảo"
-      },
-      {
-        "id": 9,
-        "title": "Senior .NET Developer (Rikkei Huế)",
-        "positionEmployee":  ["Senior"],
-        "description": "Develop and maintain software applications",
-        "company": "ABC Corp",
-        "location": "Việt Nam",
-        "createAt": "2024-02-04T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 500,
-        "companyUrl": "https://www.xyzcorp.com",
-        "status": "active",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "applyDateStart": "2024-01-01T10",
-        "applyDateEnd": "2024-01-01T10:00:00Z",
-        "flagImage": "../src/assets/images/VN.svg",
-        "applyAcount": 1,
-        "experion": "4-5 năm",
-        "profession":"Quản trị hệ thống"
-      }
-    
+    {
+      "id": 7,
+      "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
+      "positionEmployee": [
+        "Fresher"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Nhật Bản",
+      "createAt": "2024-14-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Group3-IMG.png",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/JP.jpg",
+      "applyAcount": 1,
+      "experion": "4-5 năm",
+      "profession": "Kỹ sư kiểm thử phần mềm"
+    },
+    {
+      "id": 8,
+      "title": "Junior/Middle VueJS",
+      "positionEmployee": [
+        "Junior",
+        "Middle"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Việt Nam",
+      "createAt": "2024-09-12T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Goup2-IMG.png",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/VN.svg",
+      "applyAcount": 1,
+      "experion": "4-5 năm",
+      "profession": "Chuyên viên thực tế ảo"
+    },
+    {
+      "id": 9,
+      "title": "Senior .NET Developer (Rikkei Huế)",
+      "positionEmployee": [
+        "Senior"
+      ],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Việt Nam",
+      "createAt": "2024-02-04T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/VN.svg",
+      "applyAcount": 1,
+      "experion": "4-5 năm",
+      "profession": "Quản trị hệ thống"
+    }
+  ],
+  "companies": [
+    {
+      "id": 1,
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
+    },
+    {
+      "id": 2,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 3,
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
+    },
+    {
+      "id": 4,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 5,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "name": "Rikkei Academy",
+      "status": "Pending",
+      "id": 6
+    }
   ]
 }

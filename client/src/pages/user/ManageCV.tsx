@@ -3,12 +3,58 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import MenuBusiness from "../../components/MenuBusiness";
 import { useEffect, useState } from "react";
+import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
+import { storage } from "../../config/firebase";
 
 export default function ManageCV() {
   const navigate = useNavigate();
+  const [progress, setProgress] = useState<number>(0);
+  const [cvList, setCvList] = useState<
+    { title: string; imgSrc: string; updateDate: string }[]
+  >([]);
   const [user, setUser] = useState<{ userName: string; email: string } | null>(
     null
   );
+
+  // Lưu danh sách CV vào localStorage
+  const saveCvListToLocalStorage = (cvList: any) => {
+    localStorage.setItem("cvList", JSON.stringify(cvList));
+  };
+
+  const handleUpload = (file: File) => {
+    if (!file) {
+      alert("Please choose a file first!");
+    } else {
+      const storageRef = ref(storage, `images/${file.name}`);
+      const uploadTask = uploadBytesResumable(storageRef, file);
+
+      uploadTask.on(
+        "state_changed",
+        (snapshot) => {
+          const progress =
+            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+          setProgress(progress);
+        },
+        (error) => {
+          console.error(error);
+        },
+        () => {
+          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+            const newCv = {
+              title: `[CV] ${file.name}`,
+              imgSrc: downloadURL,
+              updateDate: new Date().toLocaleString("vi-VN"),
+            };
+            setCvList((prev) => {
+              const updatedCvList = [...prev, newCv];
+              saveCvListToLocalStorage(updatedCvList); // Lưu vào localStorage
+              return updatedCvList;
+            });
+          });
+        }
+      );
+    }
+  };
 
   const fetchDataUser = async () => {
     try {
@@ -22,6 +68,12 @@ export default function ManageCV() {
 
   useEffect(() => {
     fetchDataUser();
+
+    // Lấy danh sách CV từ localStorage
+    const storedCvList = localStorage.getItem("cvList");
+    if (storedCvList) {
+      setCvList(JSON.parse(storedCvList));
+    }
   }, []);
 
   const handleManageCVClick = () => {
@@ -36,30 +88,26 @@ export default function ManageCV() {
     <>
       <Header />
       <div className="flex gap-[24px]">
-        <div className="w-[320px] h-full border-r border-gray-200 p-8">
+        <div className="w-full lg:w-[320px] h-full border-b lg:border-r border-gray-200 p-4 lg:p-8">
           <div className="flex items-center gap-4 mb-8">
             <img src="../src/assets/images/Dropdown.png" alt="Profile" />
             <div>
-              <h1 className="font-bold text-lg">
-                {user?.userName}
-              </h1>
-              <p className="text-gray-500">
-                {user?.email}
-              </p>
+              <h1 className="font-bold text-lg">{user?.userName}</h1>
+              <p className="text-gray-500">{user?.email}</p>
             </div>
           </div>
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-3">
               <img src="../src/assets/icons/icon1.png" alt="Info" />
               <h1
-                className="text-gray-900 font-semibold"
+                className="text-gray-900 font-semibold cursor-pointer"
                 onClick={handlePersonalInfoClick}
               >
                 Thông tin cá nhân
               </h1>
             </div>
             <div
-              className="flex items-center gap-3"
+              className="flex items-center gap-3 cursor-pointer"
               onClick={handleManageCVClick}
             >
               <img src="../src/assets/icons/note-2.png" alt="CV" />
@@ -89,31 +137,36 @@ export default function ManageCV() {
                 Hãy xem và cập nhật CV mới nhất của bạn.
               </p>
             </div>
-            <button className="ml-auto flex items-center gap-2 bg-red-100 w-[149px] h-12 px-4 rounded-lg">
+            <label className="ml-auto flex items-center gap-2 bg-red-100 w-[149px] h-12 px-4 rounded-lg cursor-pointer">
+              <input
+                type="file"
+                onChange={(e) =>
+                  e.target.files && handleUpload(e.target.files[0])
+                }
+                className="hidden"
+              />
               <img src="../src/assets/icons/export.png" alt="" />
               <p className="text-red-700">Tải CV lên</p>
-            </button>
+            </label>
           </div>
 
           {/* Nội dung CV */}
           <div className="flex gap-[26px] px-[24px] mt-[24px] pt-[20px]">
-            {/* Card CV */}
-            {/* CV card 1 */}
-            <CVCard
-              title="[CV] Front-End Developer - Đỗ Phú Quý"
-              updateDate="30-12-2023 16:11 PM"
-              imgSrc="../src/assets/images/CV1.jpg"
-            />
-
-            {/* CV card 2 */}
-            <CVCard
-              title="[CV] Front-End Developer - Đỗ Phú Quý. PDF"
-              updateDate="30-12-2023 16:11 PM"
-              imgSrc="../src/assets/images/CV2.png"
-            />
+            {cvList.map((cv, index) => (
+              <CVCard
+                key={index}
+                title={cv.title}
+                updateDate={cv.updateDate}
+                imgSrc={cv.imgSrc}
+              />
+            ))}
           </div>
         </div>
-      </div>
+      </div>{" "}
+      <br />
+      <br />
+      <br />
+      <br />
       <Footer />
     </>
   );
@@ -142,11 +195,6 @@ function CVCard({
         <div className="flex justify-between items-center mt-4">
           <div className="flex gap-4">
             <button className="w-[75px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2">
-              <img
-                src="../src/assets/images/eye.svg"
-                alt="Eye Icon"
-                className="w-4 h-4"
-              />
               <span className="text-xs">Xem CV</span>
             </button>
             <button className="w-[85px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2">
