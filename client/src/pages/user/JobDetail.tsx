@@ -20,7 +20,6 @@ export default function JobDetail() {
   }, [dispatch]);
 
   const jobDetail = useSelector((state: any) => state.job.jobDetail);
-  console.log(jobDetail);
   if (!jobDetail) {
     return <p>Loading...</p>;
   }
