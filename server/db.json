@@ -1,8 +1,12 @@
 {
   "users": [
     {
-      "email": "quynh@gmail.com",
-      "password": "123456",
+      "id": 1,
+      "firstName": "Lan Anh",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "userName": "johndoe",
+      "gender": "female",
       "status": "active",
       "id": 1731317083839,
       "firstName": "Đỗ",
@@ -259,7 +263,10 @@
     {
       "id": 8,
       "title": "Junior/Middle VueJS",
-      "positionEmployee": ["Junior", "Middle"],
+      "positionEmployee": [
+        "Junior",
+        "Middle"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -281,7 +288,9 @@
     {
       "id": 9,
       "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",

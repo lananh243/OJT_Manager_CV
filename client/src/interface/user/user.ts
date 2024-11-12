@@ -24,7 +24,6 @@ export interface User {
     idCertificate: number
 }
 
-
 export interface Job {
     id: number;
     title: string;
