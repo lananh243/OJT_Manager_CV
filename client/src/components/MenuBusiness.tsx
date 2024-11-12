@@ -79,7 +79,7 @@ export default function MenuBusiness() {
             <br></br>
             <br></br>
 
-            <br></br>
+          
             <div className="flex gap-[12px]">
               <Link
                 to="/changepassbusiness"
