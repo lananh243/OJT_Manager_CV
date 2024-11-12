@@ -44,4 +44,12 @@ export interface Job {
     flagImage: string;
     applyAcount: number;
     experion: string;
+    idCertificate: number
+}
+
+export interface UserCertificate {
+    id: number,
+    receivedDate: number,
+    expirationDate: number,
+    certificateValue: string
 }
