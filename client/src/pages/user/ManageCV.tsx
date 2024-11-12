@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
-import MenuBusiness from "../../components/MenuBusiness";
 import { useEffect, useState } from "react";
 import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
 import { storage } from "../../config/firebase";
@@ -10,7 +9,7 @@ export default function ManageCV() {
   const navigate = useNavigate();
   const [progress, setProgress] = useState<number>(0);
   const [cvList, setCvList] = useState<
-    { title: string; imgSrc: string; updateDate: string }[]
+    { title: string; imgCV: string; updateDate: string }[]
   >([]);
   const [user, setUser] = useState<{ userName: string; email: string } | null>(
     null
@@ -21,39 +20,54 @@ export default function ManageCV() {
     localStorage.setItem("cvList", JSON.stringify(cvList));
   };
 
-  const handleUpload = (file: File) => {
+  const handleUpload = async (file: File) => {
     if (!file) {
       alert("Please choose a file first!");
-    } else {
-      const storageRef = ref(storage, `images/${file.name}`);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-
-      uploadTask.on(
-        "state_changed",
-        (snapshot) => {
-          const progress =
-            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          setProgress(progress);
-        },
-        (error) => {
-          console.error(error);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            const newCv = {
-              title: `[CV] ${file.name}`,
-              imgSrc: downloadURL,
-              updateDate: new Date().toLocaleString("vi-VN"),
-            };
-            setCvList((prev) => {
-              const updatedCvList = [...prev, newCv];
-              saveCvListToLocalStorage(updatedCvList); // Lưu vào localStorage
-              return updatedCvList;
-            });
-          });
-        }
-      );
+      return;
     }
+
+    const storageRef = ref(storage, `images/${file.name}`);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+
+    uploadTask.on(
+      "state_changed",
+      (snapshot) => {
+        const progress =
+          (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setProgress(progress);
+      },
+      (error) => {
+        console.error("Upload error:", error);
+      },
+      async () => {
+        try {
+          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+          const newCv = {
+            title: `[CV] ${file.name}`,
+            imgCV: downloadURL,
+            updateDate: new Date().toLocaleString("vi-VN"),
+          };
+
+          // Update local CV list
+          setCvList((prev) => {
+            const updatedCvList = [...prev, newCv];
+            saveCvListToLocalStorage(updatedCvList);
+            return updatedCvList;
+          });
+
+          // Send the new CV data to the backend
+          await fetch("http://localhost:8080/profile-cv", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ cv: newCv, userId: user?.id }), // Send user ID if needed
+          });
+        } catch (err) {
+          console.error("Error updating profile with CV:", err);
+        }
+      }
+    );
   };
 
   const fetchDataUser = async () => {
@@ -151,13 +165,13 @@ export default function ManageCV() {
           </div>
 
           {/* Nội dung CV */}
-          <div className="flex gap-[26px] px-[24px] mt-[24px] pt-[20px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[26px] px-[24px] mt-[24px] pt-[20px]">
             {cvList.map((cv, index) => (
               <CVCard
                 key={index}
                 title={cv.title}
                 updateDate={cv.updateDate}
-                imgSrc={cv.imgSrc}
+                imgCV={cv.imgCV}
               />
             ))}
           </div>
@@ -175,15 +189,15 @@ export default function ManageCV() {
 function CVCard({
   title,
   updateDate,
-  imgSrc,
+  imgCV,
 }: {
   title: string;
   updateDate: string;
-  imgSrc: string;
+  imgCV: string;
 }) {
   return (
-    <div className="relative w-[299px] h-[210px]">
-      <img src={imgSrc} alt="CV Image" className="w-full rounded-md" />
+    <div className="relative w-[270px] h-[210px]">
+      <img src={imgCV} alt="CV Image" className="w-full rounded-md" />
       <img
         src="../src/assets/images/Rectangle 139.png"
         alt="Overlay"
