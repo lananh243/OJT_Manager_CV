@@ -3,6 +3,7 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { User } from "../../interface/user/user";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function Candidate() {
   const [candidate, setCandidate] = useState<User[]>([]);
@@ -74,6 +75,12 @@ export default function Candidate() {
   // Chọn vào trang chỉ định
   const handleChangePage = (page: number) => {
     setCurrentPage(page);
+  };
+
+  const navigate = useNavigate();
+  const handleDetailCandidate = (id: number) => {
+    navigate(`/candidate-detail/${id}`);
+    window.scrollTo(0, 0);
   };
   return (
     <div>
@@ -190,13 +197,14 @@ export default function Candidate() {
           <div className="mt-[24px] grid gap-[24px] grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {candidate.map((user) => (
               <div
-                key={user.id}
+                key={`first-${user.id}`}
                 className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
               >
                 <div className="flex justify-between">
                   <img
                     src={user.avatar}
                     alt=""
+                    onClick={() => handleDetailCandidate(user.id)}
                     className="w-16 h-16 rounded-md"
                   />
                   <button
@@ -260,13 +268,14 @@ export default function Candidate() {
             {/* lần thứ 2 */}
             {candidate.map((user) => (
               <div
-                key={user.id}
+                key={`second-${user.id}`}
                 className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
               >
                 <div className="flex justify-between">
                   <img
                     src={user.avatar}
                     alt=""
+                    onClick={() => handleDetailCandidate(user.id)}
                     className="w-16 h-16 rounded-md"
                   />
                   <button
@@ -330,13 +339,14 @@ export default function Candidate() {
             {/* Lần 3 */}
             {candidate.map((user) => (
               <div
-                key={user.id}
+                key={`three-${user.id}`}
                 className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
               >
                 <div className="flex justify-between">
                   <img
                     src={user.avatar}
                     alt=""
+                    onClick={() => handleDetailCandidate(user.id)}
                     className="w-16 h-16 rounded-md"
                   />
                   <button
@@ -400,13 +410,14 @@ export default function Candidate() {
             {/* lần 4 */}
             {candidate.map((user) => (
               <div
-                key={user.id}
+                key={`four-${user.id}`}
                 className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
               >
                 <div className="flex justify-between">
                   <img
                     src={user.avatar}
                     alt=""
+                    onClick={() => handleDetailCandidate(user.id)}
                     className="w-16 h-16 rounded-md"
                   />
                   <button

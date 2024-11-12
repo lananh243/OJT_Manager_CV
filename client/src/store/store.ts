@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import jobReducer from "./reducers/jobReducer";
-
+import jobSlice from "./reducers/jobReducer";
+import candidateSlice from "./reducers/candidateReducer";
 const store = configureStore({
     reducer: {
-        job: jobReducer, // fixed syntax here
+        job: jobSlice, // fixed syntax here
+        candidate: candidateSlice,
     },
 });
 
