@@ -35,7 +35,12 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path: "/manage-cv", element: <ManageCV />, children: [{}] },
-  { path: "/admin", element: <AdminHome />, children: [{}] },
-  { path: "/admin/user", element: <User />, children: [{}] },
+  { path:"/manage-cv" ,element:<ManageCV/> ,children:[{}]},
+  { path:"/admin" ,element:<AdminHome/> ,children:[{}]},
+  { path:"/admin/user" ,element:<User/> ,children:[{}]},
+  { path:"/homepageBusiness" ,element:<HomepageBusiness/> ,children:[{}]},
+  { path:"/calendarBusiness" ,element:<CalenderBusiness/> ,children:[{}]},
+  { path:"/recruitmentNew" ,element:<RecruitmentNews/> ,children:[{}]}
+
+
 ]);
