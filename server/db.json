@@ -101,6 +101,31 @@
       "foreignLanguage": "IELTS 7.5",
       "experience": "2 năm",
       "idCertificate": 5
+    },
+    {
+      "email": "hoa@gmail.com",
+      "password": "222456",
+      "status": "active",
+      "id": 1,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "female",
+      "createAt": "2024-11-12T10:29:14.677Z",
+      "updateAt": "2024-11-12T10:29:14.677Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "Hà Nội",
+      "emailVerified": 0,
+      "phone": "123454321",
+      "role": "user",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "CEO",
+      "age": "067",
+      "level": "1/12",
+      "foreignLanguage": "IELTS 6.0",
+      "experience": "9 year",
+      "idCertificate": 0
     }
   ],
   "jobs": [
