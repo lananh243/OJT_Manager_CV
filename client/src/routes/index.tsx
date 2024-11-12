@@ -18,6 +18,7 @@ import User from "../pages/admin/User";
 import HomepageBusiness from "../pages/enterprise/HomepageBusiness";
 import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
 import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
+import CompanyManager from "../pages/admin/CompanyManager";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -39,7 +40,6 @@ export const routes = createBrowserRouter([
   { path:"/admin/user" ,element:<User/> ,children:[{}]},
   { path:"/homepageBusiness" ,element:<HomepageBusiness/> ,children:[{}]},
   { path:"/calendarBusiness" ,element:<CalenderBusiness/> ,children:[{}]},
-  { path:"/recruitmentNew" ,element:<RecruitmentNews/> ,children:[{}]}
-
-
+  { path:"/recruitmentNew" ,element:<RecruitmentNews/> ,children:[{}]},
+  { path:"/admin/company-manager" ,element:<CompanyManager/> ,children:[{}]},
 ]);
