@@ -4,18 +4,24 @@ export interface User {
     lastName: string,
     email: string,
     userName: string,
-    gender:  string,
+    gender: string,
     status: 'active',
     createAt: string,
-    updateAt: string
+    updateAt: string,
     password: string,
     avatar: string
     address: string,
     emailVerified: 0,
     phone: string,
-    role: "admin",
+    role: "user",
     deletedAt: string,
-    permissionList: []
+    permissionList: [],
+    position: string,
+    age: number,
+    level: string,
+    foreignLanguage: string,
+    experience: string,
+    idCertificate: number
 }
 
 
@@ -39,4 +45,12 @@ export interface Job {
     flagImage: string;
     applyAcount: number;
     experion: string;
+    idCertificate: number
+}
+
+export interface UserCertificate {
+    id: number,
+    receivedDate: number,
+    expirationDate: number,
+    certificateValue: string
 }

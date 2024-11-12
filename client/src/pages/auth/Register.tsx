@@ -96,16 +96,22 @@ export default function Register() {
         firstName: "",
         lastName: "",
         userName: "",
-        gender:"",
+        gender: "",
         createAt: new Date().toISOString(), // Thời gian tạo người dùng
         updateAt: new Date().toISOString(), // Thời gian cập nhật người dùng
         avatar: "", // Đặt avatar mặc định là chuỗi rỗng hoặc URL mặc định
         address: "", // Đặt địa chỉ mặc định là chuỗi rỗng
         emailVerified: 0, // Mặc định email chưa xác nhận
         phone: "", // Đặt số điện thoại mặc định là chuỗi rỗng
-        role: "admin", // Hoặc giá trị phù hợp với vai trò của người dùng
+        role: "user", // Hoặc giá trị phù hợp với vai trò của người dùng
         deletedAt: "", // Chưa bị xóa, để trống
         permissionList: [], // Mảng quyền truy cập rỗng
+        position: "",
+        age: 0,
+        level: "",
+        foreignLanguage: "",
+        experience: "",
+        idCertificate: 2,
       };
 
       // Gửi dữ liệu người dùng mới đến API (lưu vào DB)

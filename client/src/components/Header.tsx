@@ -6,7 +6,7 @@ export default function Header() {
   const location = useLocation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const handleClick = (path:any) => {
+  const handleClick = (path: any) => {
     navigate(path);
     setIsDropdownOpen(false); // Close dropdown after navigation
   };
@@ -15,7 +15,7 @@ export default function Header() {
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-  const isActive = (path:any) => {
+  const isActive = (path: any) => {
     return location.pathname === path ||
       (path === "/job-options" &&
         ["/job-search", "/saved-jobs"].includes(location.pathname))
@@ -61,8 +61,8 @@ export default function Header() {
             </div>
           )}
           <p
-            className={`text-[16px] font-semibold ${isActive("/profile")}`}
-            onClick={() => handleClick("/profile")}
+            className={`text-[16px] font-semibold ${isActive("/candidate")}`}
+            onClick={() => handleClick("/candidate")}
           >
             Hồ sơ & CV
           </p>
