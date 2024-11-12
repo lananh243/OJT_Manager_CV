@@ -10,5 +10,6 @@ export default function App() {
     {/* <Register /> */}
     {/* <Login/> */}
     {/* <AboutUs></AboutUs> */}
+    
   </>;
 }

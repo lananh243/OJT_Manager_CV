@@ -105,7 +105,7 @@
       "idCertificate": 5
     }
   ],
-  "jobs": [
+  "related": [
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
@@ -241,7 +241,9 @@
     {
       "id": 7,
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": ["Fresher"],
+      "positionEmployee": [
+        "Fresher"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
