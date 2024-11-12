@@ -1,7 +1,33 @@
+import { useParams } from "react-router-dom";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import {
+  getAllCandidate,
+  getDetailCandidate,
+} from "../../services/candidate.service";
 
 export default function CandidateDetail() {
+  const { id } = useParams();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (id) {
+      dispatch(getDetailCandidate(Number(id)));
+    }
+  }, [dispatch, id]);
+
+  useEffect(() => {
+    dispatch(getAllCandidate());
+  }, [dispatch]);
+  const candidateDetail = useSelector(
+    (state: any) => state.candidate.candidateDetail
+  );
+  if (!candidateDetail) {
+    return <p>Loading ...</p>;
+  }
+
   return (
     <div>
       <Header />
@@ -9,18 +35,32 @@ export default function CandidateDetail() {
         <div className="flex justify-between">
           <div className="flex gap-6">
             <img
-              src="../src/assets/images/avata-detail.png"
-              className="w-[180px] h-[180px]"
+              src={candidateDetail.avatar}
+              className="w-[180px] h-[180px] rounded-3xl"
               alt="Candidate Avatar"
             />{" "}
             <div className="w-[269px] h-[169px] p-2">
               <h1 className="text-xl text-[#000000] font-bold">
-                Nguyễn Hồng Thái
+                {candidateDetail.firstName} {candidateDetail.lastName}
               </h1>
               <div className="mt-2 flex gap-3">
-                <p className="text-[#676767] text-base ">24 tuổi</p>
-                <button className="w-32 h-[22px] bg-[#FEF3F2] rounded-xl text-xs text-[#B42318]">
-                  Font-end developer
+                <p className="text-[#676767] text-base ">
+                  {candidateDetail.age} tuổi
+                </p>
+                <button
+                  className={`h-[28px] text-sm rounded-3xl ${
+                    candidateDetail.position === "Full-stack Developer"
+                      ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
+                      : candidateDetail.position === "Project Manager"
+                      ? "w-32 bg-[#ECFCF3] text-[#027A48]"
+                      : candidateDetail.position === "Font-end Developer"
+                      ? "w-36 bg-[#FEF3F2] text-[#B42318]"
+                      : candidateDetail.position === "Tester"
+                      ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
+                      : "w-32 bg-[#DDDDDD] text-[#676767]"
+                  }`}
+                >
+                  {candidateDetail.position}
                 </button>
               </div>
               <div className="mt-[16px]">
@@ -35,7 +75,9 @@ export default function CandidateDetail() {
                       Trình độ :
                     </p>
                   </div>
-                  <p className="text-[#676767] text-sm font-normal">Junior</p>
+                  <p className="text-[#676767] text-sm font-normal">
+                    {candidateDetail.level}
+                  </p>
                 </div>
                 <div className="flex items-center gap-5 mt-2">
                   <div className="flex gap-2 items-center">
@@ -49,7 +91,7 @@ export default function CandidateDetail() {
                     </p>
                   </div>
                   <p className="text-[#676767] text-sm font-normal">
-                    IELTS 7.0
+                    {candidateDetail.foreignLanguage}
                   </p>
                 </div>
               </div>
