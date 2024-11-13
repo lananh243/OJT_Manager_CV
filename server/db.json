@@ -256,9 +256,7 @@
     {
       "id": 7,
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": [
-        "Fresher"
-      ],
+      "positionEmployee": ["Fresher"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -280,10 +278,7 @@
     {
       "id": 8,
       "title": "Junior/Middle VueJS",
-      "positionEmployee": [
-        "Junior",
-        "Middle"
-      ],
+      "positionEmployee": ["Junior", "Middle"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -305,9 +300,7 @@
     {
       "id": 9,
       "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",

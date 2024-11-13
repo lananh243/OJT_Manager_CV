@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { message } from "antd";
-import { Company } from "../../interface/company/conpany";
 import { User } from "../../interface/user/user";
+import { Company } from "../../interface/company/Conpany";
 
 export default function CompanyManager() {
   const [users, setUsers] = useState<User[]>([]);
@@ -88,8 +88,10 @@ export default function CompanyManager() {
     }
   };
 
-  const enterpriseUsers = users.filter((user) => user.role === "enterpise");
-  const regularUsers = users.filter((user) => user.role === "user");
+  const enterpriseUsers = users.filter(
+    (user: any) => user.role === "enterpise"
+  );
+  const regularUsers = users.filter((user: any) => user.role === "user");
 
   const handleRemoveEnterpriseRole = async (userId: number) => {
     try {
