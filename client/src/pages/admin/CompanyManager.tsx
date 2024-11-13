@@ -3,8 +3,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { message } from "antd";
 import { User } from "../../interface/user/user";
-import MenuAdmin from "../../components/MenuAdmin";
 import { Company } from "../../interface/company/Conpany";
+import MenuAdmin from "../../components/MenuAdmin";
 
 export default function CompanyManager() {
   const [users, setUsers] = useState<User[]>([]);
@@ -79,12 +79,10 @@ export default function CompanyManager() {
     } catch (error) {
       message.error("Lỗi khi thêm doanh nghiệp hoặc cập nhật người dùng");
     }
-  };
+  }
 
-  const enterpriseUsers = users.filter(
-    (user: any) => user.role === "enterpise"
-  );
-  const regularUsers = users.filter((user: any) => user.role === "user");
+  const enterpriseUsers = users.filter((user) => user.role === "enterpise");
+  const regularUsers = users.filter((user) => user.role === "user");
 
   const handleRemoveEnterpriseRole = async (userId: number) => {
     try {
@@ -110,8 +108,8 @@ export default function CompanyManager() {
   return (
     <div className="flex">
       {/* Sidebar */}
-
       <MenuAdmin></MenuAdmin>
+
       {/* Main Content */}
       <div className="flex-1 p-8 bg-gray-100 min-h-screen">
         <h1 className="text-3xl font-bold mb-4">Danh sách Doanh nghiệp</h1>
@@ -149,7 +147,7 @@ export default function CompanyManager() {
                 onChange={(e) => setSelectedUserId(e.target.value)}
                 className="w-full p-2 border rounded mb-4"
               >
-                {regularUsers.map((user: any) => (
+                {regularUsers.map((user) => (
                   <option key={user.id} value={user.id}>
                     {`${user.firstName} ${user.lastName}`}
                   </option>
@@ -205,11 +203,10 @@ export default function CompanyManager() {
                   </td>
                   <td className="px-6 py-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-sm font-medium ${
-                        user.status === "active"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-gray-100 text-gray-700"
-                      }`}
+                      className={`px-3 py-1 rounded-full text-sm font-medium ${user.status === "active"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-gray-100 text-gray-700"
+                        }`}
                     >
                       {user.status === "active"
                         ? "Đã xác nhận"
@@ -236,11 +233,10 @@ export default function CompanyManager() {
               <button
                 key={index + 1}
                 onClick={() => handleChangePage(index + 1)}
-                className={`w-[40px] h-[40px] rounded-full ${
-                  index + 1 === currentPage
-                    ? "bg-[#F8E9EA] text-[#AB1F24]"
-                    : "text-[#919191]"
-                }`}
+                className={`w-[40px] h-[40px] rounded-full ${index + 1 === currentPage
+                  ? "bg-[#F8E9EA] text-[#AB1F24]"
+                  : "text-[#919191]"
+                  }`}
               >
                 {index + 1}
               </button>

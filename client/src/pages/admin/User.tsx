@@ -86,48 +86,48 @@ export default function User() {
                 <MenuAdmin></MenuAdmin>
             </div>
 
-            <div className='w-screen'>
-                <HeaderAdmin></HeaderAdmin>
+            <div className='w-screen '>
+                {/* <HeaderAdmin></HeaderAdmin> */}
                 <br />
                 <div className='p-[20px]'>
                     <div className='flex justify-between'>
-                        <h1 className='font-extrabold'>Quản lí người dùng</h1>
-                        <button className='bg-red-600 text-white font-semibold p-[7px] rounded'
+                        <h1 className='text-3xl font-bold mb-4'>Quản lí người dùng</h1>
+                        <button className='bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]'
                             onClick={() => setIsModalOpen(true)}
                         >Thêm người dùng</button>
                     </div>
                     {/* <br /> */}
                     <hr />
                     <br />
-                    <table border={1} className='border border-1 w-full justify-center items-center text-center'>
-                        <thead className='border border-1 bg-red-100 text-red-500'>
-                            <tr>
-                                <td>id</td>
-                                <td>Email</td>
-                                <td>Gender</td>
-                                <td>Phone</td>
-                                <td>Address</td>
-                                <td>CreateAt</td>
-                                <td>Action</td>
+                    <table border={1} className=' border border-1 w-full h-[60px] shadow-md rounded-lg  border-gray-200 '>
+                        <thead className=' bg-red-100 text-red-800 text-[16px] h-[50px]'>
+                            <tr >
+                                <td className='font-semibold'> ID</td>
+                                <td className='font-semibold'>| Email</td>
+                                <td className='font-semibold'>| Gender</td>
+                                <td className='font-semibold'>| Phone</td>
+                                <td className='font-semibold'>| Address</td>
+                                <td className='font-semibold'>| CreateAt</td>
+                                <td className='font-semibold'>| Action</td>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody >
                             {currentUsers.map((user: User) => (
-                                <tr key={user.id} className='hover:bg-gray-100'>
-                                    <td className='border px-4 py-2'>{user.id || 'không xác định'}</td>
-                                    <td className='border px-4 py-2'>{user.email || 'không xác định'}</td>
-                                    <td className='border px-4 py-2'>{user.gender || 'không xác định'}</td>
-                                    <td className='border px-4 py-2'>{user.phone || 'không xác định'}</td>
-                                    <td className='border px-4 py-2'>{user.address || 'không xác định'}</td>
-                                    <td className='border px-4 py-2'>{user.createAt || 'không xác định'}</td>
-                                    <td className='flex flex-col gap-[10px]'>
+                                <tr key={user.id} className='hover:bg-gray-100  '>
+                                    <td className=' px-4 py-2'>{user.id || 'không xác định'}</td>
+                                    <td className=' px-4 py-2'>{user.email || 'không xác định'}</td>
+                                    <td className=' px-4 py-2'>{user.gender || 'không xác định'}</td>
+                                    <td className=' px-4 py-2'>{user.phone || 'không xác định'}</td>
+                                    <td className=' px-4 py-2'>{user.address || 'không xác định'}</td>
+                                    <td className=' px-4 py-2'>{user.createAt || 'không xác định'}</td>
+                                    <td className='flex  gap-[10px]'>
                                         <button
-                                            className='rounded p-3 bg-red-700 text-white w-[80px]'
+                                            className='rounded p-3 bg-red-700 text-white w-[80px] h-[40px]  '
                                             onClick={() => handleEditClick(user)}
                                         >
                                             Sửa
                                         </button>
-                                        <button className='rounded p-3 bg-red-100  w-[80px]' onClick={() => openDeleteModal(user)}>Xóa</button>
+                                        <button className='rounded p-3 bg-red-100  w-[80px] h-[40px]' onClick={() => openDeleteModal(user)}>Xóa</button>
                                     </td>
                                 </tr>
                             ))}

@@ -12,6 +12,10 @@ export default function MenuAdmin() {
   const handleCV = ()=>{
     navigate("/admin/cv-manager");
   }
+  ;
+  const handleCVLang = ()=>{
+    navigate("/admin/cvLanguage");
+  }
   return (
     <div>
       <div className="w-[250px] h-screen bg-red-600 p-[17px] ">
@@ -34,6 +38,11 @@ export default function MenuAdmin() {
             onClick={handleCV}
            className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
             CV
+          </li>
+          <li
+            onClick={handleCVLang}
+           className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
+            CV Language
           </li>
           <li
             onClick={handleCompany}
