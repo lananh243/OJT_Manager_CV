@@ -46,6 +46,7 @@ export default function ManageCV() {
             title: `[CV] ${file.name}`,
             imgCV: downloadURL,
             updateDate: new Date().toLocaleString("vi-VN"),
+            confirmAd: false,
           };
 
           // Update local CV list
