@@ -1,9 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../../components/Header";
 import MenuBusiness from "../../components/MenuBusiness";
 import Footer from "../../components/Footer";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllRecruiment } from "../../services/recruitment.service";
 
 export default function RecruitmentNews() {
+  const dispatch = useDispatch()
+  const recruimentState = useSelector((state: any) => state.related.relatedState);
+
+  useEffect(() => {
+    dispatch(getAllRecruiment())
+  }, [dispatch])
   return (
     <>
       <Header />
@@ -83,7 +91,9 @@ export default function RecruitmentNews() {
                     </tr>
                   </thead>
                   <tbody className="bg-white  divide-y divide-gray-200">
-                    <tr>
+                    {
+                      recruimentState.map((item:any, index:any) => (
+                        <tr>
                       <img
                         className="pt-6 px-4"
                         src="../src/assets/icons/edit-2.png"
@@ -105,10 +115,10 @@ export default function RecruitmentNews() {
                             </span>
                           </div>
                           <div className="font-medium text-[14px]">
-                            Sales IT làm việc tại Tokyo - Nagoya - Osaka
+                            {item.title}
                           </div>
                           <div className="text-sm text-gray-500">
-                            20CV ứng tuyển chưa xem
+                           {item.description}
                           </div>
                           <button className="bg-red-100 rounded-md w-[110px]  h-[30px] text-red-800">
                             Xem CV (20)
@@ -145,130 +155,9 @@ export default function RecruitmentNews() {
                       </td>
                       <td className="px-6 py-4"></td>
                     </tr>
-                    <tr>
-                    <img
-                        className="pt-6 px-4"
-                        src="../src/assets/icons/edit-2.png"
-                        alt=""
-                      />{" "}
-                      <br />
-                      <img
-                        className="px-4 w-12"
-                        src="../src/assets/icons/trash.png"
-                        alt=""
-                      />
-                    <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-gray-500 h-5 bg-gray-200 rounded items-center ">#123456</span>
-                            <span className="text-xs px-2 py-0.5 rounded bg-yellow-100 text-orange-700">
-                              Đang xét duyệt
-                            </span>
-                          </div>
-                          <div className="font-medium text-[14px]">
-                            Sales IT làm việc tại Tokyo - Nagoya - Osaka
-                          </div>
-                          <div className="text-sm text-gray-500">
-                            20CV ứng tuyển chưa xem
-                          </div>
-                          <button className="bg-red-100 rounded-md w-[110px]  h-[30px] text-red-800">
-                            Xem CV (20)
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4"></td>
-                    </tr>
-
-                    {/* 3 */}
-                    <tr>
-                    <img
-                        className="pt-6 px-4"
-                        src="../src/assets/icons/edit-2.png"
-                        alt=""
-                      />{" "}
-                      <br />
-                      <img
-                        className="px-4 w-12"
-                        src="../src/assets/icons/trash.png"
-                        alt=""
-                      />
-                    <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-gray-500 h-5 bg-gray-200 rounded items-center ">#123456</span>
-                            <span className="text-xs px-2 py-0.5 rounded bg-red-50 text-red-700">
-                             Bị từ chối
-                            </span>
-                          </div>
-                          <div className="font-medium text-[14px]">
-                            Sales IT làm việc tại Tokyo - Nagoya - Osaka
-                          </div>
-                          <div className="text-sm text-gray-500">
-                            20CV ứng tuyển chưa xem
-                          </div>
-                          <button className="bg-red-100 rounded-md w-[110px]  h-[30px] text-red-800">
-                            Xem CV (20)
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4"></td>
-                    </tr>
+                      ))
+                    }
+                    
                   </tbody>
                   
                 </table>
