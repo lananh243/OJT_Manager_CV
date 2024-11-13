@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
-import MenuBusiness from "../../components/MenuBusiness";
 import Footer from "../../components/Footer";
 import { Form, Input, Modal, DatePicker, TimePicker, Select } from "antd";
 import dayjs from "dayjs";
@@ -12,6 +11,7 @@ import {
 } from "../../services/calendar.service";
 import { useDispatch, useSelector } from "react-redux";
 import { Calendar } from "../../interface/user/Calendar";
+import MenuEnterprise from "../../components/MenuEnterprise";
 
 export default function CalenderBusiness() {
   const [form] = Form.useForm();
@@ -140,7 +140,7 @@ export default function CalenderBusiness() {
     <>
       <Header />
       <div className="flex">
-        <MenuBusiness />
+        <MenuEnterprise />
 
         <div className="bg-gray-50">
           <div className="container mx-auto px-4 py-8">

@@ -122,75 +122,11 @@
   ],
   "jobs": [
     {
-      "id": 1,
-      "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": ["Fresher"],
-      "description": "Develop and maintain software applications",
-      "company": "XYZ Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 600,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 2,
-      "experion": "1-3 năm",
-      "profession": "Lập trình viên"
-    },
-    {
-      "id": 2,
-      "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": ["Junior"],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-04-02T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 500,
-      "salaryTo": 700,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 3,
-      "experion": "1-3 năm",
-      "profession": "Quản trị hệ thống"
-    },
-    {
-      "id": 3,
-      "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-020-03T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 500,
-      "salaryTo": 700,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group3-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 3,
-      "experion": "1-3 năm",
-      "profession": "Quản trị cơ sở dữ liệu"
-    },
-    {
       "id": 4,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -212,7 +148,12 @@
     {
       "id": 5,
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior",
+        "Middle",
+        "+1"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -234,7 +175,9 @@
     {
       "id": 6,
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
@@ -252,30 +195,6 @@
       "applyAcount": 1,
       "experion": "4-5 năm",
       "profession": "Kỹ sư mạng"
-    },
-    {
-      "id": 7,
-      "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": [
-        "Fresher"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-14-01T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group3-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 1,
-      "experion": "4-5 năm",
-      "profession": "Kỹ sư kiểm thử phần mềm"
     },
     {
       "id": 8,
@@ -413,6 +332,61 @@
       },
       "userId": 1731317223976,
       "id": 3
+    }
+  ],
+  "calendar": [
+    {
+      "id": 1,
+      "date": "15/09/2024",
+      "time": "15:00",
+      "format": "Offline",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+    },
+    {
+      "id": 2,
+      "nameCandidate": "Đỗ Phú Quý",
+      "date": "15/09/2024",
+      "time": "15:00",
+      "format": "Online",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+    },
+    {
+      "id": 3,
+      "title": "Back-end Developer",
+      "nameCandidate": "Đỗ Phú Quý",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "date": "15/09/2024",
+      "time": "15:00",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+    },
+    {
+      "id": 1,
+      "title": "Front-end Developer",
+      "nameCandidate": "Đỗ Phú Quý",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "date": "15/09/2024",
+      "time": "15:00",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+    },
+    {
+      "id": 2,
+      "title": "UX/UI Designer",
+      "nameCandidate": "Đỗ Phú Quý",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "date": "15/09/2024",
+      "time": "15:00",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+    },
+    {
+      "id": 3,
+      "title": "Back-end Developer",
+      "nameCandidate": "Đỗ Phú Quý",
+      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
+      "date": "15/09/2024",
+      "time": "15:00",
+      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
     }
   ]
 }
