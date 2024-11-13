@@ -3,7 +3,6 @@ import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import Candidate from "../pages/user/Candidate";
 import JobList from "../pages/user/JobList";
-import InfoBusiness from "../pages/user/InfoBusiness";
 import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
 import JobDetail from "../pages/user/JobDetail";
 import { createBrowserRouter } from "react-router-dom";
@@ -34,7 +33,7 @@ export const routes = createBrowserRouter([
   },
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
-  { path: "/inforbusiness", element: <InfoBusiness />, children: [{}] },
+  { path: "/infor-business", element: <InfoBusiness/>, children: [{}] },
   { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
   { path: "/job-detail/:id", element: <JobDetail /> },
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
