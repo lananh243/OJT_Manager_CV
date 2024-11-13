@@ -18,7 +18,7 @@ import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
 import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
 import CompanyManager from "../pages/admin/CompanyManager";
 import CandidateDetail from "../pages/user/CandidateDetail";
-import CVManager from "../pages/admin/CVManager";
+import JobSaved from "../pages/user/JobSaved";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -39,6 +39,7 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
+  { path: "/job-saved", element: <JobSaved /> },
   { path: "/manage-cv", element: <ManageCV />, children: [{}] },
   { path: "/admin", element: <AdminHome />, children: [{}] },
   { path: "/admin/user", element: <User />, children: [{}] },

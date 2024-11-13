@@ -269,12 +269,31 @@
       "profession": "Kỹ sư mạng"
     },
     {
+      "id": 7,
+      "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
+      "positionEmployee": ["Fresher"],
+      "description": "Develop and maintain software applications",
+      "company": "ABC Corp",
+      "location": "Nhật Bản",
+      "createAt": "2024-14-01T10:00:00Z",
+      "updateAt": "2024-10-01T15:00:00Z",
+      "jobType": "Toàn thời gian ",
+      "salaryFrom": 400,
+      "salaryTo": 500,
+      "companyUrl": "https://www.xyzcorp.com",
+      "status": "active",
+      "thumbnail": "../src/assets/images/Group3-IMG.png",
+      "applyDateStart": "2024-01-01T10",
+      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "flagImage": "../src/assets/images/JP.jpg",
+      "applyAcount": 1,
+      "experion": "4-5 năm",
+      "profession": "Kỹ sư kiểm thử phần mềm"
+    },
+    {
       "id": 8,
       "title": "Junior/Middle VueJS",
-      "positionEmployee": [
-        "Junior",
-        "Middle"
-      ],
+      "positionEmployee": ["Junior", "Middle"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -296,9 +315,7 @@
     {
       "id": 9,
       "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",

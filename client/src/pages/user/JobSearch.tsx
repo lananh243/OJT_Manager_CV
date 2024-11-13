@@ -12,11 +12,15 @@ export default function JobSearch() {
   const [selectedLocation, setSelectedLocation] = useState<string>("");
   const [searchPosition, setSearchPosition] = useState("");
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
-
+  const [filterByProfession, setFilterByProfession] = useState("");
+  const [sortCreationDate, setSortCreationDate] = useState("");
   const fetchDataJob = async () => {
     try {
+      const professionFilter = filterByProfession
+        ? `&profession=${filterByProfession}`
+        : "";
       const response = await axios.get<Job[]>(
-        `http://localhost:8080/jobs?positionEmployee_like=${searchPosition}`
+        `http://localhost:8080/jobs?positionEmployee_like=${searchPosition}${professionFilter}&_sort=createAt&_order=${sortCreationDate}`
       );
       setAllJob(response.data);
       const locations = Array.from(
@@ -30,7 +34,7 @@ export default function JobSearch() {
 
   useEffect(() => {
     fetchDataJob();
-  }, []);
+  }, [filterByProfession, sortCreationDate]);
 
   const handleSearch = () => {
     fetchDataJob();
@@ -49,12 +53,14 @@ export default function JobSearch() {
     ? allJob.filter((job) => job.location === selectedLocation)
     : allJob;
 
+  const [viewMode, setViewMode] = useState("listView");
+
   return (
     <div className="min-h-screen">
       <Header />
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
-          <div className="w-full md:w-3/4 flex flex-col md:flex-row gap-4">
+          <div className=" w-4/5 flex flex-col md:flex-row gap-4">
             <div className="relative w-full md:w-1/2">
               <input
                 type="text"
@@ -75,8 +81,24 @@ export default function JobSearch() {
                 alt="icon"
                 className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
               />
-              <select className="w-full h-12 pl-10 pr-4 border rounded-md bg-white">
+              <select
+                onChange={(e) => setFilterByProfession(e.target.value)}
+                value={filterByProfession}
+                className="w-full h-12 pl-10 pr-4 border rounded-md bg-white"
+              >
                 <option value="">Tất cả các ngành nghề</option>
+                <option value="Lập trình viên">Lập trình viên</option>
+                <option value="Quản trị hệ thống">Quản trị hệ thống</option>
+                <option value="Quản trị cơ sở dữ liệu">
+                  Quản trị cơ sở dữ liệu
+                </option>
+                <option value="Kỹ sư mạng">Kỹ sư mạng</option>
+                <option value="Kỹ sư kiểm thử phần mềm">
+                  Kỹ sư kiểm thử phần mềm
+                </option>
+                <option value="Chuyên viên thực tế ảo">
+                  Chuyên viên thực tế ảo
+                </option>
               </select>
             </div>
             <div className="relative w-full md:w-1/4">
@@ -125,18 +147,36 @@ export default function JobSearch() {
         <div className="flex flex-col md:flex-row justify-between items-center mb-6">
           <h1 className="text-2xl font-bold mb-4 md:mb-0">Tất cả việc làm</h1>
           <div className="flex items-center">
-            <span className="mr-4">Sắp xếp theo :</span>
-            <div className="flex items-center mr-4">
-              <span className="text-[#BC2228] text-lg mr-2">Mới nhất</span>
-              <img
-                src="../src/assets/images/arrow-down.svg"
-                className="w-5 h-5"
-                alt=""
-              />
-            </div>
+            Sắp xếp theo :
+            <select
+              name=""
+              id=""
+              className="ml-2 text-[#BC2228] text-lg"
+              onChange={(e) => setSortCreationDate(e.target.value)}
+              value={sortCreationDate}
+            >
+              <option className=" text-[#BC2228] text-lg" value="asc">
+                Mới nhất
+              </option>
+              <option className=" text-[#BC2228] text-lg" value="desc">
+                Cũ nhất
+              </option>
+            </select>
             <div className="flex gap-2">
-              <img src="../src/assets/images/Row.jpg" alt="" />
-              <img src="../src/assets/images/List.jpg" alt="" />
+              <img
+                src="../src/assets/images/Row.jpg"
+                onClick={() => setViewMode("listView")}
+                className={`cursor-pointer ${
+                  viewMode === "listView" ? "border-2 border-[#AB1F24]" : ""
+                }`}
+              />
+              <img
+                src="../src/assets/images/List.jpg"
+                onClick={() => setViewMode("gridView")}
+                className={`cursor-pointer ${
+                  viewMode === "gridView" ? "border-2 border-[#AB1F24]" : ""
+                }`}
+              />
             </div>
           </div>
         </div>
@@ -151,7 +191,7 @@ export default function JobSearch() {
           </span>{" "}
           "
         </p>
-        <hr className="mb-6" />
+        <hr className="mt-6" />
 
         {filteredJobs.length === 0 ? (
           <div className="flex flex-col justify-center items-center mt-14">
@@ -163,13 +203,20 @@ export default function JobSearch() {
               Hãy sử dụng một từ khóa hoặc tiêu chí lọc khác
             </p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredJobs.map((job: any) => (
-              <div key={job.id} className="bg-white rounded-md border p-5">
-                <div className="flex gap-5">
-                  <div className="w-36">
-                    <img src={job.thumbnail} alt="" className="w-full" />
+        ) : viewMode === "listView" ? (
+          <div className="w-full mt-[22px]">
+            {filteredJobs.map((job) => (
+              <div
+                key={job.id}
+                className="flex justify-between items-center border mt-[22px] rounded-md"
+              >
+                <div className="h-[160px] pt-[20px] p-4 flex">
+                  <div className="w-[120px] mr-6">
+                    <img
+                      src={job.thumbnail}
+                      alt=""
+                      className="w-full h-full object-cover rounded"
+                    />
                   </div>
                   <div className="flex-1">
                     <h2 className="font-semibold text-lg mb-2">{job.title}</h2>
@@ -193,40 +240,100 @@ export default function JobSearch() {
                     ))}
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-4 mt-4">
-                  <div className="flex items-center">
+                <div className="w-[185px] h-[120px] mr-5">
+                  <span className="flex justify-end text-lg text-[#BC2228] font-semibold">
+                    {job.salaryFrom} - {job.salaryTo} man
+                  </span>
+                  <div className="flex justify-between items-center">
+                    <div className="flex mt-14 gap-[12px] ml-3">
+                      <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
+                        Ứng tuyển
+                      </button>
+                      <button className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
+                        <img src="../src/assets/images/heart.svg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-6 mt-[24px]">
+            {filteredJobs.map((job) => (
+              <div
+                key={job.id}
+                className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
+              >
+                <div className="flex gap-5">
+                  <div className="w-36">
+                    <img src={job.thumbnail} alt="" />
+                  </div>
+                  <div className="w-full">
+                    <h1 className="font-semibold text-lg w-[256px]">
+                      {job.title}
+                    </h1>
+                    <div className="flex flex-wrap gap-2">
+                      {job.positionEmployee.map((position, index) => (
+                        <button
+                          key={index}
+                          className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                            position === "Senior"
+                              ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                              : position === "Fresher"
+                              ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                              : position === "Junior"
+                              ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                              : position === "Middle"
+                              ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                              : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                          }`}
+                        >
+                          {position}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-5 pt-4">
+                  <div className="flex gap-2 items-center">
                     <img
                       src="../src/assets/images/money.svg"
                       alt=""
-                      className="w-6 h-6 mr-2"
+                      className="w-6 h-6"
                     />
-                    <p className="text-[#3D3D3D]">
-                      {job.salaryFrom}-{job.salaryTo} man
+                    <p className="text-[#3D3D3D] whitespace-nowrap">
+                      {job.salaryFrom} - {job.salaryTo} man
                     </p>
                   </div>
-                  <div className="flex items-center">
-                    <img src={job.flagImage} alt="" className="w-6 h-6 mr-2" />
-                    <p className="text-[#3D3D3D]">{job.location}</p>
+                  <div className="flex gap-2 items-center">
+                    <img src={job.flagImage} alt="" className="w-6 h-6" />
+                    <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                      {job.location}
+                    </p>
                   </div>
-                  <div className="flex items-center">
+                  <div className="flex gap-2 items-center">
                     <img
                       src="../src/assets/images/briefcase.png"
                       alt=""
-                      className="w-6 h-6 mr-2"
+                      className="w-6 h-6"
                     />
-                    <p className="text-[#3D3D3D]">{job.jobType}</p>
+                    <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                      {job.jobType}
+                    </p>
                   </div>
                 </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="text-[#848484] text-sm">
-                    Cập nhật {job.createAt} - Còn <b>{job.updateAt}</b> ngày để
-                    ứng tuyển
+                <div className="pt-4 flex justify-between">
+                  <span className="text-[#848484] font-normal text-sm whitespace-nowrap">
+                    Cập nhật{" "}
+                    {new Date(job.updateAt).toLocaleTimeString("vi-VN")} giờ
+                    trước - Còn <b>{job.applyAcount}</b> ngày để ứng tuyển
                   </span>
-                  <button className="w-8 h-8 bg-white flex items-center justify-center rounded-md border border-[#DDDDDD] shadow-sm">
+                  <button className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
                     <img
                       src="../src/assets/images/heart.svg"
                       alt=""
-                      className="w-4 h-4"
+                      className="w-[16px] h-[16px]"
                     />
                   </button>
                 </div>
@@ -235,7 +342,9 @@ export default function JobSearch() {
           </div>
         )}
       </div>
-      <Footer />
+      <div className="mt-20">
+        <Footer />
+      </div>
     </div>
   );
 }

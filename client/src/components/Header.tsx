@@ -18,7 +18,7 @@ export default function Header() {
   const isActive = (path: any) => {
     return location.pathname === path ||
       (path === "/job-options" &&
-        ["/job-search", "/saved-jobs"].includes(location.pathname))
+        ["/job-search", "/job-saved"].includes(location.pathname))
       ? "text-red-500"
       : "text-black";
   };
@@ -53,7 +53,7 @@ export default function Header() {
               </p>
               <p
                 className="flex items-center gap-2 p-2 cursor-pointer hover:bg-gray-100"
-                onClick={() => handleClick("/saved-jobs")}
+                onClick={() => handleClick("/job-saved")}
               >
                 <img src="../src/assets/images/heart.svg" alt="" /> Việc làm đã
                 lưu
