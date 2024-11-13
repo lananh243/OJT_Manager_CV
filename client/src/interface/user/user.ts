@@ -13,7 +13,15 @@ export interface User {
     address: string,
     emailVerified: 0,
     phone: string,
-    role: "user",
+    role: "",
+    enterprice?: {
+        businessLicense: string
+        companySize: number
+        industry: string
+        introduction: string
+        websiteUrl: string
+        status: string
+    }
     deletedAt: string,
     permissionList: [],
     position: string,

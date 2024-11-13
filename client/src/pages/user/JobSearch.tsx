@@ -173,21 +173,24 @@ export default function JobSearch() {
                   </div>
                   <div className="flex-1">
                     <h2 className="font-semibold text-lg mb-2">{job.title}</h2>
-                    <button
-                      className={`px-3 py-1 text-sm font-medium rounded-full ${
-                        job.positionEmployee === "Senior"
-                          ? "bg-[#FEF3F2] text-[#B42318]"
-                          : job.positionEmployee === "Fresher"
-                          ? " bg-[#ECFDF3] text-[#027A48]"
-                          : job.positionEmployee === "Junior"
-                          ? "bg-[#EEF4FF] text-[#6941C6]"
-                          : job.positionEmployee === "Middle"
-                          ? "bg-[#FFF6ED] text-[#C4320A]"
-                          : "bg-[#FEF3F2] text-[#B42318]"
-                      }`}
-                    >
-                      {job.positionEmployee}
-                    </button>
+                    {job.positionEmployee.map((position:any, index:number) => (
+                      <button
+                        key={index}
+                        className={`px-3 py-1 flex-col-1 gap-[10px] text-sm font-medium rounded-full ${
+                          position === "Senior"
+                            ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                            : position === "Fresher"
+                            ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                            : position === "Junior"
+                            ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                            : position === "Middle"
+                            ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                            : "w-[30px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                        }`}
+                      >
+                        {position}
+                      </button>
+                    ))}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-4 mt-4">

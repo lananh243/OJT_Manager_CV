@@ -5,11 +5,11 @@
       "password": "123456",
       "status": "active",
       "id": 1731317083839,
-      "firstName": "Đỗ",
+      "firstName": "Thu Quỳnh",
       "lastName": "Hữu Duy",
-      "userName": "duy",
-      "gender": "male",
-      "createAt": "2024-11-11T09:24:43.839Z",
+      "userName": "Quynh",
+      "gender": "female",
+      "createAt": "2005-04-01",
       "updateAt": "2024-11-11T09:24:43.839Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
       "address": "Hà Nội",
@@ -124,7 +124,9 @@
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": ["Fresher"],
+      "positionEmployee": [
+        "Fresher"
+      ],
       "description": "Develop and maintain software applications",
       "company": "XYZ Corp",
       "location": "Nhật Bản",
@@ -146,7 +148,9 @@
     {
       "id": 2,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -168,7 +172,9 @@
     {
       "id": 3,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -190,7 +196,9 @@
     {
       "id": 4,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -212,7 +220,12 @@
     {
       "id": 5,
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior",
+        "Middle",
+        "+1"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -234,7 +247,9 @@
     {
       "id": 6,
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
@@ -391,16 +406,34 @@
       "cv": {
         "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
         "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-        "updateDate": "23:26:28 12/11/2024"
+        "updateDate": "23:26:28 12/11/2024",
+        "status": false,
+        "cvLanguage": 
+          {
+            "id": 1,
+            "code": "vi",
+            "name": "viet-nam",
+            "status": "active"
+          }
+        
       },
-      "userId": 1731317223976,
+      "userId": 1731317083839,
       "id": 1
     },
     {
       "cv": {
         "title": "[CV] Project Manager - Đỗ Hữu Duy. DPF",
         "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-tieng-anh-3-1-1-4.jpg?alt=media&token=78311e11-783a-420b-9d8c-da74a8fe1e53",
-        "updateDate": "23:27:14 12/11/2024"
+        "updateDate": "23:27:14 12/11/2024",
+        "status": false,
+        "cvLanguage": 
+          {
+            "id": 2,
+            "code": "en",
+            "name": "english",
+            "status": "active"
+          }
+        
       },
       "userId": 1731317223976,
       "id": 2
@@ -409,7 +442,16 @@
       "cv": {
         "title": "[CV] Full-stack Developer - Nguyễn Việt An. DPF",
         "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-xin-viec-it-cho-nguoi-chua-co-kinh-nghiem-02-e1704367170554.jpg?alt=media&token=0eba15b8-635a-4943-b9cd-42f0991b91c4",
-        "updateDate": "23:27:51 12/11/2024"
+        "updateDate": "23:27:51 12/11/2024",
+        "status": false,
+        "cvLanguage": 
+          {
+            "id": 3,
+            "code": "jp",
+            "name": "japan",
+            "status": "active"
+          }
+        
       },
       "userId": 1731317223976,
       "id": 3
