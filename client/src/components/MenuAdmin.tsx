@@ -9,6 +9,9 @@ export default function MenuAdmin() {
   const handleCompany = () => {
     navigate("/admin/company-manager",);
   };
+  const handleCV = ()=>{
+    navigate("/admin/cv-manager");
+  }
   return (
     <div>
       <div className="w-[250px] h-screen bg-red-600 p-[17px] ">
@@ -27,7 +30,9 @@ export default function MenuAdmin() {
           >
             Người dùng
           </li>
-          <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
+          <li
+            onClick={handleCV}
+           className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
             CV
           </li>
           <li

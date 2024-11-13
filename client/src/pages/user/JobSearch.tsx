@@ -218,69 +218,26 @@ export default function JobSearch() {
                       className="w-full h-full object-cover rounded"
                     />
                   </div>
-                  <div className="flex-grow">
-                    <div>
-                      <p className="text-[#AB1F24] text-xl font-semibold">
-                        {job.title}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {job.positionEmployee.map((position, index) => (
-                          <button
-                            key={index}
-                            className={`mt-3 h-[26px] rounded-2xl font-medium ${
-                              position === "Senior"
-                                ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
-                                : position === "Fresher"
-                                ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
-                                : position === "Junior"
-                                ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
-                                : position === "Middle"
-                                ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
-                                : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
-                            }`}
-                          >
-                            {position}
-                          </button>
-                        ))}
-                      </div>
-                      <div className="mt-2 flex gap-8">
-                        <div className="flex gap-3 items-center">
-                          <img
-                            src="../src/assets/images/clock.jpg"
-                            alt=""
-                            className="w-[16px] h-[16px]"
-                          />
-                          <p className="text-[#3D3D3D]">
-                            Cập nhật{" "}
-                            {new Date(job.updateAt).toLocaleTimeString("vi-VN")}{" "}
-                            giờ trước
-                          </p>
-                        </div>
-                        <div className="flex gap-3 items-center">
-                          <img
-                            src={job.flagImage}
-                            alt=""
-                            className="w-[16px] h-[16px]"
-                          />
-                          <p className="text-[#3D3D3D]">{job.location}</p>
-                        </div>
-                        <div className="flex gap-3 items-center">
-                          <img
-                            src="../src/assets/images/briefcase.png"
-                            alt=""
-                            className="w-[16px] h-[16px]"
-                          />
-                          <p className="text-[#3D3D3D]">{job.jobType}</p>
-                        </div>
-                      </div>
-                      <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2">
-                        Còn{" "}
-                        <span className="font-normal pl-1 pr-1">
-                          {job.applyAcount}
-                        </span>{" "}
-                        ngày để ứng tuyển
-                      </span>
-                    </div>
+                  <div className="flex-1">
+                    <h2 className="font-semibold text-lg mb-2">{job.title}</h2>
+                    {job.positionEmployee.map((position:any, index:number) => (
+                      <button
+                        key={index}
+                        className={`px-3 py-1 flex-col-1 gap-[10px] text-sm font-medium rounded-full ${
+                          position === "Senior"
+                            ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                            : position === "Fresher"
+                            ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                            : position === "Junior"
+                            ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                            : position === "Middle"
+                            ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                            : "w-[30px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                        }`}
+                      >
+                        {position}
+                      </button>
+                    ))}
                   </div>
                 </div>
                 <div className="w-[185px] h-[120px] mr-5">

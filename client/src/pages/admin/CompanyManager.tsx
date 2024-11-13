@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { message } from "antd";
 import { User } from "../../interface/user/user";
+import MenuAdmin from "../../components/MenuAdmin";
 import { Company } from "../../interface/company/Conpany";
 
 export default function CompanyManager() {
@@ -52,14 +53,6 @@ export default function CompanyManager() {
   useEffect(() => {
     fetchUsers();
   }, []);
-
-  const navigate = useNavigate();
-  const handleUser = () => {
-    navigate("/admin/user");
-  };
-  const handleCompany = () => {
-    navigate("/admin/company-manager");
-  };
 
   const handleAddCompany = async () => {
     try {
@@ -117,38 +110,8 @@ export default function CompanyManager() {
   return (
     <div className="flex">
       {/* Sidebar */}
-      <div className="w-[250px] h-screen bg-red-600 p-4">
-        <img
-          className="w-[200px] h-[50px] bg-white p-2 mx-auto rounded-lg"
-          src="../src/assets/images/Logo.png"
-          alt="Logo"
-        />
-        <hr className="my-4 border-gray-300" />
-        <ul className="flex flex-col gap-4 text-white">
-          <li
-            onClick={handleUser}
-            className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white hover:text-black w-[250px] cursor-pointer"
-          >
-            Người dùng
-          </li>
-          <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white hover:text-black w-[250px] cursor-pointer">
-            CV
-          </li>
-          <li
-            onClick={handleCompany}
-            className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white hover:text-black w-[250px] cursor-pointer"
-          >
-            Doanh nghiệp
-          </li>
-          <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white hover:text-black w-[250px] cursor-pointer">
-            Công việc
-          </li>
-          <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white hover:text-black w-[250px] cursor-pointer">
-            Chứng chỉ
-          </li>
-        </ul>
-      </div>
 
+      <MenuAdmin></MenuAdmin>
       {/* Main Content */}
       <div className="flex-1 p-8 bg-gray-100 min-h-screen">
         <h1 className="text-3xl font-bold mb-4">Danh sách Doanh nghiệp</h1>

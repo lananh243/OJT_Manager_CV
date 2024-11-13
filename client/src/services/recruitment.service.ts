@@ -4,27 +4,27 @@ import apiInstance from "../api/instance";
 
 // API tìm kiếm 
 export const searchRecruitment: any = createAsyncThunk(
-    "related/searchRecruitment",
+    "jobs/searchRecruitment",
     async (searchItem: string) => {
-        const response = await apiInstance.get(`related?related_like=${searchItem}`);
+        const response = await apiInstance.get(`jobs?title_like=${searchItem}`);
         return response.data
     }
 )
 
 // API lay tin tuyen dung
-export const getAllRecruiment: any = createAsyncThunk(
-    "related/getAllRecruiment",
+export const getAllRecruiments: any = createAsyncThunk(
+    "jobs/getAllRecruiments",
     async () => {
-        const response = await apiInstance.get("related");
+        const response = await apiInstance.get("jobs");
         return response.data
     }
 )
 
 // API xóa tin tuyen dung
 export const deleteRecruiment: any = createAsyncThunk(
-    "related/getAllRecruiment",
+    "jobs/getAllRecruiment",
     async (id: number) => {
-        const response = await apiInstance.delete(`related/${id}`);
-        return response.data
+       await apiInstance.delete(`jobs/${id}`);
+        return id
     }
 )
