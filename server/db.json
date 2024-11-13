@@ -1,10 +1,10 @@
 {
   "users": [
     {
-      "email": "quỳnh@gmail.com",
+      "email": "quynh@gmail.com",
       "password": "123456",
       "status": "active",
-      "id": 1731317223976,
+      "id": 1731317083839,
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
       "userName": "duy",
@@ -15,7 +15,16 @@
       "address": "Hà Nội",
       "emailVerified": 0,
       "phone": "0968877859",
-      "role": "user",
+      "role": "enterpise",
+      "enterprice": {
+        "id": 1,
+        "companysize": 500,
+        "industry": "CNTT",
+        "introduction": "",
+        "websiteUrl": "",
+        "businessLicense": "Hữu han 1 thành viên",
+        "status": ""
+      },
       "deletedAt": "",
       "permissionList": [],
       "position": "Project Manager",
@@ -29,7 +38,7 @@
       "email": "lananh@gmail.com",
       "password": "123456",
       "status": "active",
-      "id": 1761318223978,
+      "id": 1731317223976,
       "firstName": "Nguyễn",
       "lastName": "Việt An",
       "userName": "an",
@@ -40,7 +49,16 @@
       "address": "Hải Phòng",
       "emailVerified": 0,
       "phone": "",
-      "role": "user",
+      "role": "enterpise",
+      "enterprice": {
+        "id": 2,
+        "companysize": 500,
+        "industry": "CNTT",
+        "introduction": "",
+        "websiteUrl": "",
+        "businessLicense": " hợp danh",
+        "status": ""
+      },
       "deletedAt": "",
       "permissionList": [],
       "position": "Full-stack Developer",
@@ -66,6 +84,7 @@
       "emailVerified": 0,
       "phone": "",
       "role": "user",
+      "enterprice": {},
       "deletedAt": "",
       "permissionList": [],
       "position": "Tester",
@@ -237,7 +256,9 @@
     {
       "id": 7,
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": ["Fresher"],
+      "positionEmployee": [
+        "Fresher"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -259,7 +280,10 @@
     {
       "id": 8,
       "title": "Junior/Middle VueJS",
-      "positionEmployee": ["Junior", "Middle"],
+      "positionEmployee": [
+        "Junior",
+        "Middle"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -281,7 +305,9 @@
     {
       "id": 9,
       "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -333,59 +359,31 @@
       "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo"
     }
   ],
-  "calendar": [
+  "companies": [
     {
       "id": 1,
-      "date": "15/09/2024",
-      "time": "15:00",
-      "format": "Offline",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
     },
     {
       "id": 2,
-      "nameCandidate": "Đỗ Phú Quý",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "format": "Online",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
-    },
-    {
-      "id": 1,
-      "title": "Front-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
-    },
-    {
-      "id": 2,
-      "title": "UX/UI Designer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     },
     {
       "id": 3,
-      "title": "Back-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
     },
     {
-      "id": 3,
-      "title": "Back-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "id": 4,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 5,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     }
   ],
   "profile-cv": [
