@@ -148,14 +148,9 @@ export default function CandidateDetail() {
                 </p>
                 <div className="flex justify-between items-center mt-4">
                   <div className="flex gap-4">
-                    <button
+                    <a
+                      href="https://f2-vn.joboko.com/202411/13/nguyen-thi-lan-anh_3071692_Joboko_5ef4e67ab5d4fed7_3071692.pdf?s=1731437191&_gl=1*q8izsz*_gcl_aw*R0NMLjE3MzEzOTgzMDYuQ2owS0NRaUE4OGE1QmhEUEFSSXNBRmo1OTVqX3hWbUwtbEwzbjBjTUhNZ0lneFpUempKekRGSHZMbTI5Sk9KRC01MlE1Uzk1cUIxLXpnc2FBaUFGRUFMd193Y0I.*_gcl_au*NzE3MDMxODA4LjE3MzEzOTc4ODI.*_ga*MTUwODA5MDcxNy4xNzMxMzk3ODgy*_ga_4J9J0KMYQD*MTczMTQzNjQ4NC40LjEuMTczMTQzNzE4OS4yMS4wLjA."
                       className="w-[75px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2"
-                      onClick={() =>
-                        window.open(
-                          "https://f2-vn.joboko.com/202411/13/nguyen-thi-lan-anh_3071692_Joboko_5ef4e67ab5d4fed7_3071692.pdf?s=1731437191&_gl=1*q8izsz*_gcl_aw*R0NMLjE3MzEzOTgzMDYuQ2owS0NRaUE4OGE1QmhEUEFSSXNBRmo1OTVqX3hWbUwtbEwzbjBjTUhNZ0lneFpUempKekRGSHZMbTI5Sk9KRC01MlE1Uzk1cUIxLXpnc2FBaUFGRUFMd193Y0I.*_gcl_au*NzE3MDMxODA4LjE3MzEzOTc4ODI.*_ga*MTUwODA5MDcxNy4xNzMxMzk3ODgy*_ga_4J9J0KMYQD*MTczMTQzNjQ4NC40LjEuMTczMTQzNzE4OS4yMS4wLjA.",
-                          "_blank"
-                        )
-                      }
                     >
                       <img
                         src="../src/assets/images/eye.svg"
@@ -163,8 +158,11 @@ export default function CandidateDetail() {
                         className="w-4 h-4"
                       />
                       <span className="text-xs">Xem CV</span>
-                    </button>
-                    <button className="w-[85px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2">
+                    </a>
+                    <a
+                      href="https://f2-vn.joboko.com/202411/13/nguyen-thi-lan-anh_3071692_Joboko_5ef4e67ab5d4fed7_3071692.pdf?s=1731437191&_gl=1*q8izsz*_gcl_aw*R0NMLjE3MzEzOTgzMDYuQ2owS0NRaUE4OGE1QmhEUEFSSXNBRmo1OTVqX3hWbUwtbEwzbjBjTUhNZ0lneFpUempKekRGSHZMbTI5Sk9KRC01MlE1Uzk1cUIxLXpnc2FBaUFGRUFMd193Y0I.*_gcl_au*NzE3MDMxODA4LjE3MzEzOTc4ODI.*_ga*MTUwODA5MDcxNy4xNzMxMzk3ODgy*_ga_4J9J0KMYQD*MTczMTQzNjQ4NC40LjEuMTczMTQzNzE4OS4yMS4wLjA."
+                      className="w-[85px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2"
+                    >
                       <svg
                         width="16"
                         height="16"
@@ -185,7 +183,7 @@ export default function CandidateDetail() {
                         />
                       </svg>
                       <span className="text-xs">Tải xuống</span>
-                    </button>
+                    </a>
                   </div>
                   <button className="h-[24px] w-[24px] rounded-full bg-[#abaaaa] flex justify-center items-center">
                     <img
