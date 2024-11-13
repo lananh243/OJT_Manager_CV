@@ -1,22 +1,38 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
-import MenuBusiness from "../../components/MenuBusiness";
 import Footer from "../../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllRecruiment } from "../../services/recruitment.service";
+import {
+  deleteRecruiment,
+  getAllRecruiments,
+  searchRecruitment,
+} from "../../services/recruitment.service";
+import MenuEnterprise from "../../components/MenuEnterprise";
 
 export default function RecruitmentNews() {
-  const dispatch = useDispatch()
-  const recruimentState = useSelector((state: any) => state.related.relatedState);
+  const dispatch = useDispatch();
+  const [search, setSearch] = useState<string>("");
+  const handleSearch = async(e:React.ChangeEvent<HTMLInputElement>)=>{
+    setSearch(e.target.value)
+    await dispatch(searchRecruitment(e.target.value))
+  }
+
+  const recruimentState = useSelector((state: any) => state.jobs.jobsState);
+  console.log(recruimentState);
 
   useEffect(() => {
-    dispatch(getAllRecruiment())
-  }, [dispatch])
+    dispatch(getAllRecruiments());
+  }, [dispatch]);
+
+  const handleDelete = (id: number) => {
+    dispatch(deleteRecruiment(id));
+  };
+
   return (
     <>
       <Header />
       <div className="flex">
-        <MenuBusiness />
+        <MenuEnterprise />
         <div className="bg-gray-100 w-full">
           <div className="container mx-auto p-6 space-y-6">
             <h1 className="text-2xl font-semibold">Quản lý tin tuyển dụng</h1>
@@ -57,6 +73,8 @@ export default function RecruitmentNews() {
             <div className="relative bg-white w-[982px] h-[792px]">
               <div className="pt-10 px-10">
                 <input
+                value={search}
+                  onInput={handleSearch}
                   type="text"
                   placeholder="Tìm kiếm tin tuyển dụng theo tiêu đề hoặc mã tin"
                   className="w-[454px] h-11 max-w-xl pl-10 pr-4 py-2 border rounded-md"
@@ -91,113 +109,139 @@ export default function RecruitmentNews() {
                     </tr>
                   </thead>
                   <tbody className="bg-white  divide-y divide-gray-200">
-                    {
-                      recruimentState.map((item:any, index:any) => (
-                        <tr>
-                      <img
-                        className="pt-6 px-4"
-                        src="../src/assets/icons/edit-2.png"
-                        alt=""
-                      />{" "}
-                      <br />
-                      <img
-                        className="px-4 w-12"
-                        src="../src/assets/icons/trash.png"
-                        alt=""
-                      />
-                      
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-gray-500 h-5 bg-gray-200 rounded items-center ">#123456</span>
-                            <span className="text-xs px-2 py-0.5 rounded bg-green-100 text-green-700">
-                              Đang hiển thị
+                    {recruimentState.map((item: any, index: any) => (
+                      <tr>
+                        <img
+                          className="pt-6 px-4"
+                          src="../src/assets/icons/edit-2.png"
+                          alt=""
+                        />{" "}
+                        <br />
+                        <img
+                          onClick={() => handleDelete(item.id)}
+                          className="px-4 w-12"
+                          src="../src/assets/icons/trash.png"
+                          alt=""
+                        />
+                        <td className="px-6 py-4">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-gray-500 h-5 bg-gray-200 rounded items-center ">
+                                #123456
+                              </span>
+                              <span className="text-xs px-2 py-0.5 rounded bg-green-100 text-green-700">
+                                Đang hiển thị
+                              </span>
+                            </div>
+                            <div className="font-medium text-[14px]">
+                              {item.title}
+                            </div>
+                            <div className="text-sm text-gray-500">
+                              {item.description}
+                            </div>
+                            <button className="bg-red-100 rounded-md w-[110px]  h-[30px] text-red-800">
+                              Xem CV (20)
+                            </button>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span>
+                                <img
+                                  src="../src/assets/icons/people.png"
+                                  alt=""
+                                />
+                              </span>
+                              <span className="text-[12px]">
+                                Lượt ứng tuyển:
+                              </span>
+                              <span className="text-[12px] font-medium">
+                                {item.applyAcount}
+                              </span>
+                            </div>
+                            <div></div>
+                            <span>
+                              <img
+                                src="../src/assets/icons/calendar-2.png"
+                                alt=""
+                              />
+                            </span>
+                            <span className="text-[12px]">
+                              {item.createAt} - Hiện tại
                             </span>
                           </div>
-                          <div className="font-medium text-[14px]">
-                            {item.title}
+                        </td>
+                        <td className="px-6 py-4">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span>
+                                <img
+                                  src="../src/assets/icons/people.png"
+                                  alt=""
+                                />
+                              </span>
+                              <span className="text-[12px]">
+                                Lượt ứng tuyển:
+                              </span>
+                              <span className="text-[12px] font-medium">
+                                18
+                              </span>
+                            </div>
+                            <div></div>
+                            <span>
+                              <img
+                                src="../src/assets/icons/calendar-2.png"
+                                alt=""
+                              />
+                            </span>
+                            <span className="text-[12px]">
+                              {item.createAt} - Hiện tại
+                            </span>
                           </div>
-                          <div className="text-sm text-gray-500">
-                           {item.description}
-                          </div>
-                          <button className="bg-red-100 rounded-md w-[110px]  h-[30px] text-red-800">
-                            Xem CV (20)
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <span><img src="../src/assets/icons/people.png" alt="" /></span>
-                            <span className="text-[12px]">Lượt ứng tuyển:</span>
-                            <span className="text-[12px] font-medium">18</span>
-                          </div>
-                          <div>
-                            
-                          </div>
-                          <span><img src="../src/assets/icons/calendar-2.png" alt="" /></span>
-                          <span className="text-[12px]">10/10/2024 - Hiện tại</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4"></td>
-                    </tr>
-                      ))
-                    }
-                    
+                        </td>
+                        <td className="px-6 py-4"></td>
+                      </tr>
+                    ))}
                   </tbody>
-                  
                 </table>
-                  {/* phan trang */}
-          <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[450px] ">
-            <div className="flex items-center space-x-2">
-              {/* <!-- Page number 1 (active) --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold">
-                1
-              </div>
+                {/* phan trang */}
+                <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[450px] ">
+                  <div className="flex items-center space-x-2">
+                    {/* <!-- Page number 1 (active) --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold">
+                      1
+                    </div>
 
-              {/* <!-- Page number 2 --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200 cursor-pointer">
-                2
-              </div>
+                    {/* <!-- Page number 2 --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200 cursor-pointer">
+                      2
+                    </div>
 
-              {/* <!-- Dots --> */}
-              <div className="text-gray-600">...</div>
+                    {/* <!-- Dots --> */}
+                    <div className="text-gray-600">...</div>
 
-              {/* <!-- Page number 8 --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  cursor-pointer">
-                8
-              </div>
+                    {/* <!-- Page number 8 --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  cursor-pointer">
+                      8
+                    </div>
 
-              {/* <!-- Page number 9 --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 hover:bg-gray-200 cursor-pointer">
-                9
-              </div>
+                    {/* <!-- Page number 9 --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 hover:bg-gray-200 cursor-pointer">
+                      9
+                    </div>
 
-              {/* <!-- Previous arrow button --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                &lt;
-              </div>
+                    {/* <!-- Previous arrow button --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
+                      &lt;
+                    </div>
 
-              {/* <!-- Next arrow button --> */}
-              <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                &gt;
-              </div>
-            </div>
-          </div>
+                    {/* <!-- Next arrow button --> */}
+                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
+                      &gt;
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
