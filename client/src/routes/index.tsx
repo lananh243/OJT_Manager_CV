@@ -18,6 +18,7 @@ import HomepageBusiness from "../pages/enterprise/HomepageBusiness";
 import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
 import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
 import CompanyManager from "../pages/admin/CompanyManager";
+import CandidateDetail from "../pages/user/CandidateDetail";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -38,11 +39,15 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path:"/manage-cv" ,element:<ManageCV/> ,children:[{}]},
-  { path:"/admin" ,element:<AdminHome/> ,children:[{}]},
-  { path:"/admin/user" ,element:<User/> ,children:[{}]},
-  { path:"/homepageBusiness" ,element:<HomepageBusiness/> ,children:[{}]},
-  { path:"/calendarBusiness" ,element:<CalenderBusiness/> ,children:[{}]},
-  { path:"/recruitmentNew" ,element:<RecruitmentNews/> ,children:[{}]},
-  { path:"/admin/company-manager" ,element:<CompanyManager/> ,children:[{}]},
+  { path: "/manage-cv", element: <ManageCV />, children: [{}] },
+  { path: "/admin", element: <AdminHome />, children: [{}] },
+  { path: "/admin/user", element: <User />, children: [{}] },
+  { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
+  { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
+  { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
+  {
+    path: "/admin/company-manager",
+    element: <CompanyManager />,
+    children: [{}],
+  },
 ]);
