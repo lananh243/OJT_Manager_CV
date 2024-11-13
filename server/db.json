@@ -1,20 +1,30 @@
 {
   "users": [
     {
+      "email": "quynh@gmail.com",
+      "password": "123456",
+      "status": "active",
       "id": 1731317083839,
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
-      "email": "john.doe@example.com",
       "userName": "duy",
       "gender": "male",
-      "status": "active",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-11T09:24:43.839Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
       "address": "Hà Nội",
       "emailVerified": 0,
       "phone": "0968877859",
-      "role": "user",
+      "role": "enterpise",
+      "enterprice": {
+        "id": 1,
+        "companysize": 500,
+        "industry": "CNTT",
+        "introduction": "",
+        "websiteUrl": "",
+        "businessLicense": "Hữu han 1 thành viên",
+        "status": ""
+      },
       "deletedAt": "",
       "permissionList": [],
       "position": "Project Manager",
@@ -39,7 +49,16 @@
       "address": "Hải Phòng",
       "emailVerified": 0,
       "phone": "",
-      "role": "user",
+      "role": "enterpise",
+      "enterprice": {
+        "id": 2,
+        "companysize": 500,
+        "industry": "CNTT",
+        "introduction": "",
+        "websiteUrl": "",
+        "businessLicense": " hợp danh",
+        "status": ""
+      },
       "deletedAt": "",
       "permissionList": [],
       "position": "Full-stack Developer",
@@ -65,6 +84,7 @@
       "emailVerified": 0,
       "phone": "",
       "role": "user",
+      "enterprice": {},
       "deletedAt": "",
       "permissionList": [],
       "position": "Tester",
@@ -100,13 +120,11 @@
       "idCertificate": 5
     }
   ],
-  "related": [
+  "jobs": [
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": [
-        "Fresher"
-      ],
+      "positionEmployee": ["Fresher"],
       "description": "Develop and maintain software applications",
       "company": "XYZ Corp",
       "location": "Nhật Bản",
@@ -128,9 +146,7 @@
     {
       "id": 2,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": [
-        "Junior"
-      ],
+      "positionEmployee": ["Junior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -152,9 +168,7 @@
     {
       "id": 3,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -176,9 +190,7 @@
     {
       "id": 4,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -200,12 +212,7 @@
     {
       "id": 5,
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle",
-        "+1"
-      ],
+      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -227,9 +234,7 @@
     {
       "id": 6,
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": [
-        "Junior"
-      ],
+      "positionEmployee": ["Junior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
@@ -354,61 +359,60 @@
       "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo"
     }
   ],
-  "calendar": [
+  "companies": [
     {
       "id": 1,
-      "date": "15/09/2024",
-      "time": "15:00",
-      "format": "Online",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
     },
     {
       "id": 2,
-      "title": "Front-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     },
     {
       "id": 3,
-      "title": "UX/UI Designer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
     },
     {
       "id": 4,
-      "title": "Back-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     },
     {
       "id": 5,
-      "title": "Back-end Developer",
-      "nameCandidate": "Đỗ Phú Quý",
-      "cv": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF",
-      "date": "15/09/2024",
-      "time": "15:00",
-      "location": "http://zoom-meeting/fAfjvslsrg/jdjsaoijdjjfw-alPJF"
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    }
+  ],
+  "profile-cv": [
+    {
+      "cv": {
+        "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+        "updateDate": "23:26:28 12/11/2024"
+      },
+      "userId": 1731317223976,
+      "id": 1
     },
     {
-      "title": "",
-      "company": "",
-      "nameCandidate": "",
-      "cv": "",
-      "date": "20/11/2024",
-      "time": "03:08",
-      "meetingLink": "ádfghjkhgfdsa",
-      "location": "",
-      "id": 6
+      "cv": {
+        "title": "[CV] Project Manager - Đỗ Hữu Duy. DPF",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-tieng-anh-3-1-1-4.jpg?alt=media&token=78311e11-783a-420b-9d8c-da74a8fe1e53",
+        "updateDate": "23:27:14 12/11/2024"
+      },
+      "userId": 1731317223976,
+      "id": 2
+    },
+    {
+      "cv": {
+        "title": "[CV] Full-stack Developer - Nguyễn Việt An. DPF",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-xin-viec-it-cho-nguoi-chua-co-kinh-nghiem-02-e1704367170554.jpg?alt=media&token=0eba15b8-635a-4943-b9cd-42f0991b91c4",
+        "updateDate": "23:27:51 12/11/2024"
+      },
+      "userId": 1731317223976,
+      "id": 3
     }
   ]
 }

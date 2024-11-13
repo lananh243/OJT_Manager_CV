@@ -2,7 +2,6 @@ import ApplyJobs from "../pages/user/ApplyJobs";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import Candidate from "../pages/user/Candidate";
-import CandidateDetail from "../pages/user/CandidateDetail";
 import JobList from "../pages/user/JobList";
 import InfoBusiness from "../pages/user/InfoBusiness";
 import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
@@ -18,6 +17,8 @@ import User from "../pages/admin/User";
 import HomepageBusiness from "../pages/enterprise/HomepageBusiness";
 import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
 import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
+import CompanyManager from "../pages/admin/CompanyManager";
+import CandidateDetail from "../pages/user/CandidateDetail";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -25,7 +26,11 @@ export const routes = createBrowserRouter([
   { path: "/login", element: <Login />, children: [{}] },
   { path: "/register", element: <Register />, children: [{}] },
   { path: "/candidate", element: <Candidate />, children: [{}] },
-  { path: "/candidate-detail", element: <CandidateDetail />, children: [{}] },
+  {
+    path: "/candidate-detail/:id",
+    element: <CandidateDetail />,
+    children: [{}],
+  },
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
   { path: "/inforbusiness", element: <InfoBusiness />, children: [{}] },
@@ -34,12 +39,15 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path:"/manage-cv" ,element:<ManageCV/> ,children:[{}]},
-  { path:"/admin" ,element:<AdminHome/> ,children:[{}]},
-  { path:"/admin/user" ,element:<User/> ,children:[{}]},
-  { path:"/homepageBusiness" ,element:<HomepageBusiness/> ,children:[{}]},
-  { path:"/calendarBusiness" ,element:<CalenderBusiness/> ,children:[{}]},
-  { path:"/recruitmentNew" ,element:<RecruitmentNews/> ,children:[{}]}
-
-
+  { path: "/manage-cv", element: <ManageCV />, children: [{}] },
+  { path: "/admin", element: <AdminHome />, children: [{}] },
+  { path: "/admin/user", element: <User />, children: [{}] },
+  { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
+  { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
+  { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
+  {
+    path: "/admin/company-manager",
+    element: <CompanyManager />,
+    children: [{}],
+  },
 ]);
