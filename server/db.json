@@ -519,5 +519,49 @@
       "name": "Spanish",
       "status": false
     }
+  ],
+  "jobs-saved": [
+    {
+      "idUser": 1731317083839,
+      "jobs": {
+        "id": 2,
+        "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
+        "positionEmployee": [
+          "Junior"
+        ],
+        "location": "Nhật Bản",
+        "createAt": "2024-04-02T10:00:00Z",
+        "updateAt": "2024-10-01T15:00:00Z",
+        "jobType": "Toàn thời gian ",
+        "salaryFrom": 500,
+        "salaryTo": 700,
+        "status": "active",
+        "thumbnail": "../src/assets/images/Goup2-IMG.png",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "applyAcount": 3
+      },
+      "id": 2
+    },
+    {
+      "idUser": 1731317083839,
+      "jobs": {
+        "id": 1,
+        "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
+        "positionEmployee": [
+          "Fresher"
+        ],
+        "location": "Nhật Bản",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-10-01T15:00:00Z",
+        "jobType": "Toàn thời gian ",
+        "salaryFrom": 400,
+        "salaryTo": 600,
+        "status": "active",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "applyAcount": 2
+      },
+      "id": 4
+    }
   ]
 }

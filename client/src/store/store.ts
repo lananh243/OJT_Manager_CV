@@ -3,12 +3,14 @@ import jobSlice from "./reducers/jobReducer";
 import candidateSlice from "./reducers/candidateReducer";
 import relatedReducer from "./reducers/recruimentReducer";
 import calendarReducer from "./reducers/calendarReducer";
+import jobSavedReducer from "./reducers/jobSavedReducer";
 const store = configureStore({
     reducer: {
-        job: jobSlice, // fixed syntax here
+        job: jobSlice,
         candidate: candidateSlice,
-        jobs:relatedReducer,
-        calendar:calendarReducer,
+        jobs: relatedReducer,
+        calendar: calendarReducer,
+        jobSaved: jobSavedReducer,
     },
 });
 
