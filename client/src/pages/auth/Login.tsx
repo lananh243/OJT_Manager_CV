@@ -1,42 +1,20 @@
-import React, { useState } from "react";
-import { User } from "../../interface/user/user";
-import { useNavigate } from "react-router-dom";
+import { Button, Checkbox, Form, Input, message } from "antd";
+import { Link, useNavigate } from "react-router-dom";
+import { User } from "../../interface";
 
-export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [errorField, setErrorField] = useState({ email: "", password: "" });
+export default function LoginPage() {
   const navigate = useNavigate();
+
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  const handleLogin = async () => {
-    setError("");
-    setErrorField({ email: "", password: "" });
+  const handleLogin = async (values: { email: string; password: string }) => {
+    const { email, password } = values;
 
-    // Kiểm tra các trường trống
-    if (!email) {
-      setErrorField((prev) => ({
-        ...prev,
-        email: "Email không được để trống",
-      }));
-      return;
-    }
     if (!validateEmail(email)) {
-      setErrorField((prev) => ({
-        ...prev,
-        email: "Email không đúng định dạng",
-      }));
-      return;
-    }
-    if (!password) {
-      setErrorField((prev) => ({
-        ...prev,
-        password: "Mật khẩu không được để trống",
-      }));
+      message.error("Email không đúng định dạng");
       return;
     }
 
@@ -44,99 +22,135 @@ export default function Login() {
       const response = await fetch("http://localhost:8080/users");
       const data: User[] = await response.json();
 
-      // Tìm người dùng có email và mật khẩu khớp
       const user = data.find(
         (user: User) => user.email === email && user.password === password
       );
 
       if (user) {
-        // Kiểm tra status của người dùng
         if (user.status !== "active") {
-          setError("Tài khoản của bạn không hoạt động");
+          message.error("Tài khoản của bạn không hoạt động");
           return;
         }
-        // Lưu thông tin user vào localStorage
+
         localStorage.setItem("user", JSON.stringify(user));
-        // alert('Đăng nhập thành công');
         navigate("/");
-        setError("");
       } else {
-        // Không tìm thấy người dùng
-        setError("Tài khoản không tồn tại");
+        message.error("Tài khoản không tồn tại");
       }
     } catch (error) {
-      console.error("Lỗi khi gọi API:", error);
-      setError("Có lỗi xảy ra, vui lòng thử lại sau");
+      message.error("Có lỗi xảy ra, vui lòng thử lại sau");
     }
   };
 
   return (
-    <div className="flex gap-[135px] w-[1408px]">
-      <div>
-        <img src="../src/assets/images/Decor.png" alt="" />
-
-        <div className="border-none w-[481px] h-[468px] flex-col flex gap-6 ml-[120px]">
-          <div>
+    <div className="min-h-screen w-full relative flex flex-col justify-center lg:flex-row">
+      {/* Left Side - Login Form */}
+      <img
+        className="absolute h-[400px] -top-[200px] left-0"
+        src="../src/assets/images/Decor.png"
+        alt=""
+      />
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+        <div className="w-full relative max-w-md space-y-8">
+          {/* Logo */}
+          <Link to="/" className="flex justify-start">
             <img
-              className="relative bottom-24 w-[138px] h-[32px]"
               src="../src/assets/images/Logo.png"
-              alt=""
+              alt="Rikkei Jobs Logo"
+              className="h-9"
             />
-            <h1 className="font-bold text-[32px]">Đăng Nhập</h1>
-            <p>Cùng phát triển con đường sự nghiệp với Rikkei Jobs</p>
-          </div>
-          <div className="flex flex-col">
-            <p>Email</p>
-            <input
-              className="border border-gray-400 rounded-[8px] h-[35px]"
-              type="email"
-              placeholder="you@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            {errorField.email && (
-              <p className="text-red-500">{errorField.email}</p>
-            )}
-          </div>
-          <div className="flex flex-col">
-            <p>Mật khẩu</p>
-            <input
-              className="border border-gray-400 rounded-[8px] h-[35px] p-2"
-              type="password"
-              placeholder="***********"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            {errorField.password && (
-              <p className="text-red-500">{errorField.password}</p>
-            )}
-          </div>
-          <div className="flex justify-between gap">
+          </Link>
+
+          {/* Login Form */}
+          <div className="space-y-6">
             <div>
-              <input type="checkbox" /> Ghi nhớ mật khẩu
+              <h2 className="text-[32px] font-bold text-gray-900">Đăng nhập</h2>
+              <p className="mt-2 text-[16px] text-gray-600">
+                Cùng phát triển con đường sự nghiệp với Rikkei Jobs
+              </p>
             </div>
-            <b className="text-red-500">Quên mật khẩu?</b>
+
+            <Form
+              onFinish={handleLogin}
+              layout="vertical"
+              initialValues={{ remember: true }}
+              className="space-y-6"
+            >
+              <Form.Item
+                label="Email"
+                name="email"
+                rules={[
+                  { required: true, message: "Email không được để trống" },
+                  {
+                    type: "email",
+                    message: "Email không đúng định dạng",
+                  },
+                ]}
+              >
+                <Input
+                  placeholder="you@company.com"
+                  className="w-full h-12 border rounded-md"
+                />
+              </Form.Item>
+
+              <Form.Item
+                label="Mật khẩu"
+                name="password"
+                rules={[
+                  { required: true, message: "Mật khẩu không được để trống" },
+                ]}
+              >
+                <div className="relative">
+                  <Input.Password
+                    placeholder="••••••••"
+                    className="w-full h-12 border rounded-md"
+                  />
+                </div>
+              </Form.Item>
+
+              <div className="flex items-center justify-between">
+                <Form.Item name="remember" noStyle>
+                  <Checkbox className="text-sm text-gray-600">
+                    Ghi nhớ đăng nhập
+                  </Checkbox>
+                </Form.Item>
+                <Link
+                  to="#"
+                  className="text-sm text-red-600 hover:text-red-500"
+                >
+                  Quên mật khẩu?
+                </Link>
+              </div>
+
+              <Button
+                type="primary"
+                danger
+                htmlType="submit"
+                className="w-full h-12 bg-[#BC2228] hover:bg-red-700 text-white"
+              >
+                Đăng nhập
+              </Button>
+
+              <div className="text-center text-sm text-gray-600">
+                Bạn chưa có tài khoản?{" "}
+                <Link
+                  to="/register"
+                  className="text-[#BC2228] font-semibold hover:text-red-500"
+                >
+                  Đăng ký
+                </Link>
+              </div>
+            </Form>
           </div>
-          {error && <p className="text-red-500">{error}</p>}
-          <button
-            className="text-white bg-red-500 w-[481px] h-[35px] rounded-[8px]"
-            onClick={handleLogin}
-          >
-            Đăng nhập
-          </button>
-        </div>
-        <div>
-          <p className="ml-[249px]">
-            Bạn chưa có tài khoản?{" "}
-            <b className="font-bold text-red-500">Đăng kí</b>
-          </p>
         </div>
       </div>
-      <div>
+
+      {/* Right Side - Image */}
+      <div className="hidden lg:block lg:w-1/2 relative overflow-hidden">
         <img
-          className="w-[704px] h-[960px]"
           src="../src/assets/images/IMG@2x.png"
-          alt=""
+          alt="Rikkei Jobs Team"
+          className="absolute inset-0 w-full h-full object-cover"
         />
       </div>
     </div>

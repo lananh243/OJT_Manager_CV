@@ -149,9 +149,7 @@
     {
       "id": 1,
       "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": [
-        "Fresher"
-      ],
+      "positionEmployee": ["Fresher"],
       "description": "Develop and maintain software applications",
       "company": "XYZ Corp",
       "location": "Nhật Bản",
@@ -164,7 +162,7 @@
       "status": "active",
       "thumbnail": "../src/assets/images/Group1-IMG.jpg",
       "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "applyDateEnd": "2024-01-10T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
       "experion": "1-3 năm",
@@ -173,9 +171,7 @@
     {
       "id": 2,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": [
-        "Junior"
-      ],
+      "positionEmployee": ["Junior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -197,9 +193,7 @@
     {
       "id": 3,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -221,9 +215,7 @@
     {
       "id": 4,
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -245,12 +237,7 @@
     {
       "id": 5,
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle",
-        "+1"
-      ],
+      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -272,9 +259,7 @@
     {
       "id": 6,
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": [
-        "Junior"
-      ],
+      "positionEmployee": ["Junior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Mỹ",
@@ -296,9 +281,7 @@
     {
       "id": 7,
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": [
-        "Fresher"
-      ],
+      "positionEmployee": ["Fresher"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Nhật Bản",
@@ -320,10 +303,7 @@
     {
       "id": 8,
       "title": "Junior/Middle VueJS",
-      "positionEmployee": [
-        "Junior",
-        "Middle"
-      ],
+      "positionEmployee": ["Junior", "Middle"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -345,9 +325,7 @@
     {
       "id": 9,
       "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": [
-        "Senior"
-      ],
+      "positionEmployee": ["Senior"],
       "description": "Develop and maintain software applications",
       "company": "ABC Corp",
       "location": "Việt Nam",
@@ -526,9 +504,7 @@
       "jobs": {
         "id": 2,
         "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-        "positionEmployee": [
-          "Junior"
-        ],
+        "positionEmployee": ["Junior"],
         "location": "Nhật Bản",
         "createAt": "2024-04-02T10:00:00Z",
         "updateAt": "2024-10-01T15:00:00Z",
@@ -547,9 +523,7 @@
       "jobs": {
         "id": 1,
         "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-        "positionEmployee": [
-          "Fresher"
-        ],
+        "positionEmployee": ["Fresher"],
         "location": "Nhật Bản",
         "createAt": "2024-05-02T10:00:00Z",
         "updateAt": "2024-10-01T15:00:00Z",
