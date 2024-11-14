@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { User } from "../../interface/user/user";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [errorField, setErrorField] = useState({ email: "", password: "" });
-
+  const navigate = useNavigate();
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
@@ -54,8 +55,10 @@ export default function Login() {
           setError("Tài khoản của bạn không hoạt động");
           return;
         }
-
+        // Lưu thông tin user vào localStorage
+        localStorage.setItem("user", JSON.stringify(user));
         // alert('Đăng nhập thành công');
+        navigate("/");
         setError("");
       } else {
         // Không tìm thấy người dùng

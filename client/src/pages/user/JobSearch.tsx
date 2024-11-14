@@ -5,6 +5,11 @@ import axios from "axios";
 import { Job } from "../../interface/user/JobList";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addToJobSaved,
+  getJobSavedById,
+} from "../../services/jobSaved.service";
 
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
@@ -14,6 +19,42 @@ export default function JobSearch() {
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const [filterByProfession, setFilterByProfession] = useState("");
   const [sortCreationDate, setSortCreationDate] = useState("");
+  const dispatch = useDispatch();
+  let userData = JSON.parse(localStorage.getItem("user") || "[]");
+  const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
+  useEffect(() => {
+    if (userData.id) {
+      dispatch(getJobSavedById(userData.id));
+    }
+  }, [dispatch, userData.id]);
+
+  const handleAddJobToSave = async (job: any) => {
+    const existJob = jobSaved.find((item: any) => item.jobs.id === job.id);
+    if (!existJob) {
+      const newJobSaved = {
+        idUser: userData.id,
+        jobs: {
+          id: job.id,
+          title: job.title,
+          positionEmployee: job.positionEmployee,
+          location: job.location,
+          createAt: job.createAt,
+          updateAt: job.updateAt,
+          jobType: job.jobType,
+          salaryFrom: job.salaryFrom,
+          salaryTo: job.salaryTo,
+          status: job.status,
+          thumbnail: job.thumbnail,
+          flagImage: job.flagImage,
+          applyAcount: job.applyAcount,
+        },
+      };
+      await dispatch(addToJobSaved(newJobSaved));
+      alert("Thêm vào yêu thích thành công");
+    } else {
+      alert("Đã tồn tại trong yêu thích");
+    }
+  };
   const fetchDataJob = async () => {
     try {
       const professionFilter = filterByProfession
@@ -218,26 +259,75 @@ export default function JobSearch() {
                       className="w-full h-full object-cover rounded"
                     />
                   </div>
-                  <div className="flex-1">
-                    <h2 className="font-semibold text-lg mb-2">{job.title}</h2>
-                    {job.positionEmployee.map((position:any, index:number) => (
-                      <button
-                        key={index}
-                        className={`px-3 py-1 flex-col-1 gap-[10px] text-sm font-medium rounded-full ${
-                          position === "Senior"
-                            ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
-                            : position === "Fresher"
-                            ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
-                            : position === "Junior"
-                            ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
-                            : position === "Middle"
-                            ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
-                            : "w-[30px] bg-[#DDDDDD] text-[#676767] rounded-full"
-                        }`}
-                      >
-                        {position}
-                      </button>
-                    ))}
+                  <div className="flex-grow">
+                    <div>
+                      <p className="text-[#AB1F24] text-xl font-semibold">
+                        {job.title}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {job.positionEmployee.map((position, index) => (
+                          <button
+                            key={index}
+                            className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                              position === "Senior"
+                                ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                                : position === "Fresher"
+                                ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                                : position === "Junior"
+                                ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                                : position === "Middle"
+                                ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                                : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                            }`}
+                          >
+                            {position}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="mt-2 flex gap-8">
+                        <div className="flex gap-3 items-center">
+                          <img
+                            src="../src/assets/images/clock.jpg"
+                            alt=""
+                            className="w-[16px] h-[16px]"
+                          />
+                          <p className="text-[#3D3D3D]">
+                            Cập nhật{" "}
+                            {new Date(job.updateAt).toLocaleTimeString(
+                              "vi-VN",
+                              {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              }
+                            )}{" "}
+                            giờ trước
+                          </p>
+                        </div>
+                        <div className="flex gap-3 items-center">
+                          <img
+                            src={job.flagImage}
+                            alt=""
+                            className="w-[16px] h-[16px]"
+                          />
+                          <p className="text-[#3D3D3D]">{job.location}</p>
+                        </div>
+                        <div className="flex gap-3 items-center">
+                          <img
+                            src="../src/assets/images/briefcase.png"
+                            alt=""
+                            className="w-[16px] h-[16px]"
+                          />
+                          <p className="text-[#3D3D3D]">{job.jobType}</p>
+                        </div>
+                      </div>
+                      <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2">
+                        Còn{" "}
+                        <span className="font-normal pl-1 pr-1">
+                          {job.applyAcount}
+                        </span>{" "}
+                        ngày để ứng tuyển
+                      </span>
+                    </div>
                   </div>
                 </div>
                 <div className="w-[185px] h-[120px] mr-5">
@@ -249,7 +339,10 @@ export default function JobSearch() {
                       <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
                         Ứng tuyển
                       </button>
-                      <button className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
+                      <button
+                        onClick={() => handleAddJobToSave(job)}
+                        className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
+                      >
                         <img src="../src/assets/images/heart.svg" alt="" />
                       </button>
                     </div>
@@ -263,7 +356,7 @@ export default function JobSearch() {
             {filteredJobs.map((job) => (
               <div
                 key={job.id}
-                className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
+                className="w-[405px] h-[230px] bg-[#ffffff] rounded-md border p-5"
               >
                 <div className="flex gap-5">
                   <div className="w-36">
@@ -325,11 +418,19 @@ export default function JobSearch() {
                 </div>
                 <div className="pt-4 flex justify-between">
                   <span className="text-[#848484] font-normal text-sm whitespace-nowrap">
-                    Cập nhật{" "}
-                    {new Date(job.updateAt).toLocaleTimeString("vi-VN")} giờ
-                    trước - Còn <b>{job.applyAcount}</b> ngày để ứng tuyển
+                    Cập nhật
+                    <b className="mr-1 ml-1">
+                      {new Date(job.updateAt).toLocaleTimeString("vi-VN", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </b>
+                    giờ trước - Còn <b>{job.applyAcount}</b> ngày để ứng tuyển
                   </span>
-                  <button className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
+                  <button
+                    onClick={() => handleAddJobToSave(job)}
+                    className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
+                  >
                     <img
                       src="../src/assets/images/heart.svg"
                       alt=""

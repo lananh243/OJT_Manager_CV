@@ -3,7 +3,12 @@ import Footer from "../../components/Footer";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { Job } from "../../interface/user/user";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addToJobSaved,
+  getJobSavedById,
+} from "../../services/jobSaved.service";
 
 export default function ApplyJobs() {
   const [listJob, setListJob] = useState<Job[]>([]);
@@ -80,6 +85,45 @@ export default function ApplyJobs() {
   const handleDetaiJob = (id: number) => {
     navigate(`/job-detail/${id}`);
     window.scrollTo(0, 0);
+  };
+
+  const [viewMode, setViewMode] = useState("listView");
+
+  const dispatch = useDispatch();
+  let userData = JSON.parse(localStorage.getItem("user") || "[]");
+  const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
+  useEffect(() => {
+    if (userData.id) {
+      dispatch(getJobSavedById(userData.id));
+    }
+  }, [dispatch, userData.id]);
+
+  const handleAddJobToSave = async (job: any) => {
+    const existJob = jobSaved.find((item: any) => item.jobs.id === job.id);
+    if (!existJob) {
+      const newJobSaved = {
+        idUser: userData.id,
+        jobs: {
+          id: job.id,
+          title: job.title,
+          positionEmployee: job.positionEmployee,
+          location: job.location,
+          createAt: job.createAt,
+          updateAt: job.updateAt,
+          jobType: job.jobType,
+          salaryFrom: job.salaryFrom,
+          salaryTo: job.salaryTo,
+          companyUrl: job.companyUrl,
+          status: job.status,
+          thumbnail: job.thumbnail,
+          flagImage: job.flagImage,
+        },
+      };
+      await dispatch(addToJobSaved(newJobSaved));
+      alert("Thêm vào yêu thích thành công");
+    } else {
+      alert("Đã tồn tại trong yêu thích");
+    }
   };
   return (
     <div>
@@ -191,119 +235,218 @@ export default function ApplyJobs() {
                 </option>
               </select>
               <div className="flex gap-2 pl-5">
-                <Link to="/apply-job" className="cursor-pointer">
-                  <img src="../src/assets/images/Row.jpg" alt="" />
-                </Link>
-
-                <Link to="/list-job" className="cursor-pointer">
-                  <img src="../src/assets/images/List.jpg" alt="" />
-                </Link>
+                <img
+                  src="../src/assets/images/Row.jpg"
+                  onClick={() => setViewMode("listView")}
+                  className={`cursor-pointer ${
+                    viewMode === "listView" ? "border-2 border-[#AB1F24]" : ""
+                  }`}
+                />
+                <img
+                  src="../src/assets/images/List.jpg"
+                  onClick={() => setViewMode("gridView")}
+                  className={`cursor-pointer ${
+                    viewMode === "gridView" ? "border-2 border-[#AB1F24]" : ""
+                  }`}
+                />
               </div>
             </div>
           </div>
           <hr />
-
-          <div className="w-full">
-            {listJob.map((job) => {
-              return (
+          {viewMode === "listView" ? (
+            <div className="w-full">
+              {listJob.map((job) => {
+                return (
+                  <div
+                    className="flex mt-[22px] border rounded-md justify-between items-center"
+                    key={job.id}
+                  >
+                    <div className="h-[160px] pt-[20px] p-4 flex">
+                      <div
+                        className="w-[120px] mr-6"
+                        onClick={() => handleDetaiJob(job.id)}
+                      >
+                        <img
+                          src={job.thumbnail}
+                          alt=""
+                          className="w-full h-full object-cover rounded"
+                        />
+                      </div>
+                      <div className="flex-grow">
+                        <div>
+                          <p className="text-[#AB1F24] text-2xl font-semibold">
+                            {job.title}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {job.positionEmployee.map((position, index) => (
+                              <button
+                                key={index}
+                                className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                                  position === "Senior"
+                                    ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                                    : position === "Fresher"
+                                    ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                                    : position === "Junior"
+                                    ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                                    : position === "Middle"
+                                    ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                                    : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                                }`}
+                              >
+                                {position}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="mt-2 flex gap-8">
+                            <div className="flex gap-3 items-center">
+                              <img
+                                src="../src/assets/images/clock.jpg"
+                                alt=""
+                                className="w-[16px] h-[16px]"
+                              />
+                              <p className="text-[#3D3D3D]">
+                                Cập nhật 3 giờ trước
+                              </p>
+                            </div>
+                            <div className="flex gap-3 items-center">
+                              <img
+                                src={job.flagImage}
+                                alt=""
+                                className="w-[16px] h-[16px]"
+                              />
+                              <p className="text-[#3D3D3D]">{job.location}</p>
+                            </div>
+                            <div className="flex gap-3 items-center">
+                              <img
+                                src="../src/assets/images/briefcase.png"
+                                alt=""
+                                className="w-[16px] h-[16px]"
+                              />
+                              <p className="text-[#3D3D3D]">{job.jobType}</p>
+                            </div>
+                          </div>
+                          <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2 text-base">
+                            Còn{" "}
+                            <span className="font-normal pl-1 pr-1">
+                              {" "}
+                              {job.applyAcount}{" "}
+                            </span>{" "}
+                            ngày để ứng tuyển
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="w-[185px] h-[120px] mr-5">
+                      <span className="flex justify-end text-lg text-[#BC2228] font-semibold">
+                        {job.salaryFrom} - {job.salaryTo} man
+                      </span>
+                      <div className="flex justify-between items-center">
+                        <div className="flex mt-14 gap-[12px] ml-3">
+                          <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
+                            Ứng tuyển
+                          </button>
+                          <button
+                            onClick={() => handleAddJobToSave(job)}
+                            className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
+                          >
+                            <img src="../src/assets/images/heart.svg" alt="" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="grid grid-cols-3 gap-6 mt-[24px]">
+              {/* Lần render thứ nhất */}
+              {listJob.map((job) => (
                 <div
-                  className="flex mt-[22px] border rounded-md justify-between items-center"
-                  key={job.id}
+                  key={`first-${job.id}`}
+                  className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
                 >
-                  <div className="h-[160px] pt-[20px] p-4 flex">
+                  <div className="flex gap-5">
                     <div
-                      className="w-[120px] mr-6"
+                      className="w-36"
                       onClick={() => handleDetaiJob(job.id)}
                     >
-                      <img
-                        src={job.thumbnail}
-                        alt=""
-                        className="w-full h-full object-cover rounded"
-                      />
+                      <img src={job.thumbnail} alt="" />
                     </div>
-                    <div className="flex-grow">
-                      <div>
-                        <p className="text-[#AB1F24] text-2xl font-semibold">
-                          {job.title}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {job.positionEmployee.map((position, index) => (
-                            <button
-                              key={index}
-                              className={`mt-3 h-[26px] rounded-2xl font-medium ${
-                                position === "Senior"
-                                  ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
-                                  : position === "Fresher"
-                                  ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
-                                  : position === "Junior"
-                                  ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
-                                  : position === "Middle"
-                                  ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
-                                  : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
-                              }`}
-                            >
-                              {position}
-                            </button>
-                          ))}
-                        </div>
-                        <div className="mt-2 flex gap-8">
-                          <div className="flex gap-3 items-center">
-                            <img
-                              src="../src/assets/images/clock.jpg"
-                              alt=""
-                              className="w-[16px] h-[16px]"
-                            />
-                            <p className="text-[#3D3D3D]">
-                              Cập nhật 3 giờ trước
-                            </p>
-                          </div>
-                          <div className="flex gap-3 items-center">
-                            <img
-                              src={job.flagImage}
-                              alt=""
-                              className="w-[16px] h-[16px]"
-                            />
-                            <p className="text-[#3D3D3D]">{job.location}</p>
-                          </div>
-                          <div className="flex gap-3 items-center">
-                            <img
-                              src="../src/assets/images/briefcase.png"
-                              alt=""
-                              className="w-[16px] h-[16px]"
-                            />
-                            <p className="text-[#3D3D3D]">{job.jobType}</p>
-                          </div>
-                        </div>
-                        <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2 text-base">
-                          Còn{" "}
-                          <span className="font-normal pl-1 pr-1">
-                            {" "}
-                            {job.applyAcount}{" "}
-                          </span>{" "}
-                          ngày để ứng tuyển
-                        </span>
+                    <div className="w-full">
+                      <h1 className="font-semibold text-lg w-[256px]">
+                        {job.title}
+                      </h1>
+                      <div className="flex flex-wrap gap-2">
+                        {job.positionEmployee.map((position, index) => (
+                          <button
+                            key={index}
+                            className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                              position === "Senior"
+                                ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                                : position === "Fresher"
+                                ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                                : position === "Junior"
+                                ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                                : position === "Middle"
+                                ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                                : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                            }`}
+                          >
+                            {position}
+                          </button>
+                        ))}
                       </div>
                     </div>
                   </div>
-                  <div className="w-[185px] h-[120px] mr-5">
-                    <span className="flex justify-end text-lg text-[#BC2228] font-semibold">
-                      {job.salaryFrom} - {job.salaryTo} man
-                    </span>
-                    <div className="flex justify-between items-center">
-                      <div className="flex mt-14 gap-[12px] ml-3">
-                        <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
-                          Ứng tuyển
-                        </button>
-                        <button className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
-                          <img src="../src/assets/images/heart.svg" alt="" />
-                        </button>
-                      </div>
+                  <div className="flex gap-5 pt-4">
+                    <div className="flex gap-2 items-center">
+                      <img
+                        src="../src/assets/images/money.svg"
+                        alt=""
+                        className="w-6 h-6"
+                      />
+                      <p className="text-[#3D3D3D] whitespace-nowrap">
+                        {job.salaryFrom} - {job.salaryTo} man
+                      </p>
                     </div>
+                    <div className="flex gap-2 items-center">
+                      <img src={job.flagImage} alt="" className="w-6 h-6" />
+                      <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                        {job.location}
+                      </p>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                      <img
+                        src="../src/assets/images/briefcase.png"
+                        alt=""
+                        className="w-6 h-6"
+                      />
+                      <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                        {job.jobType}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-4 flex justify-between">
+                    <span className="text-[#848484] font-normal text-sm whitespace-nowrap">
+                      Cập nhật 3 giờ trước - Còn <b>{job.applyAcount}</b> ngày
+                      để ứng tuyển
+                    </span>
+                    <button
+                      onClick={() => handleAddJobToSave(job)}
+                      className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
+                    >
+                      <img
+                        src="../src/assets/images/heart.svg"
+                        alt=""
+                        className="w-[16px] h-[16px]"
+                      />
+                    </button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
 
           <div className="mt-12 float-end flex">
             {Array.from({ length: totalPages }, (_, index) => (

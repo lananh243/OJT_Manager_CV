@@ -4,6 +4,10 @@ import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { getAllJob, getDetailJob } from "../../services/job.service";
+import {
+  addToJobSaved,
+  getJobSavedById,
+} from "../../services/jobSaved.service";
 
 export default function JobDetail() {
   const { id } = useParams();
@@ -14,15 +18,46 @@ export default function JobDetail() {
       dispatch(getDetailJob(Number(id)));
     }
   }, [dispatch, id]);
-
-  useEffect(() => {
-    dispatch(getAllJob());
-  }, [dispatch]);
-
   const jobDetail = useSelector((state: any) => state.job.jobDetail);
   if (!jobDetail) {
     return <p>Loading...</p>;
   }
+
+  let userData = JSON.parse(localStorage.getItem("user") || "[]");
+  const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
+  useEffect(() => {
+    if (userData.id) {
+      dispatch(getJobSavedById(userData.id));
+    }
+  }, [dispatch, userData.id]);
+
+  const handleAddJobToSave = async (job: any) => {
+    const existJob = jobSaved.find((item: any) => item.jobs.id === job.id);
+    if (!existJob) {
+      const newJobSaved = {
+        idUser: userData.id,
+        jobs: {
+          id: job.id,
+          title: job.title,
+          positionEmployee: job.positionEmployee,
+          location: job.location,
+          createAt: job.createAt,
+          updateAt: job.updateAt,
+          jobType: job.jobType,
+          salaryFrom: job.salaryFrom,
+          salaryTo: job.salaryTo,
+          companyUrl: job.companyUrl,
+          status: job.status,
+          thumbnail: job.thumbnail,
+          flagImage: job.flagImage,
+        },
+      };
+      await dispatch(addToJobSaved(newJobSaved));
+      alert("Thêm vào yêu thích thành công");
+    } else {
+      alert("Đã tồn tại trong yêu thích");
+    }
+  };
   return (
     <div>
       <Header />
@@ -137,7 +172,15 @@ export default function JobDetail() {
                         className="mt-4"
                       />
                       <p className="text-sm text-[#848484] mt-3">
-                        Hạn nộp hồ sơ : 09/11/2024
+                        Hạn nộp hồ sơ :{" "}
+                        {new Date(jobDetail.applyDateEnd).toLocaleDateString(
+                          "vi-VN",
+                          {
+                            day: "2-digit",
+                            month: "2-digit",
+                            year: "numeric",
+                          }
+                        )}
                       </p>
                     </div>
                   </div>
@@ -168,7 +211,10 @@ export default function JobDetail() {
                     </svg>
                     Ứng tuyển ngay
                   </button>
-                  <button className="flex items-center rounded-md justify-center gap-2 w-full h-[40px] bg-[#FFFFFF] border-2 mt-12">
+                  <button
+                    onClick={() => handleAddJobToSave(jobDetail)}
+                    className="flex items-center rounded-md justify-center gap-2 w-full h-[40px] bg-[#FFFFFF] border-2 mt-12"
+                  >
                     <img src="../src/assets/images/heart.svg" alt="" />
                     Lưu tin
                   </button>
