@@ -48,10 +48,9 @@ export const routes = createBrowserRouter([
   { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
   { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
   { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
-  {
-    path: "/admin/company-manager",
-    element: <CompanyManager />,
-    children: [{}],
-  },
-  { path: "/admin/cv-manager", element: <CVManager />, children: [{}] },
+  { path: "/admin/company-manager",element: <CompanyManager />,children: [{}]},
+  // { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]}
+  { path: "/admin/cvLanguage", element:<CvLanguage/>,children:[{}]}
+
+
 ]);
