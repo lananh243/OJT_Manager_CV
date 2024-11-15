@@ -21,6 +21,7 @@ import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
 // import CVManager from "../pages/admin/CVManager";
 import ManageCV from "../pages/user/ManageCV";
+import CVManager from "../pages/admin/CVmanager";
 import CvLanguage from "../pages/admin/CvLanguage";
 
 export const routes = createBrowserRouter([
@@ -54,4 +55,6 @@ export const routes = createBrowserRouter([
     children: [{}],
   },
   { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  { path: "/admin/cv-manager", element: <CVManager />, children: [{}] }
+
 ]);
