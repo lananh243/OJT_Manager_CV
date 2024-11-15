@@ -30,23 +30,23 @@ export default function MenuBusiness() {
             <br></br>
             <br />
             <div className="flex gap-[12px]">
-              <Link to="/homepageBusiness" className="flex gap-[12px] items-center ">
+              <Link
+                to="/homepageBusiness"
+                className="flex gap-[12px] items-center "
+              >
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon2.png"
                   alt="Icon 1"
                 />
                 <h1 className="text-gray-900 font-semibold text-[16px]">
-                  Quản lý 
-                  doanh nghiệp
+                  Quản lý doanh nghiệp
                 </h1>
               </Link>
             </div>
-          <br/>
-<br />
+            <br />
+            <br />
 
-
-          
             <div className="flex gap-[12px]">
               <Link
                 to="/changepassbusiness"

@@ -3,10 +3,7 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import {
-  getAllCandidate,
-  getDetailCandidate,
-} from "../../services/candidate.service";
+import { getDetailCandidate } from "../../services/candidate.service";
 import axios from "axios";
 
 export default function CandidateDetail() {

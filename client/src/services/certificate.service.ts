@@ -9,3 +9,17 @@ export const updateUser = createAsyncThunk(
         return response.data
     }
 )
+
+export const getAllCandidateCertificate: any = createAsyncThunk("certificates/getAllCandidateCertificate",
+    async () => {
+        const response = await apiInstance.get("certificates")
+        return response.data
+    }
+)
+
+export const addCertificateToCandidate: any = createAsyncThunk("certificates/addCertificateToCandidate",
+    async (dataCertificate: any) => {
+        const response = await apiInstance.post(`certificates`, dataCertificate)
+        return response.data
+    }
+)

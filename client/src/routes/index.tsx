@@ -3,7 +3,6 @@ import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import Candidate from "../pages/user/Candidate";
 import JobList from "../pages/user/JobList";
-import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
 import JobDetail from "../pages/user/JobDetail";
 import { createBrowserRouter } from "react-router-dom";
 import AboutUs from "../pages/user/AboutUs";
@@ -19,8 +18,11 @@ import CompanyManager from "../pages/admin/CompanyManager";
 import CandidateDetail from "../pages/user/CandidateDetail";
 import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
-import CVManager from "../pages/admin/CVManager";
 import ManageCV from "../pages/user/ManageCV";
+import CvLanguage from "../pages/admin/CvLanguage";
+import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
+import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
+import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -34,7 +36,7 @@ export const routes = createBrowserRouter([
     children: [{}],
   },
   { path: "/list-job", element: <JobList />, children: [{}] },
-  { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
+  { path: "/changeinfo", element: <ChangeInfoCandidate />, children: [{}] },
   { path: "/infor-business", element: <InfoBusiness />, children: [{}] },
   { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
   { path: "/job-detail/:id", element: <JobDetail /> },
@@ -43,14 +45,25 @@ export const routes = createBrowserRouter([
   { path: "/job-search", element: <JobSearch />, children: [{}] },
   { path: "/job-saved", element: <JobSaved /> },
   { path: "/manage-cv", element: <ManageCV />, children: [{}] },
+  {
+    path: "/manageCandidate-certificate",
+    element: <ManagerCertificateCandidate />,
+  },
   { path: "/admin", element: <AdminHome />, children: [{}] },
   { path: "/admin/user", element: <User />, children: [{}] },
   { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
   { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
   { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
-  { path: "/admin/company-manager",element: <CompanyManager />,children: [{}]},
+  {
+    path: "/admin/company-manager",
+    element: <CompanyManager />,
+    children: [{}],
+  },
   // { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]}
-  { path: "/admin/cvLanguage", element:<CvLanguage/>,children:[{}]}
-
-
+  { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  {
+    path: "/changePassBusiness",
+    element: <ChangePassBusiness />,
+    children: [{}],
+  },
 ]);

@@ -6,7 +6,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { User } from "../../interface/user/user";
 
-export default function ChangeInfoBusiness() {
+export default function ChangeInfoCandidate() {
   const [user, setUser] = useState<User | null>(null);
   const [formData, setFormData] = useState<Partial<User>>({});
   const [isLoading, setIsLoading] = useState(false);
@@ -69,6 +69,9 @@ export default function ChangeInfoBusiness() {
     navigate("/changeinfo");
   };
 
+  const handleManageCertificateCandidate = () => {
+    navigate("/manageCandidate-certificate");
+  };
   return (
     <>
       <Header />
@@ -78,12 +81,8 @@ export default function ChangeInfoBusiness() {
           <div className="flex items-center gap-4 mb-8">
             <img src="../src/assets/images/Dropdown.png" alt="Profile" />
             <div>
-              <h1 className="font-bold text-lg">
-                {user?.userName}
-              </h1>
-              <p className="text-gray-500">
-                {user?.email}
-              </p>
+              <h1 className="font-bold text-lg">{user?.userName}</h1>
+              <p className="text-gray-500">{user?.email}</p>
             </div>
           </div>
           <div className="flex flex-col gap-6">
@@ -103,7 +102,10 @@ export default function ChangeInfoBusiness() {
               <img src="../src/assets/icons/note-2.png" alt="CV" />
               <h1 className="text-gray-900 font-semibold">Quản lý CV</h1>
             </div>
-            <div className="flex items-center gap-3">
+            <div
+              onClick={handleManageCertificateCandidate}
+              className="flex items-center gap-3"
+            >
               <img src="../src/assets/icons/award.png" alt="Schedule" />
               <h1 className="text-gray-900 font-semibold">Quản lý chứng chỉ</h1>
             </div>

@@ -16,7 +16,7 @@ const jobSavedReducer = createSlice({
                 state.jobsSaved.push(action.payload)
             })
             .addCase(deleteJobSaved.fulfilled, (state, action) => {
-                state.jobsSaved = state.jobsSaved.filter((job: any) => job.id !== action.payload);
+                state.jobsSaved = state.jobsSaved.filter((job: any) => job.id !== action.payload.id);
 
             })
 
