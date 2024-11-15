@@ -23,6 +23,13 @@ export default function Header() {
       : "text-black";
   };
 
+  const handleRegister=()=>{
+    navigate("/register")
+  };
+  const handleLogin=()=>{
+    navigate("login")
+  }
+
   return (
     <div className="flex w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
       <div className="flex gap-[48px]">
