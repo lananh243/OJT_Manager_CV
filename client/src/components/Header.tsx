@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, NavLink, Link } from "react-router-dom";
 
 export default function Header() {
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ export default function Header() {
   }
 
   return (
-    <div className="flex w-full justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] relative">
+    <div className="flex w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
       <div className="flex gap-[48px]">
         <img
           className="w-[138px] h-[32px]"
@@ -67,24 +67,24 @@ export default function Header() {
               </p>
             </div>
           )}
-          <p
+          <NavLink
             className={`text-[16px] font-semibold ${isActive("/candidate")}`}
-            onClick={() => handleClick("/candidate")}
+            to={"/candidate"}
           >
             Hồ sơ & CV
-          </p>
-          <p
+          </NavLink>
+          <NavLink
             className={`text-[16px] font-semibold ${isActive("/aboutUs")}`}
-            onClick={() => handleClick("/aboutUs")}
+            to={"/aboutUs"}
           >
             Về chúng tôi
-          </p>
-          <p
+          </NavLink>
+          <NavLink
             className={`text-[16px] font-semibold ${isActive("/contact")}`}
-            onClick={() => handleClick("/contact")}
+            to="/contact"
           >
             Liên hệ
-          </p>
+          </NavLink>
         </div>
       </div>
       <div className="flex w-[88px] h-[20px] gap-[10px] mr-[80px] justify-center items-center text-center">
@@ -101,10 +101,16 @@ export default function Header() {
         </select>
         <p className="text-gray-300">|</p>
         <div className="flex justify-center items-center text-center">
-          <button onClick={handleRegister} className="w-[80px] h-[40px]">Đăng ký</button>
-          <button onClick={handleLogin} className="bg-red-500 text-white w-[100px] h-[40px] rounded-[8px]">
-            Đăng nhập
-          </button>
+          <Link to="/register">
+            <button className="w-[80px] text-[14px] h-[40px] text-[#848484]">
+              Đăng ký
+            </button>
+          </Link>
+          <Link to="/login">
+            <button className="bg-[#AB1F24] text-[14px] text-white w-[100px] h-[40px] rounded-[8px]">
+              Đăng nhập
+            </button>
+          </Link>
         </div>
       </div>
     </div>

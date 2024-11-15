@@ -21,8 +21,8 @@ import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
 // import CVManager from "../pages/admin/CVManager";
 import ManageCV from "../pages/user/ManageCV";
+import CVManager from "../pages/admin/CVmanager";
 import CvLanguage from "../pages/admin/CvLanguage";
-import Certificate from "../pages/admin/Certificate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -33,7 +33,6 @@ export const routes = createBrowserRouter([
   {
     path: "/candidate-detail/:id",
     element: <CandidateDetail />,
-    children: [{}],
   },
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
@@ -50,12 +49,12 @@ export const routes = createBrowserRouter([
   { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
   { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
   { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
-  { path: "/admin/company-manager",element: <CompanyManager />,children: [{}]},
-  { path: "/admin/cv-manager", element:<ManageCV/>,children:[{}]},
-  { path: "/admin/cvLanguage", element:<CvLanguage/>,children:[{}]},
-  { path: "/admin/certificate", element:<Certificate/>,children:[{}]}
-
-  
-
+  {
+    path: "/admin/company-manager",
+    element: <CompanyManager />,
+    children: [{}],
+  },
+  { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  { path: "/admin/cv-manager", element: <CVManager />, children: [{}] }
 
 ]);

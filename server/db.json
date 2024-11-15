@@ -164,7 +164,7 @@
       "status": "active",
       "thumbnail": "../src/assets/images/Group1-IMG.jpg",
       "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
+      "applyDateEnd": "2024-01-10T10:00:00Z",
       "flagImage": "../src/assets/images/JP.jpg",
       "applyAcount": 2,
       "experion": "1-3 năm",
@@ -499,12 +499,6 @@
   ],
   "cvLanguage": [
     {
-      "id": 1,
-      "languageCode": "Vn",
-      "name": "VietNam",
-      "status": false
-    },
-    {
       "id": 2,
       "languageCode": "JP",
       "name": "Nhật Bản",
@@ -539,6 +533,12 @@
       "languageCode": "ES",
       "name": "Spanish",
       "status": false
+    },
+    {
+      "id": 8,
+      "languageCode": "vn",
+      "name": "Việt Nam",
+      "status": true
     }
   ],
   "jobs-saved": [
