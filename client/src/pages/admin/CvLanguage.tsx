@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import MenuAdmin from '../../components/MenuAdmin';
+import React, { useEffect, useState } from "react";
+import MenuAdmin from "../../components/MenuAdmin";
 
 // Interfaces
 interface CvLanguage {
@@ -14,23 +14,25 @@ export default function CvLanguage() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [languageToDelete, setLanguageToDelete] = useState<CvLanguage | null>(null);
+  const [languageToDelete, setLanguageToDelete] = useState<CvLanguage | null>(
+    null
+  );
   const [languageToEdit, setLanguageToEdit] = useState<CvLanguage | null>(null);
   const [formData, setFormData] = useState<CvLanguage>({
     id: 0,
-    languageCode: '',
-    name: '',
+    languageCode: "",
+    name: "",
     status: false,
   });
 
   // Fetch data function
   const fetchData = async () => {
     try {
-      const response = await fetch('http://localhost:8080/cvLanguage');
+      const response = await fetch("http://localhost:8080/cvLanguage");
       const data: CvLanguage[] = await response.json();
       setCvLanguages(data);
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error("Error fetching data:", error);
     }
   };
 
@@ -43,17 +45,22 @@ export default function CvLanguage() {
     if (!languageToDelete) return;
 
     try {
-      const response = await fetch(`http://localhost:8080/cvLanguage/${languageToDelete.id}`, {
-        method: 'DELETE',
-      });
+      const response = await fetch(
+        `http://localhost:8080/cvLanguage/${languageToDelete.id}`,
+        {
+          method: "DELETE",
+        }
+      );
 
       if (response.ok) {
-        setCvLanguages(cvLanguages.filter(lang => lang.id !== languageToDelete.id));
+        setCvLanguages(
+          cvLanguages.filter((lang) => lang.id !== languageToDelete.id)
+        );
       } else {
-        throw new Error('Failed to delete');
+        throw new Error("Failed to delete");
       }
     } catch (error) {
-      console.error('Error deleting language:', error);
+      console.error("Error deleting language:", error);
     } finally {
       setIsDeleteModalOpen(false);
       setLanguageToDelete(null);
@@ -67,22 +74,29 @@ export default function CvLanguage() {
     if (!languageToEdit) return;
 
     try {
-      const response = await fetch(`http://localhost:8080/cvLanguage/${languageToEdit.id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        `http://localhost:8080/cvLanguage/${languageToEdit.id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (response.ok) {
-        setCvLanguages(cvLanguages.map(lang => lang.id === languageToEdit.id ? formData : lang));
+        setCvLanguages(
+          cvLanguages.map((lang) =>
+            lang.id === languageToEdit.id ? formData : lang
+          )
+        );
         setIsEditModalOpen(false);
       } else {
-        throw new Error('Failed to update');
+        throw new Error("Failed to update");
       }
     } catch (error) {
-      console.error('Error updating language:', error);
+      console.error("Error updating language:", error);
     }
   };
 
@@ -91,30 +105,30 @@ export default function CvLanguage() {
     e.preventDefault();
 
     try {
-      const response = await fetch('http://localhost:8080/cvLanguage', {
-        method: 'POST',
+      const response = await fetch("http://localhost:8080/cvLanguage", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         const newLanguage: CvLanguage = await response.json();
-        setCvLanguages(prev => [...prev, newLanguage]);
+        setCvLanguages((prev) => [...prev, newLanguage]);
         setIsAddModalOpen(false);
       } else {
-        throw new Error('Failed to add new language');
+        throw new Error("Failed to add new language");
       }
     } catch (error) {
-      console.error('Error adding language:', error);
+      console.error("Error adding language:", error);
     }
   };
 
   // Form input change handler
   const handleFormChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -122,7 +136,7 @@ export default function CvLanguage() {
 
   // Checkbox change handler
   const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       status: e.target.checked,
     }));
@@ -136,7 +150,7 @@ export default function CvLanguage() {
 
       <div className="w-screen">
         <br />
-        <div className="p-[20px]">
+        <div className="p-7">
           <div className="flex justify-between">
             <h1 className="text-3xl font-bold mb-4">Ngôn ngữ CV</h1>
             <button
@@ -146,33 +160,59 @@ export default function CvLanguage() {
               Thêm ngôn ngữ
             </button>
           </div>
-          <hr />
+          <div className="bg-red-700 w-full h-[1px]"></div>
           <br />
-          <table border={1} className="border w-full h-[60px] shadow-md rounded-lg border-gray-200 text-center">
-            <thead className="bg-red-100 text-red-800 text-[16px] h-[50px]">
-              <tr>
-                <td className="font-semibold">| ID</td>
-                <td className="font-semibold">| Mã</td>
-                <td className="font-semibold">| Tên</td>
-                <td className="font-semibold">| Trạng thái</td>
-                <td className="font-semibold">| Hành động</td>
+          <table
+            border={1}
+            className="border w-full h-[60px] shadow-md rounded-lg border-gray-200 text-center"
+          >
+            <thead>
+              <tr className="bg-[#FFF6F7] text-gray-700">
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
+                  | ID
+                </td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
+                  | Mã
+                </td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
+                  | Tên
+                </td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
+                  | Trạng thái
+                </td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
+                  | Hành động
+                </td>
               </tr>
             </thead>
             <tbody>
               {cvLanguages.map((cvLang) => (
-                <tr key={cvLang.id} className="hover:bg-gray-100">
-                  <td className="px-4 py-2">{cvLang.id}</td>
-                  <td className="px-4 py-2">{cvLang.languageCode}</td>
-                  <td className="px-4 py-2">{cvLang.name}</td>
-                  <td className={`px-4 py-2 font-semibold ${cvLang.status ? 'text-green-600' : 'text-red-600'}`}>
-                    {cvLang.status ? 'active' : 'inactive'}
+                <tr
+                  key={cvLang.id}
+                  className="hover:bg-gray-100 border-t border-gray-200"
+                >
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
+                    {cvLang.id}
                   </td>
-                  <td className="flex gap-[10px] justify-center">
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
+                    {cvLang.languageCode}
+                  </td>
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
+                    {cvLang.name}
+                  </td>
+                  <td
+                    className={`px-4 py-2 text-gray-900 font-semibold text-left align-middle ${
+                      cvLang.status ? "text-green-600" : "text-red-600"
+                    }`}
+                  >
+                    {cvLang.status ? "active" : "inactive"}
+                  </td>
+                  <td className="px-4 py-2 flex gap-[10px]  items-center">
                     <button
                       className="rounded p-3 bg-red-700 text-white w-[80px] h-[40px]"
                       onClick={() => {
                         setLanguageToEdit(cvLang);
-                        setFormData(cvLang);  // Populate the form for editing
+                        setFormData(cvLang); // Populate the form for editing
                         setIsEditModalOpen(true);
                       }}
                     >
@@ -198,7 +238,10 @@ export default function CvLanguage() {
             <div className="fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center">
               <div className="bg-white p-6 rounded-lg shadow-lg w-[400px]">
                 <h2 className="text-xl font-semibold mb-4">Xác nhận xóa</h2>
-                <p>Bạn có chắc chắn muốn xóa ngôn ngữ "{languageToDelete?.name}" không?</p>
+                <p>
+                  Bạn có chắc chắn muốn xóa ngôn ngữ "{languageToDelete?.name}"
+                  không?
+                </p>
                 <div className="flex justify-end gap-4 mt-4">
                   <button
                     className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-500"
@@ -224,7 +267,12 @@ export default function CvLanguage() {
                 <h2 className="text-xl font-semibold mb-4">Sửa Ngôn ngữ</h2>
                 <form onSubmit={handleEdit}>
                   <div className="mb-4">
-                    <label htmlFor="languageCode" className="block text-sm font-medium text-gray-700">Mã</label>
+                    <label
+                      htmlFor="languageCode"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Mã
+                    </label>
                     <input
                       id="languageCode"
                       type="text"
@@ -235,7 +283,12 @@ export default function CvLanguage() {
                     />
                   </div>
                   <div className="mb-4">
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700">Tên</label>
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Tên
+                    </label>
                     <input
                       id="name"
                       type="text"
@@ -254,7 +307,12 @@ export default function CvLanguage() {
                       onChange={handleCheckboxChange}
                       className="mr-2"
                     />
-                    <label htmlFor="status" className="text-sm font-medium text-gray-700">Trạng thái</label>
+                    <label
+                      htmlFor="status"
+                      className="text-sm font-medium text-gray-700"
+                    >
+                      Trạng thái
+                    </label>
                   </div>
                   <div className="flex justify-end gap-4">
                     <button
@@ -283,7 +341,12 @@ export default function CvLanguage() {
                 <h2 className="text-xl font-semibold mb-4">Thêm Ngôn ngữ</h2>
                 <form onSubmit={handleAdd}>
                   <div className="mb-4">
-                    <label htmlFor="languageCode" className="block text-sm font-medium text-gray-700">Mã</label>
+                    <label
+                      htmlFor="languageCode"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Mã
+                    </label>
                     <input
                       id="languageCode"
                       type="text"
@@ -294,7 +357,12 @@ export default function CvLanguage() {
                     />
                   </div>
                   <div className="mb-4">
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700">Tên</label>
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      Tên
+                    </label>
                     <input
                       id="name"
                       type="text"
@@ -313,7 +381,12 @@ export default function CvLanguage() {
                       onChange={handleCheckboxChange}
                       className="mr-2"
                     />
-                    <label htmlFor="status" className="text-sm font-medium text-gray-700">Trạng thái</label>
+                    <label
+                      htmlFor="status"
+                      className="text-sm font-medium text-gray-700"
+                    >
+                      Trạng thái
+                    </label>
                   </div>
                   <div className="flex justify-end gap-4">
                     <button

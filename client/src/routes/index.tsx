@@ -19,6 +19,7 @@ import CandidateDetail from "../pages/user/CandidateDetail";
 import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
 import ManageCV from "../pages/user/ManageCV";
+import CVManager from "../pages/admin/CVmanager";
 import CvLanguage from "../pages/admin/CvLanguage";
 import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
