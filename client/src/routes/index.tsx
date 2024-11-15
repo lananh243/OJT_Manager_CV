@@ -33,7 +33,6 @@ export const routes = createBrowserRouter([
   {
     path: "/candidate-detail/:id",
     element: <CandidateDetail />,
-    children: [{}],
   },
   { path: "/list-job", element: <JobList />, children: [{}] },
   { path: "/changeinfo", element: <ChangeInfoCandidate />, children: [{}] },

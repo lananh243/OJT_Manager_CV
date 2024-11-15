@@ -4,6 +4,8 @@ import Header from "../../components/Header";
 import { User } from "../../interface/user/user";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { searchAndFilterCandidate } from "../../api/candidateApi";
+import { Input } from "antd";
 
 export default function Candidate() {
   const [candidate, setCandidate] = useState<User[]>([]);
@@ -26,9 +28,15 @@ export default function Candidate() {
         ? `&experience=${filterByExperience}`
         : "";
 
-      const response = await axios.get(
-        `http://localhost:8080/users?${positionFilter}${experienceFilter}&lastName_like=${searchTerm}&_sort=age&_order=${sortAge}&_page=${currentPage}&_limit=${pageSize}`
+      const response = await searchAndFilterCandidate(
+        positionFilter,
+        experienceFilter,
+        searchTerm,
+        sortAge,
+        currentPage,
+        pageSize
       );
+
       if (response.headers["x-total-count"]) {
         const totalRecords = parseInt(response.headers["x-total-count"]);
         setTotalRecord(totalRecords);
@@ -45,6 +53,7 @@ export default function Candidate() {
     sortAge,
     currentPage,
     pageSize,
+    searchTerm,
   ]);
 
   useEffect(() => {
@@ -54,6 +63,7 @@ export default function Candidate() {
   const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
     setInputValue(event.target.value);
   };
+
   const handleSearch = () => {
     setSearchTerm(inputValue);
   };
@@ -98,9 +108,9 @@ export default function Candidate() {
             <div className="flex justify-between items-center">
               <div className="flex gap-[24px]">
                 <div className="relative w-[338px]">
-                  <input
+                  <Input
                     type="text"
-                    className="w-full pl-10 pr-20 rounded-md h-[44px] border-[#DDDDDD] border-2"
+                    className="w-full pl-10 pr-20 rounded-md h-[44px]"
                     placeholder="Tên ứng viên"
                     value={inputValue}
                     onChange={handleSearchChange}
@@ -108,7 +118,7 @@ export default function Candidate() {
                   <img
                     src="../src/assets/images/Vector.svg"
                     alt="icon"
-                    className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[20px] h-[20px]"
+                    className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[16px] h-[16px]"
                   />
 
                   <img
