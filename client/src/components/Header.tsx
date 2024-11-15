@@ -23,6 +23,13 @@ export default function Header() {
       : "text-black";
   };
 
+  const handleRegister=()=>{
+    navigate("/register")
+  };
+  const handleLogin=()=>{
+    navigate("login")
+  }
+
   return (
     <div className="flex w-full justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] relative">
       <div className="flex gap-[48px]">
@@ -94,8 +101,8 @@ export default function Header() {
         </select>
         <p className="text-gray-300">|</p>
         <div className="flex justify-center items-center text-center">
-          <button className="w-[80px] h-[40px]">Đăng ký</button>
-          <button className="bg-red-500 text-white w-[100px] h-[40px] rounded-[8px]">
+          <button onClick={handleRegister} className="w-[80px] h-[40px]">Đăng ký</button>
+          <button onClick={handleLogin} className="bg-red-500 text-white w-[100px] h-[40px] rounded-[8px]">
             Đăng nhập
           </button>
         </div>

@@ -16,6 +16,9 @@ export default function MenuAdmin() {
   const handleCVLang = ()=>{
     navigate("/admin/cvLanguage");
   }
+  const handleCertificate = ()=>{
+    navigate("/admin/certificate");
+  }
   return (
     <div>
       <div className="w-[250px] h-screen bg-red-600 p-[17px] ">
@@ -53,7 +56,9 @@ export default function MenuAdmin() {
           <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
             Công việc
           </li>
-          <li className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
+          <li 
+            onClick={handleCertificate}
+            className="p-[5px] rounded-[10px] font-semibold text-white text-[20px] hover:bg-white   hover:text-black w-[250px] cursor-pointer ">
             Chứng chỉ
           </li>
         </ul>

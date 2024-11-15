@@ -369,34 +369,55 @@
   ],
   "certificates": [
     {
-      "id": 1,
-      "receivedDate": "2023-01-15T08:30:00Z",
-      "expirationDate": "2024-01-15T08:30:00Z",
-      "certificateValue": "Chứng chỉ Kỹ sư An toàn Thông tin"
+      "receivedDate": "0222-02-02",
+      "expirationDate": "5555-03-04",
+      "certificateValue": "Chứng chỉ Kỹ sư An toàn Thông tin",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 1
     },
     {
       "id": 2,
       "receivedDate": "2022-11-10T14:45:00Z",
       "expirationDate": "2023-11-10T14:45:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Hệ thống Linux"
+      "certificateValue": "Chứng chỉ Quản trị Hệ thống Linux",
+      "level": "10-20"
     },
     {
       "id": 3,
       "receivedDate": "2023-03-20T16:00:00Z",
       "expirationDate": "2024-03-20T16:00:00Z",
-      "certificateValue": "Chứng chỉ Phát triển Ứng dụng Web"
+      "certificateValue": "Chứng chỉ Phát triển Ứng dụng Web",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ]
     },
     {
       "id": 4,
       "receivedDate": "2022-08-25T09:15:00Z",
       "expirationDate": "2023-08-25T09:15:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Mạng Cisco"
+      "certificateValue": "Chứng chỉ Quản trị Mạng Cisco",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ]
     },
     {
       "id": 5,
       "receivedDate": "2023-05-05T11:30:00Z",
       "expirationDate": "2024-05-05T11:30:00Z",
-      "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo"
+      "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ]
     }
   ],
   "companies": [

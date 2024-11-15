@@ -104,11 +104,11 @@ export default function User() {
                             <tr >
                                 <td className='font-semibold'> ID</td>
                                 <td className='font-semibold'>| Email</td>
-                                <td className='font-semibold'>| Gender</td>
-                                <td className='font-semibold'>| Phone</td>
-                                <td className='font-semibold'>| Address</td>
-                                <td className='font-semibold'>| CreateAt</td>
-                                <td className='font-semibold'>| Action</td>
+                                <td className='font-semibold'>| Giới tính</td>
+                                <td className='font-semibold'>| Điện thoại</td>
+                                <td className='font-semibold'>| Địa chỉ</td>
+                                <td className='font-semibold'>| Ngày</td>
+                                <td className='font-semibold'>| Hành động</td>
                             </tr>
                         </thead>
                         <tbody >
