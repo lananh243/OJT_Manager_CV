@@ -2,13 +2,13 @@
   "users": [
     {
       "email": "quynh111@gmail.com",
-      "password": "123456",
+      "password": "lananh12",
       "status": "active",
       "id": 1731317083839,
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
-      "userName": "duy",
-      "gender": "male",
+      "userName": "Phong111",
+      "gender": "female",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
@@ -118,31 +118,6 @@
       "foreignLanguage": "IELTS 7.5",
       "experience": "2 năm",
       "idCertificate": 5
-    },
-    {
-      "email": "abc123@gmail.com",
-      "password": "44444",
-      "status": "active",
-      "id": 4,
-      "firstName": "",
-      "lastName": "",
-      "userName": "",
-      "gender": "male",
-      "createAt": "2024-11-13T07:43:07.579Z",
-      "updateAt": "2024-11-13T07:43:07.579Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "Tam Dao",
-      "emailVerified": 0,
-      "phone": "46567776",
-      "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "CEO",
-      "age": "23",
-      "level": "1/12",
-      "foreignLanguage": "IELTS 6.0",
-      "experience": "90year",
-      "idCertificate": 0
     }
   ],
   "jobs": [
@@ -380,44 +355,16 @@
       "id": 1
     },
     {
-      "id": 2,
-      "receivedDate": "2022-11-10T14:45:00Z",
-      "expirationDate": "2023-11-10T14:45:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Hệ thống Linux",
-      "level": "10-20"
+      "certificateValue": "CNTT",
+      "grade": "700",
+      "receivedDate": "2024-10-30",
+      "id": 2
     },
     {
-      "id": 3,
-      "receivedDate": "2023-03-20T16:00:00Z",
-      "expirationDate": "2024-03-20T16:00:00Z",
-      "certificateValue": "Chứng chỉ Phát triển Ứng dụng Web",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "receivedDate": "2022-08-25T09:15:00Z",
-      "expirationDate": "2023-08-25T09:15:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Mạng Cisco",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "receivedDate": "2023-05-05T11:30:00Z",
-      "expirationDate": "2024-05-05T11:30:00Z",
-      "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ]
+      "certificateValue": "TOEIC",
+      "grade": "345",
+      "receivedDate": "2024-11-01",
+      "id": 4
     }
   ],
   "companies": [
@@ -450,22 +397,6 @@
   "profile-cv": [
     {
       "cv": {
-        "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-        "updateDate": "23:26:28 12/11/2024",
-        "confirmAd": false,
-        "cvLanguage": {
-          "id": 1,
-          "code": "vi",
-          "name": "viet-nam",
-          "status": "active"
-        }
-      },
-      "userId": 1731317223976,
-      "id": 1
-    },
-    {
-      "cv": {
         "title": "[CV] Project Manager - Đỗ Hữu Duy. DPF",
         "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-tieng-anh-3-1-1-4.jpg?alt=media&token=78311e11-783a-420b-9d8c-da74a8fe1e53",
         "updateDate": "23:27:14 12/11/2024",
@@ -481,20 +412,43 @@
       "id": 2
     },
     {
+      "idUser": 1731317083839,
       "cv": {
-        "title": "[CV] Full-stack Developer - Nguyễn Việt An. DPF",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-xin-viec-it-cho-nguoi-chua-co-kinh-nghiem-02-e1704367170554.jpg?alt=media&token=0eba15b8-635a-4943-b9cd-42f0991b91c4",
-        "updateDate": "23:27:51 12/11/2024",
+        "id": 26290,
+        "title": "cv-xin-viec-don-gian-21",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=ff8cf2b9-90c0-42cd-aabc-c25eaa8657ec",
+        "updateDate": "14/11/2024 22:28:28",
         "confirmAd": false,
-        "cvLanguage": {
-          "id": 3,
-          "code": "jp",
-          "name": "japan",
-          "status": "active"
-        }
+        "status": "Pending",
+        "cvLanguage": {}
       },
-      "userId": 1731317223976,
       "id": 3
+    },
+    {
+      "idUser": 1731317083839,
+      "cv": {
+        "id": 51603,
+        "title": "cv-xin-viec-don-gian-21",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=4be64e38-30ba-416e-ab65-2dbc414fdf22",
+        "updateDate": "14/11/2024 23:07:02",
+        "confirmAd": false,
+        "status": "Pending",
+        "cvLanguage": {}
+      },
+      "id": 4
+    },
+    {
+      "idUser": 1731317083839,
+      "cv": {
+        "id": 26502,
+        "title": "cv-xin-viec-don-gian-21",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=96b31734-953d-4b59-8c64-0e0fadf97b73",
+        "updateDate": "14/11/2024 23:53:31",
+        "confirmAd": false,
+        "status": "Pending",
+        "cvLanguage": {}
+      },
+      "id": 5
     }
   ],
   "cvLanguage": [
@@ -542,6 +496,25 @@
     }
   ],
   "jobs-saved": [
+    {
+      "idUser": 1731317083839,
+      "jobs": {
+        "id": 9,
+        "title": "Senior .NET Developer (Rikkei Huế)",
+        "positionEmployee": ["Senior"],
+        "location": "Việt Nam",
+        "createAt": "2024-02-04T10:00:00Z",
+        "updateAt": "2024-10-01T15:00:00Z",
+        "jobType": "Toàn thời gian ",
+        "salaryFrom": 400,
+        "salaryTo": 500,
+        "status": "active",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/VN.svg",
+        "applyAcount": 1
+      },
+      "id": 1
+    },
     {
       "idUser": 1731317083839,
       "jobs": {
