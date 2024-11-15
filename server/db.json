@@ -344,10 +344,15 @@
   ],
   "certificates": [
     {
-      "id": 1,
-      "receivedDate": "2023-01-15T08:30:00Z",
-      "expirationDate": "2024-01-15T08:30:00Z",
-      "certificateValue": "Chứng chỉ Kỹ sư An toàn Thông tin"
+      "receivedDate": "0222-02-02",
+      "expirationDate": "5555-03-04",
+      "certificateValue": "Chứng chỉ Kỹ sư An toàn Thông tin",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 1
     },
     {
       "certificateValue": "CNTT",
