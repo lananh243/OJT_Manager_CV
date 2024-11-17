@@ -107,7 +107,6 @@
       "updateAt": "2024-11-16T17:22:14.317Z",
       "avatar": "../src/assets/images/default-avatar.png",
       "address": "",
-      "emailVerified": 0,
       "phone": "",
       "role": "user",
       "deletedAt": "",
@@ -522,23 +521,8 @@
     },
     {
       "id": 2,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 3,
-      "name": "Công ty TNHH Rikkei Education",
+      "name": "Công ty TNHH Rikkei Academy",
       "status": "Pending"
-    },
-    {
-      "id": 4,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 5,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
     }
   ],
   "job-saved": [
