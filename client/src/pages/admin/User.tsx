@@ -23,14 +23,31 @@ export default function User() {
     setCurrentPage(pageNumber);
   };
   const [searchTerm, setSearchTerm] = useState<string>(""); // Lưu giá trị tìm kiếm
-  const filteredUsers = users.filter((user) => {
+  // const filteredUsers = users.filter((user) => {
+  //   const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
+  //   return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
+  // });
+
+ 
+
+  // sắp xếp
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc" | null>(null); // 'asc' = tăng dần, 'desc' = giảm dần
+  const filteredUsers = users
+  .filter((user) => {
     const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
     return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
+  })
+  .sort((a, b) => {
+    if (!a.createAt || !b.createAt) return 0;
+    if (sortOrder === "asc") {
+      return new Date(a.createAt).getTime() - new Date(b.createAt).getTime();
+    } else if (sortOrder === "desc") {
+      return new Date(b.createAt).getTime() - new Date(a.createAt).getTime();
+    }
+    return 0;
   });
 
-  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-
-
+ const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
 
 
 
@@ -109,9 +126,20 @@ export default function User() {
               placeholder="Tìm kiếm người dùng..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-[290px] h-[40px]"
+              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-[190px] h-[40px]"
             />
-
+            {/* sắp xếp theo ngày createAt */}
+            <select
+              value={sortOrder || ""}
+              onChange={(e) =>
+                setSortOrder(e.target.value === "asc" ? "asc" : e.target.value === "desc" ? "desc" : null)
+              }
+              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-2 h-[40px]"
+            >
+              <option value="">Sắp xếp</option>
+              <option value="asc">Tăng dần</option>
+              <option value="desc">Giảm dần</option>
+            </select>
             <button
               className="bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]"
               onClick={() => setIsModalOpen(true)}

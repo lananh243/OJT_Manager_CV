@@ -159,6 +159,9 @@
       "level": [
         {
           "number": "20-20"
+        },
+        {
+          "number": "10-20"
         }
       ]
     },
@@ -169,21 +172,11 @@
       "level": [
         {
           "number": "20-20"
-        }
-      ]
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": ""
         },
         {
           "number": "10-20"
         }
-      ],
-      "id": 3
+      ]
     },
     {
       "type": "IELTS",
@@ -234,6 +227,16 @@
         }
       ],
       "id": 8
+    },
+    {
+      "type": "TOIC555",
+      "value": "Nước ngoài-Trong nước",
+      "level": [
+        {
+          "number": "30-40"
+        }
+      ],
+      "id": 9
     }
   ],
   "user-certificates": [

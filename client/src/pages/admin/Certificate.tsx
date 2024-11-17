@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import MenuAdmin from '../../components/MenuAdmin';
 import type { Certificate } from '../../interface/certificate/certificate';
 import axios from 'axios';
@@ -18,14 +18,51 @@ export default function Certificate() {
     level: [{ number: '' }]
   });
   const [levelData, setLevelData] = useState({ number: '' });
+  // tìm kiếm
+  const [searchQuery, setSearchQuery] = useState(''); // State để lưu giá trị tìm kiếm
+  // lọc theo câp độ
+  const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
+  const handleLevelFilterChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedLevel(event.target.value);
+  };
 
-  // phân trang
+
+  const filteredCertificates = useMemo(() => {
+    return certificates.filter(certificate => {
+      const matchesSearchQuery = certificate.type.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesLevel = selectedLevel ? certificate.level.some(l => l.number === selectedLevel) : true;
+      return matchesSearchQuery && matchesLevel;
+    });
+  }, [certificates, searchQuery, selectedLevel]); // Chỉ chạy lại khi các dependencies thay đổi
+
+
+
+
+
+  // Hàm xử lý khi người dùng thay đổi giá trị tìm kiếm
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value);
+  };
+
+  // Lọc danh sách chứng chỉ dựa trên từ khóa tìm kiếm
+  // const filteredCertificates = certificates.filter(certificate =>
+  //   certificate.type.toLowerCase().includes(searchQuery.toLowerCase())
+  // );
   const [currentPage, setCurrentPage] = useState(1);
   const usersPerPage = 5;  // Set the number of items per page
-  // Paginate certificates
+  // Sử dụng danh sách đã lọc cho việc phân trang
   const indexOfLastCertificate = currentPage * usersPerPage;
   const indexOfFirstCertificate = indexOfLastCertificate - usersPerPage;
-  const currentCertificates = certificates.slice(indexOfFirstCertificate, indexOfLastCertificate);
+  const currentCertificates = filteredCertificates.slice(indexOfFirstCertificate, indexOfLastCertificate);
+
+
+
+  // phân trang
+
+  // // Paginate certificates
+  // const indexOfLastCertificate = currentPage * usersPerPage;
+  // const indexOfFirstCertificate = indexOfLastCertificate - usersPerPage;
+  // const currentCertificates = certificates.slice(indexOfFirstCertificate, indexOfLastCertificate);
   // Handle page change
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
@@ -185,9 +222,25 @@ export default function Certificate() {
             <h1 className="text-3xl font-bold mb-4">Chứng chỉ</h1>
             {/* tìm kiếm */}
             <input
-              className="border rounded-md p-2 sm:max-w-xs h-[40px] ml-[470px]"
-              placeholder="tìm kiếm ..."
+              className="border rounded-md p-2 sm:max-w-xs h-[40px] ml-[350px]"
+              placeholder="Tìm kiếm chứng chỉ..."
+              value={searchQuery}
+              onChange={handleSearchChange} // Xử lý sự kiện thay đổi
             />
+            {/* lọc theo cấp độ */}
+            <select
+              className="border rounded-md p-2 sm:max-w-xs h-[40px]"
+              value={selectedLevel || ''}
+              onChange={handleLevelFilterChange}
+            >
+              <option value="">Tất cả cấp độ</option>
+              {Array.from(new Set(certificates.flatMap(certificate => certificate.level.map(level => level.number))))
+                .map(levelNumber => (
+                  <option key={levelNumber} value={levelNumber}>
+                    {levelNumber}
+                  </option>
+                ))}
+            </select>
             <button
               className="bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]"
               onClick={() => setIsAddModalOpen(true)}
