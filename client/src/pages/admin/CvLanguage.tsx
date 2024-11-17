@@ -4,7 +4,7 @@ import MenuAdmin from "../../components/MenuAdmin";
 // Interfaces
 interface CvLanguage {
   id: number;
-  languageCode: string;
+  code: string;
   name: string;
   status: boolean;
 }
@@ -14,21 +14,23 @@ export default function CvLanguage() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [languageToDelete, setLanguageToDelete] = useState<CvLanguage | null>(
-    null
-  );
+  const [languageToDelete, setLanguageToDelete] = useState<CvLanguage | null>(null);
   const [languageToEdit, setLanguageToEdit] = useState<CvLanguage | null>(null);
   const [formData, setFormData] = useState<CvLanguage>({
     id: 0,
-    languageCode: "",
+    code: "",
     name: "",
     status: false,
   });
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [usersPerPage] = useState(5);  // You can adjust this number based on your needs
+
   // Fetch data function
   const fetchData = async () => {
     try {
-      const response = await fetch("http://localhost:8080/cvLanguage");
+      const response = await fetch("http://localhost:8080/cv-languages");
       const data: CvLanguage[] = await response.json();
       setCvLanguages(data);
     } catch (error) {
@@ -46,16 +48,14 @@ export default function CvLanguage() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/cvLanguage/${languageToDelete.id}`,
+        `http://localhost:8080/cv-languages/${languageToDelete.id}`,
         {
           method: "DELETE",
         }
       );
 
       if (response.ok) {
-        setCvLanguages(
-          cvLanguages.filter((lang) => lang.id !== languageToDelete.id)
-        );
+        setCvLanguages(cvLanguages.filter((lang) => lang.id !== languageToDelete.id));
       } else {
         throw new Error("Failed to delete");
       }
@@ -75,7 +75,7 @@ export default function CvLanguage() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/cvLanguage/${languageToEdit.id}`,
+        `http://localhost:8080/cv-languages/${languageToEdit.id}`,
         {
           method: "PUT",
           headers: {
@@ -87,9 +87,7 @@ export default function CvLanguage() {
 
       if (response.ok) {
         setCvLanguages(
-          cvLanguages.map((lang) =>
-            lang.id === languageToEdit.id ? formData : lang
-          )
+          cvLanguages.map((lang) => (lang.id === languageToEdit.id ? formData : lang))
         );
         setIsEditModalOpen(false);
       } else {
@@ -105,7 +103,7 @@ export default function CvLanguage() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:8080/cvLanguage", {
+      const response = await fetch("http://localhost:8080/cv-languages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -142,6 +140,16 @@ export default function CvLanguage() {
     }));
   };
 
+  // Handle page change
+  const handlePageChange = (pageNumber: number) => {
+    setCurrentPage(pageNumber);
+  };
+
+  // Get current languages to display based on pagination
+  const indexOfLastLanguage = currentPage * usersPerPage;
+  const indexOfFirstLanguage = indexOfLastLanguage - usersPerPage;
+  const currentLanguages = cvLanguages.slice(indexOfFirstLanguage, indexOfLastLanguage);
+
   return (
     <div className="flex">
       <div>
@@ -168,46 +176,23 @@ export default function CvLanguage() {
           >
             <thead>
               <tr className="bg-[#FFF6F7] text-gray-700">
-                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
-                  | ID
-                </td>
-                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
-                  | Mã
-                </td>
-                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
-                  | Tên
-                </td>
-                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
-                  | Trạng thái
-                </td>
-                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">
-                  | Hành động
-                </td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">| ID</td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">| Mã</td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">| Tên</td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">| Trạng thái</td>
+                <td className="px-4 py-3 text-left font-semibold text-[#AB1F24]">| Hành động</td>
               </tr>
             </thead>
             <tbody>
-              {cvLanguages.map((cvLang) => (
-                <tr
-                  key={cvLang.id}
-                  className="hover:bg-gray-100 border-t border-gray-200"
-                >
-                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
-                    {cvLang.id}
-                  </td>
-                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
-                    {cvLang.languageCode}
-                  </td>
-                  <td className="px-4 py-2 text-gray-900 text-left align-middle">
-                    {cvLang.name}
-                  </td>
-                  <td
-                    className={`px-4 py-2 text-gray-900 font-semibold text-left align-middle ${
-                      cvLang.status ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
+              {currentLanguages.map((cvLang) => (
+                <tr key={cvLang.id} className="hover:bg-gray-100 border-t border-gray-200">
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">{cvLang.id}</td>
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">{cvLang.code}</td>
+                  <td className="px-4 py-2 text-gray-900 text-left align-middle">{cvLang.name}</td>
+                  <td className={`px-4 py-2 text-gray-900 font-semibold text-left align-middle ${cvLang.status ? "text-green-600" : "text-red-600"}`}>
                     {cvLang.status ? "active" : "inactive"}
                   </td>
-                  <td className="px-4 py-2 flex gap-[10px]  items-center">
+                  <td className="px-4 py-2 flex gap-[10px] items-center">
                     <button
                       className="rounded p-3 bg-red-700 text-white w-[80px] h-[40px]"
                       onClick={() => {
@@ -232,6 +217,19 @@ export default function CvLanguage() {
               ))}
             </tbody>
           </table>
+
+          {/* Pagination */}
+          <div className="flex justify-center mt-4">
+            {Array.from({ length: Math.ceil(cvLanguages.length / usersPerPage) }, (_, index) => (
+              <button
+                key={index}
+                onClick={() => handlePageChange(index + 1)}
+                className={`px-3 py-1 mx-1 ${index + 1 === currentPage ? "bg-red-600 text-white" : "bg-gray-200"}`}
+              >
+                {index + 1}
+              </button>
+            ))}
+          </div>
 
           {/* Modal for Delete Confirmation */}
           {isDeleteModalOpen && (
@@ -268,16 +266,16 @@ export default function CvLanguage() {
                 <form onSubmit={handleEdit}>
                   <div className="mb-4">
                     <label
-                      htmlFor="languageCode"
+                      htmlFor="code"
                       className="block text-sm font-medium text-gray-700"
                     >
                       Mã
                     </label>
                     <input
-                      id="languageCode"
+                      id="code"
                       type="text"
-                      name="languageCode"
-                      value={formData.languageCode}
+                      name="code"
+                      value={formData.code}
                       onChange={handleFormChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md"
                     />
@@ -342,16 +340,16 @@ export default function CvLanguage() {
                 <form onSubmit={handleAdd}>
                   <div className="mb-4">
                     <label
-                      htmlFor="languageCode"
+                      htmlFor="code"
                       className="block text-sm font-medium text-gray-700"
                     >
                       Mã
                     </label>
                     <input
-                      id="languageCode"
+                      id="code"
                       type="text"
-                      name="languageCode"
-                      value={formData.languageCode}
+                      name="code"
+                      value={formData.code}
                       onChange={handleFormChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md"
                     />

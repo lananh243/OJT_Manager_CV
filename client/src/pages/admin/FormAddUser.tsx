@@ -1,4 +1,4 @@
-'use client';
+
 
 import React, { useState } from 'react';
 // import { User } from '../../interface/user/user';
@@ -7,6 +7,7 @@ interface AddUserModalProps {
     isOpen: boolean;
     onClose: () => void;
     onAddUser: (user: any) => void;
+    existingUsers: any[]; // Danh sách người dùng hiện tại
 }
 
 export default function FormAddUser({ isOpen, onClose, onAddUser }: AddUserModalProps) {
@@ -45,6 +46,7 @@ export default function FormAddUser({ isOpen, onClose, onAddUser }: AddUserModal
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        
         const newUser = {
             ...formData,
             id: Math.floor(Math.random() * 100),
