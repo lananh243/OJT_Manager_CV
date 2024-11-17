@@ -18,13 +18,14 @@ import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
 import CompanyManager from "../pages/admin/CompanyManager";
 import CandidateDetail from "../pages/user/CandidateDetail";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
-import MenuBusiness from "../components/MenuBusiness";
+import ManageCV from "../pages/user/ManageCV";
+import Certificate from "../pages/admin/Certificate";
+import CvLanguage from "../pages/admin/CvLanguage";
 import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
-import JobSaved from "../pages/user/JobSaved";
-import ChangeInfo from "../pages/enterprise/ChangeInfo";
-import ChangeInfoBusiness from "../pages/user/ChangeInfoBusiness";
-import Modal from "../pages/enterprise/Modal";
-import CVManager from "../pages/admin/CvManager";
+import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
+import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
+import CVManager from "../pages/admin/CVmanager";
+// import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -35,34 +36,39 @@ export const routes = createBrowserRouter([
   {
     path: "/candidate-detail/:id",
     element: <CandidateDetail />,
-    children: [{}],
   },
   { path: "/list-job", element: <JobList />, children: [{}] },
-  { path: "/modal/:id", element: <Modal />, children: [{}] },
-
-  { path: "/change-business", element: <ChangeInfo />, children: [{}] },
-  { path: "/changeinfo", element: <ChangeInfoBusiness />, children: [{}] },
-  { path: "/infor-business", element: <InfoBusiness/>, children: [{}] },
+  { path: "/changeinfo", element: <ChangeInfoCandidate />, children: [{}] },
+  { path: "/infor-business", element: <InfoBusiness />, children: [{}] },
   { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
   { path: "/job-detail/:id", element: <JobDetail /> },
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
   { path: "/manage-cv", element: <ManageCV />, children: [{}] },
+  {
+    path: "/manageCandidate-certificate",
+    element: <ManagerCertificateCandidate />,
+  },
   { path: "/admin", element: <AdminHome />, children: [{}] },
   { path: "/admin/user", element: <User />, children: [{}] },
   { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
   { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
   { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
-  { path: "/menuBusiness", element: <MenuBusiness />, children: [{}] },
-  { path: "/changePassBusiness", element: <ChangePassBusiness />, children: [{}] },
-  { path: "/job-saved", element: <JobSaved /> },
-  { path: "/admin/cv-manager", element: <CVManager/> },
-
   {
     path: "/admin/company-manager",
     element: <CompanyManager />,
     children: [{}],
   },
+  { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
+  { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  { path: "/admin/certificates", element: <Certificate />, children: [{}] },
+
   
+
+  {
+    path: "/changePassBusiness",
+    element: <ChangePassBusiness />,
+    children: [{}],
+  },
 ]);

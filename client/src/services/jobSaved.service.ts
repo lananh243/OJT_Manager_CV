@@ -17,9 +17,9 @@ export const addToJobSaved: any = createAsyncThunk("jobs-saved/addToJobSaved",
 
 export const deleteJobSaved: any = createAsyncThunk(
     "jobs-saved/deleteJobSaved",
-    async (id) => {
-        await apiInstance.delete(`jobs-saved/${id}`);
-        return id
+    async (id: number) => {
+        const response = await apiInstance.delete(`jobs-saved/${id}`);
+        return response.data
     }
 );
 

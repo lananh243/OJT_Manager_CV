@@ -1,10 +1,10 @@
-import axios from "axios"
+import axios from "axios";
 
 const apiInstance = axios.create({
-    baseURL: "http://localhost:8080/",
-    headers: {
-        "Content-Type": "application/json"
-    }
-})
+  baseURL: "http://localhost:8080/",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
 
-export default apiInstance
+export default apiInstance;

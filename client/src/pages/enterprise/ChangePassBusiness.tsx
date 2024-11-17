@@ -101,6 +101,7 @@ export default function ChangePassBusiness() {
     <>
       <Header />
       <div className="flex">
+        {" "}
         <MenuBusiness />
         <div className="w-full">
           <div className="px-6 py-4 bg-gray-100">
