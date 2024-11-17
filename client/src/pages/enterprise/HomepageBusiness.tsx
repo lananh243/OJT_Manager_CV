@@ -3,9 +3,9 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useSelector } from "react-redux";
 import MenuBusiness from "../../components/MenuBusiness";
+import { Link } from "react-router-dom";
 
 export default function HomepageBusiness() {
- 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [companyName, setCompanyName] = useState("");
 
@@ -21,9 +21,9 @@ export default function HomepageBusiness() {
 
   return (
     <>
-    <Header/>
+      <Header />
       <div className="flex">
-        <MenuBusiness/>
+        <MenuBusiness />
 
         <div className="bg-gray-100 w-full p-6">
           <div>
@@ -47,9 +47,7 @@ export default function HomepageBusiness() {
                   className="mr-2"
                 />
                 Thêm Doanh nghiệp
-              
               </button>
-              
             </div>
 
             <table className="min-w-full border-collapse  rounded-2xl ">
@@ -82,12 +80,16 @@ export default function HomepageBusiness() {
                     </span>
                   </td>
                   <td className="px-4 py-2">
-                    <div className="flex items-center gap-[8px] text-black">
-                      Xem chi tiết{" "}
-                      <span className="ml-1 material-icons">
-                        <img src="../src/assets/icons/icon7.png" alt="" />
-                      </span>
-                    </div>
+                    <Link to="/recruitmentNew">
+                      {" "}
+                      {/* Update to correct route */}
+                      <div className="flex items-center gap-[8px] text-black">
+                        Xem chi tiết
+                        <span className="ml-1 material-icons">
+                          <img src="../src/assets/icons/icon7.png" alt="Icon" />
+                        </span>
+                      </div>
+                    </Link>
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-100">
@@ -144,16 +146,15 @@ export default function HomepageBusiness() {
                 className="bg-red-700 text-white px-4 py-2 rounded-md"
               >
                 <div className="flex gap-[6px]">
-                     <img src="../src/assets/icons/icon8.png" />
-                    <p className="text-white">Thêm Doanh nghiệp</p>
+                  <img src="../src/assets/icons/icon8.png" />
+                  <p className="text-white">Thêm Doanh nghiệp</p>
                 </div>
-               
               </button>
             </div>
           </div>
         </div>
       )}
-      <Footer/>
+      <Footer />
     </>
   );
 }

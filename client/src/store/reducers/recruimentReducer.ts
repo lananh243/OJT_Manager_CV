@@ -1,12 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { deleteRecruiment, getAllRecruiments, searchRecruitment } from "../../services/recruitment.service";
+import { deleteRecruiment, getAllRecruiments, searchRecruitment, updateRecruitment } from "../../services/recruitment.service";
 import { Job } from "../../interface/user/user";
 
+const listJob: Job[] = []
 
 const relatedReducer = createSlice({
   name: "jobs",
   initialState: {
-    jobsState: [],
+    jobsState: listJob,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -21,7 +22,10 @@ const relatedReducer = createSlice({
         state.jobsState = action.payload; 
         console.log("Search results:", action.payload);  
     })
-    
+    .addCase(updateRecruitment.fulfilled, (state,action)=>{
+      state.jobsState = state.jobsState.map((items:any) => items.id === action.payload.id ? action.payload : items)
+       
+    })
   },
   
 });

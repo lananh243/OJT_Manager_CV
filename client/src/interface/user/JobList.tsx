@@ -1,5 +1,6 @@
 export interface Job {
     id: number;
+    companyId:number,
     title: string;
     positionEmployee: string[];
     description: string;

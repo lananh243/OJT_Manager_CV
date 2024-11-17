@@ -1,7 +1,7 @@
 import Header from "../../components/Header";
 import { Upload } from "antd";
 
-export default function ChangeInfoBusiness() {
+export default function ChangeInfo() {
   return (
     <>
       <Header />

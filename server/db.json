@@ -1,402 +1,137 @@
 {
   "users": [
     {
+      "id": 1,
       "email": "quynh111@gmail.com",
+      "userName": "quynhthinguyen",
       "password": "123456",
-      "status": "active",
-      "id": 1731317083839,
-      "firstName": "Đỗ",
-      "lastName": "Hữu Duy",
-      "userName": "duy",
-      "gender": "male",
+      "role": "enterpise",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
-      "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
-      "address": "Hà Nội",
-      "emailVerified": 0,
-      "phone": "0968877859",
-      "role": "enterpise",
-      "enterprice": {
-        "id": 1,
-        "companysize": 500,
-        "industry": "CNTT",
-        "introduction": "",
-        "websiteUrl": "",
-        "businessLicense": "Hữu han 1 thành viên",
-        "status": ""
-      },
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "Project Manager",
-      "age": 26,
-      "level": "Middle",
-      "foreignLanguage": "IELTS 6.0",
-      "experience": "2-3 năm",
-      "idCertificate": 2
-    },
-    {
-      "email": "lananh@gmail.com",
-      "password": "123456",
+      "avatar": "",
       "status": "active",
-      "id": 1731317223976,
-      "firstName": "Nguyễn",
-      "lastName": "Việt An",
-      "userName": "an",
-      "gender": "male",
-      "createAt": "2024-11-11T09:27:03.976Z",
-      "updateAt": "2024-11-11T09:27:03.976Z",
-      "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
-      "address": "Hải Phòng",
-      "emailVerified": 0,
-      "phone": "",
-      "role": "enterpise",
-      "enterprice": {
-        "id": 2,
-        "companysize": 500,
-        "industry": "CNTT",
-        "introduction": "",
-        "websiteUrl": "",
-        "businessLicense": " hợp danh",
-        "status": ""
-      },
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "Full-stack Developer",
-      "age": 35,
-      "level": "Senior",
-      "foreignLanguage": "IELTS 7.0",
-      "experience": "3-5 năm",
-      "idCertificate": 4
-    },
-    {
-      "email": "trang@gmail.com",
-      "password": "123456",
-      "status": "active",
-      "id": 1731317273128,
-      "firstName": "Hồ",
-      "lastName": "Huy Anh",
-      "userName": "anh",
-      "gender": "male",
-      "createAt": "2024-11-11T09:27:53.128Z",
-      "updateAt": "2024-11-11T09:27:53.128Z",
-      "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
-      "address": "Hà Nam",
-      "emailVerified": 0,
-      "phone": "",
-      "role": "user",
-      "enterprice": {},
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "Tester",
-      "age": 30,
-      "level": "Middle",
-      "foreignLanguage": "IELTS 7.0",
-      "experience": "4 năm",
-      "idCertificate": 3
-    },
-    {
-      "email": "phanh@gmail.com",
-      "password": "123456",
-      "status": "active",
-      "id": 1731317365017,
-      "firstName": "Nguyễn",
-      "lastName": "Hồng Thái",
-      "userName": "",
-      "gender": "",
-      "createAt": "2024-11-11T09:29:25.017Z",
-      "updateAt": "2024-11-11T09:29:25.017Z",
-      "avatar": "../src/assets/images/avata.png",
+      "firstName": "Đỗ",
+      "lastName": "Hữu Duy",
       "address": "",
-      "emailVerified": 0,
       "phone": "",
-      "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "Font-end Developer",
-      "age": 24,
-      "level": "Junior",
-      "foreignLanguage": "IELTS 7.5",
-      "experience": "2 năm",
-      "idCertificate": 5
-    },
-    {
-      "email": "abc123@gmail.com",
-      "password": "44444",
-      "status": "active",
-      "id": 4,
-      "firstName": "",
-      "lastName": "",
-      "userName": "",
-      "gender": "male",
-      "createAt": "2024-11-13T07:43:07.579Z",
-      "updateAt": "2024-11-13T07:43:07.579Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "Tam Dao",
-      "emailVerified": 0,
-      "phone": "46567776",
-      "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "CEO",
-      "age": "23",
-      "level": "1/12",
-      "foreignLanguage": "IELTS 6.0",
-      "experience": "90year",
-      "idCertificate": 0
-    }
-  ],
-  "jobs": [
-    {
-      "id": 1,
-      "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": [
-        "Fresher"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "XYZ Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 600,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 2,
-      "experion": "1-3 năm",
-      "profession": "Lập trình viên"
+      "deleteAt": "",
+      "dateOfBirth": "",
+      "gender": "",
+      "skill": "",
+      "level": "",
+      "experience": "",
+      "foreignLanguage": ""
     },
     {
       "id": 2,
-      "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": [
-        "Junior"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-04-02T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 500,
-      "salaryTo": 700,
-      "companyUrl": "https://www.xyzcorp.com",
+      "email": "lanhanh@gmail.com",
+      "userName": "quynhthinguyen",
+      "password": "123456",
+      "role": "user",
+      "createAt": "2024-11-11T09:24:43.839Z",
+      "updateAt": "2024-11-13T10:10:51.005Z",
+      "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
       "status": "active",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 3,
-      "experion": "1-3 năm",
-      "profession": "Quản trị hệ thống"
+      "firstName": "Đỗ",
+      "lastName": "Hữu Duy",
+      "address": "Thanh Xuân, Hà Nội",
+      "phone": "089723767",
+      "deleteAt": "",
+      "dateOfBirth": "12/12/2000",
+      "gender": "male",
+      "skill": "Frontend Development",
+      "level": "Senior",
+      "experience": "3 - 5 năm",
+      "foreignLanguage": "IELTS 7.5"
+    }
+  ],
+  "enterpriseAddress": [
+    {
+      "id": 1,
+      "name": "Số 1, Cầu Giấy, Hà Nội"
     },
     {
-      "id": 3,
-      "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-020-03T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 500,
-      "salaryTo": 700,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group3-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 3,
-      "experion": "1-3 năm",
-      "profession": "Quản trị cơ sở dữ liệu"
-    },
+      "id": 2,
+      "name": "Số 2, Thanh Xuân, Hà Nội"
+    }
+  ],
+  "enterprises": [
     {
-      "id": 4,
-      "title": " Marketing Excutive (Korea)",
-      "positionEmployee": [
-        "Senior"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-04-09T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 500,
-      "salaryTo": 1000,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group3-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 2,
-      "experion": "2-3 năm",
-      "profession": "Lập trình viên"
-    },
-    {
-      "id": 5,
-      "title": "  Business Analyst (Global Market)",
-      "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle",
-        "+1"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Việt Nam",
-      "createAt": "2024-07-02T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 15,
-      "salaryTo": 35,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/VN.svg",
-      "applyAcount": 2,
-      "experion": "2-3 năm",
-      "profession": "Quản trị hệ thống"
-    },
-    {
-      "id": 6,
-      "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": [
-        "Junior"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Mỹ",
-      "createAt": "2024-23-01T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 15,
-      "salaryTo": 35,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/US.svg",
-      "applyAcount": 1,
-      "experion": "4-5 năm",
-      "profession": "Kỹ sư mạng"
-    },
-    {
-      "id": 7,
-      "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": [
-        "Fresher"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Nhật Bản",
-      "createAt": "2024-14-01T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group3-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "applyAcount": 1,
-      "experion": "4-5 năm",
-      "profession": "Kỹ sư kiểm thử phần mềm"
-    },
-    {
-      "id": 8,
-      "title": "Junior/Middle VueJS",
-      "positionEmployee": [
-        "Junior",
-        "Middle"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Việt Nam",
-      "createAt": "2024-09-12T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/VN.svg",
-      "applyAcount": 1,
-      "experion": "4-5 năm",
-      "profession": "Chuyên viên thực tế ảo"
-    },
-    {
-      "id": 9,
-      "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": [
-        "Senior"
-      ],
-      "description": "Develop and maintain software applications",
-      "company": "ABC Corp",
-      "location": "Việt Nam",
-      "createAt": "2024-02-04T10:00:00Z",
-      "updateAt": "2024-10-01T15:00:00Z",
-      "jobType": "Toàn thời gian ",
-      "salaryFrom": 400,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "status": "active",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "applyDateStart": "2024-01-01T10",
-      "applyDateEnd": "2024-01-01T10:00:00Z",
-      "flagImage": "../src/assets/images/VN.svg",
-      "applyAcount": 1,
-      "experion": "4-5 năm",
-      "profession": "Quản trị hệ thống"
+      "id": 1,
+      "businessId": 1,
+      "name": "Công ty TNHH Rikkei Education",
+      "deleteAt": "",
+      "companySize": "100 - 200",
+      "industry": "Giáo dục",
+      "introduction": "Là một học viện đào tạo CNTT",
+      "websiteUrl": "",
+      "facebookUrl": "",
+      "bannerUrl": "",
+      "avatarUrl": "",
+      "zaloUrl": "",
+      "taxCode": "Mã số thuế",
+      "phone": "0899675651",
+      "email": "enterprise01@gmail.com",
+      "businessLicense": "Giấy phép kinh doanh",
+      "enterpriseAddressId": 1,
+      "status": "pending"
     }
   ],
   "certificates": [
     {
       "id": 1,
-      "receivedDate": "2023-01-15T08:30:00Z",
-      "expirationDate": "2024-01-15T08:30:00Z",
-      "certificateValue": "Chứng chỉ Kỹ sư An toàn Thông tin"
+      "type": "Toiec",
+      "value": "Có giá trị trong nước"
     },
     {
       "id": 2,
-      "receivedDate": "2022-11-10T14:45:00Z",
-      "expirationDate": "2023-11-10T14:45:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Hệ thống Linux"
-    },
+      "type": "N3",
+      "value": "Có giá trị trong nước và nước ngoài"
+    }
+  ],
+  "user-certificates": [
     {
-      "id": 3,
-      "receivedDate": "2023-03-20T16:00:00Z",
-      "expirationDate": "2024-03-20T16:00:00Z",
-      "certificateValue": "Chứng chỉ Phát triển Ứng dụng Web"
-    },
+      "id": 1,
+      "certificate": {
+        "id": 1,
+        "type": "Toiec",
+        "value": "Có giá trị trong nước"
+      },
+      "userId": 1,
+      "certificateValue": "Chứng chỉ Toiec Tiếng Anh",
+      "receivedDate": "2023-01-15T08:30:00Z",
+      "expirationDate": "2024-01-15T08:30:00Z"
+    }
+  ],
+  "jobs": [
     {
-      "id": 4,
-      "receivedDate": "2022-08-25T09:15:00Z",
-      "expirationDate": "2023-08-25T09:15:00Z",
-      "certificateValue": "Chứng chỉ Quản trị Mạng Cisco"
-    },
-    {
-      "id": 5,
-      "receivedDate": "2023-05-05T11:30:00Z",
-      "expirationDate": "2024-05-05T11:30:00Z",
-      "certificateValue": "Chứng chỉ Khoa học Dữ liệu và Trí tuệ Nhân tạo"
+      "enterpiseId": 1,
+      "companyId": 2,
+      "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
+      "positionEmployee": [
+        "Fresher",
+        "Junior",
+        "Tester"
+      ],
+      "description": "Develop and maintain software applications",
+      "address": "Nhật Bản",
+      "gender": "Không yêu cầu",
+      "totalCadidate": 2,
+      "type": "Toàn thời gian ",
+      "rank": "Nhân viên",
+      "salaryFrom": 400,
+      "salaryTo": 600,
+      "companyUrl": "https://www.xyzcorp.com",
+      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+      "flagImage": "../src/assets/images/JP.jpg",
+      "experion": "1-3 năm",
+      "profession": "Lập trình viên",
+      "workingTime": "Từ thứ 2 đến thứ 6",
+      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
+      "interest": "Được nghỉ thứ 7 và chủ nhật",
+      "createAt": "2024-05-02T10:00:00Z",
+      "expireAt": "2024-10-01T15:00:00Z",
+      "status": "pending"
     }
   ],
   "companies": [
@@ -407,161 +142,48 @@
     },
     {
       "id": 2,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 3,
-      "name": "Công ty TNHH Rikkei Education",
+      "name": "Công ty TNHH Rikkei Academy",
       "status": "Pending"
-    },
-    {
-      "id": 4,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 5,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
     }
   ],
-  "profile-cv": [
-    {
-      "cv": {
-        "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-        "updateDate": "23:26:28 12/11/2024",
-        "confirmAd": false,
-        "cvLanguage": {
-          "id": 1,
-          "code": "vi",
-          "name": "viet-nam",
-          "status": "active"
-        }
-      },
-      "userId": 1731317223976,
-      "id": 1
-    },
-    {
-      "cv": {
-        "title": "[CV] Project Manager - Đỗ Hữu Duy. DPF",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-tieng-anh-3-1-1-4.jpg?alt=media&token=78311e11-783a-420b-9d8c-da74a8fe1e53",
-        "updateDate": "23:27:14 12/11/2024",
-        "confirmAd": false,
-        "cvLanguage": {
-          "id": 2,
-          "code": "en",
-          "name": "english",
-          "status": "active"
-        }
-      },
-      "userId": 1731317223976,
-      "id": 2
-    },
-    {
-      "cv": {
-        "title": "[CV] Full-stack Developer - Nguyễn Việt An. DPF",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fcv-xin-viec-it-cho-nguoi-chua-co-kinh-nghiem-02-e1704367170554.jpg?alt=media&token=0eba15b8-635a-4943-b9cd-42f0991b91c4",
-        "updateDate": "23:27:51 12/11/2024",
-        "confirmAd": false,
-        "cvLanguage": {
-          "id": 3,
-          "code": "jp",
-          "name": "japan",
-          "status": "active"
-        }
-      },
-      "userId": 1731317223976,
-      "id": 3
-    }
-  ],
-  "cvLanguage": [
+  "job-saved": [],
+  "interview-booking": [
     {
       "id": 1,
-      "languageCode": "Vn",
-      "name": "VietNam",
-      "status": false
+      "enterpiseId": 1,
+      "userId": 1,
+      "status": "pending",
+      "createAt": "2024-04-02T10:00:00Z",
+      "note": "",
+      "type": "online",
+      "meetingLink": "",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "awaitUntilInterviewDatAt": ""
+    }
+  ],
+  "cv-languages": [
+    {
+      "id": 1,
+      "code": "en",
+      "name": "Tiếng Anh",
+      "status": "active"
     },
     {
       "id": 2,
-      "languageCode": "JP",
-      "name": "Nhật Bản",
-      "status": true
+      "code": "vi",
+      "name": "Tiếng Việt",
+      "status": "active"
     },
     {
       "id": 3,
-      "languageCode": "TL",
-      "name": "Thailands",
-      "status": false
-    },
-    {
-      "id": 4,
-      "languageCode": "kr",
-      "name": "Korea",
-      "status": true
-    },
-    {
-      "id": 5,
-      "languageCode": "EN",
-      "name": "English",
-      "status": true
-    },
-    {
-      "id": 6,
-      "languageCode": "CN",
-      "name": "China",
-      "status": true
-    },
-    {
-      "id": 7,
-      "languageCode": "ES",
-      "name": "Spanish",
-      "status": false
+      "code": "jp",
+      "name": "Tiếng Nhật",
+      "status": "active"
     }
   ],
-  "jobs-saved": [
-    {
-      "idUser": 1731317083839,
-      "jobs": {
-        "id": 2,
-        "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-        "positionEmployee": [
-          "Junior"
-        ],
-        "location": "Nhật Bản",
-        "createAt": "2024-04-02T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 500,
-        "salaryTo": 700,
-        "status": "active",
-        "thumbnail": "../src/assets/images/Goup2-IMG.png",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "applyAcount": 3
-      },
-      "id": 2
-    },
-    {
-      "idUser": 1731317083839,
-      "jobs": {
-        "id": 1,
-        "title": " Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-        "positionEmployee": [
-          "Fresher"
-        ],
-        "location": "Nhật Bản",
-        "createAt": "2024-05-02T10:00:00Z",
-        "updateAt": "2024-10-01T15:00:00Z",
-        "jobType": "Toàn thời gian ",
-        "salaryFrom": 400,
-        "salaryTo": 600,
-        "status": "active",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "applyAcount": 2
-      },
-      "id": 4
-    }
-  ]
+  "profile-cv": []
 }

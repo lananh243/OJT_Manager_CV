@@ -28,3 +28,12 @@ export const deleteRecruiment: any = createAsyncThunk(
         return id
     }
 )
+
+// api cap nhat 
+export const updateRecruitment :any =createAsyncThunk(
+    "jobs/updateRecruitment",
+    async(data:any)=>{
+        const response= await apiInstance.put(`jobs/${data.id}`,data);
+        return response.data
+    }
+)
