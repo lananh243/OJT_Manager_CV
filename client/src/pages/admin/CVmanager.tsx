@@ -1,45 +1,47 @@
 import React, { useEffect, useState } from "react";
 import MenuAdmin from "../../components/MenuAdmin";
-import axios from "axios";
-import { Select } from "antd";
-import { Input } from "antd";
+import { Select, Input, Button, Modal } from "antd";
+import apiInstance from "../../api/instance";
 
 export default function CVManager() {
   const [cvData, setCvData] = useState([]);
   const [statusFilter, setStatusFilter] = useState("");
-  const [languageFilter, setLanguageFilter] = useState(""); // Language filter
-  const [searchQuery, setSearchQuery] = useState(""); // Search filter
-  const [totalPages, setTotalPages] = useState<number>(0); // Thêm biến này để lưu số trang
+  const [languageFilter, setLanguageFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(5);
   const [totalRecord, setTotalRecord] = useState<number>(0);
-  // Chuyển tới trang tiếp theo
+  const [totalPages, setTotalPages] = useState<number>(0);
+
+  console.log(totalPages);
+
   const handleNextPage = () => {
     if (currentPage < totalPages) {
       setCurrentPage((prev) => prev + 1);
     }
   };
-
   // Quay lại trang trước
   const handlePrevPage = () => {
     if (currentPage > 1) {
       setCurrentPage((prev) => prev - 1);
     }
   };
-
   // Chọn vào trang chỉ định
   const handleChangePage = (page: number) => {
     setCurrentPage(page);
   };
   const fetchData = async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:8080/profile-cv?_page=${currentPage}&limit=${pageSize}`
-      );
-      setCvData(response.data); // Set CV data
+      const response = await apiInstance.get("profile-cv");
+
+      setCvData(response.data);
+
+      console.log("res: ", response);
+
       if (response.headers["x-total-count"]) {
         const totalRecords = parseInt(response.headers["x-total-count"]);
         setTotalRecord(totalRecords);
+
         setTotalPages(Math.ceil(totalRecords / pageSize));
       }
     } catch (error) {
@@ -50,18 +52,21 @@ export default function CVManager() {
   useEffect(() => {
     fetchData();
   }, []);
-
-  const filteredCvData = cvData.filter((item: any) => {
-    const matchesStatus =
-      statusFilter === "" || item.cv.status === (statusFilter === "active");
-    const matchesLanguage =
-      languageFilter === "" || item.cv.cvLanguage.code === languageFilter;
-    const matchesSearch = item.cv.title
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
-    return matchesStatus && matchesLanguage && matchesSearch;
-  });
-
+  const showModal = () => {
+    Modal.warning({
+      title: "Xác nhận CV",
+      content: "Bạn có chắc muốn xóa CV này?",
+      okText: " Đồng Ý",
+      cancelText: "Hủy Bỏ",
+      onOk: () => {
+        console.log("Đã Xóa");
+      },
+      onCancel: () => {
+        console.log("Đã Hủy");
+      },
+      okCancel: true,
+    });
+  };
   return (
     <>
       <div className="flex h-screen">
@@ -69,20 +74,20 @@ export default function CVManager() {
         <div className="flex-1 p-3 min-h-screen">
           <div className="p-5">
             <h1 className="text-3xl font-bold mb-4">Quản Lí CV</h1>
-            <div className="bg-red-700 w-full h-[1px]"></div> <br />
+            <div className="bg-red-700 w-full h-[1px] mb-4"></div>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-6 justify-end">
               <Input
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)} // Handle search query change
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="border rounded-md p-2 sm:max-w-xs"
                 placeholder="Nhập tên chủ sở hữu, tên ..."
               />
               <Select
-                value={statusFilter} // Display the selected status
+                value={statusFilter}
                 onChange={(value) => setStatusFilter(value)}
                 placeholder="Chọn trạng thái"
-                style={{ width: 150, height: 43 }}
+                style={{ width: 150 }}
                 options={[
                   { value: "", label: "Chọn trạng thái" },
                   { value: "active", label: "Active" },
@@ -91,10 +96,9 @@ export default function CVManager() {
               />
               <Select
                 value={languageFilter}
-                defaultValue="Chọn ngôn ngữ"
                 onChange={(value) => setLanguageFilter(value)}
-                className="border rounded-md  sm:max-w-[180px]"
-                style={{ width: 150, height: 43 }}
+                placeholder="Chọn ngôn ngữ"
+                style={{ width: 150 }}
                 options={[
                   { value: "", label: "Chọn ngôn ngữ" },
                   { value: "en", label: "English" },
@@ -129,32 +133,32 @@ export default function CVManager() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {filteredCvData.map((item: any) => (
+                  {cvData.map((item: any) => (
                     <tr
                       key={item.id}
                       className="hover:bg-gray-100 border-t border-gray-200"
                     >
                       <td className="px-4 py-3 whitespace-nowrap">{item.id}</td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        {item.cv.title}
+                        {item.title}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <select className="border rounded-md p-1 w-[120px]">
                           <option
                             value="en"
-                            // selected={item.cv.cvLanguage.code === "en"}
+                          // selected={item.cvLanguage.code === "en"}
                           >
                             English
                           </option>
                           <option
                             value="vi"
-                            // selected={item.cv.cvLanguage.code === "vi"}
+                          // selected={item.cvLanguage.code === "vi"}
                           >
                             Vietnamese
                           </option>
                           <option
                             value="jp"
-                            // selected={item.cv.cvLanguage.code === "jp"}
+                          // selected={item.cvLanguage.code === "jp"}
                           >
                             Japanese
                           </option>
@@ -162,7 +166,7 @@ export default function CVManager() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <a
-                          href={item.cv.imgCV}
+                          href={item.pdfUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 hover:underline"
@@ -172,66 +176,21 @@ export default function CVManager() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
-                          className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                            item.cv.status
-                              ? "bg-green-100 text-green-800"
-                              : "bg-red-100 text-red-800"
-                          }`}
+                          className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${item.status
+                            ? "bg-green-100 text-green-800"
+                            : "bg-red-100 text-red-800"
+                            }`}
                         >
-                          {item.cv.status ? "ACTIVE" : "INACTIVE"}
+                          {item.status ? "ACTIVE" : "INACTIVE"}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap space-x-2">
-                        <button className="text-gray-600 hover:text-gray-900">
-                          <img
-                            src="../src/assets/icons/Pencil.png"
-                            alt="Edit"
-                          />
-                        </button>
-                        <button className="text-gray-600 hover:text-gray-900">
-                          <svg
-                            width="20"
-                            height="20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M17.5 4.98333C14.725 4.70833 11.9333 4.56667 9.15 4.56667C7.5 4.56667 5.85 4.65 4.2 4.81667L2.5 4.98333"
-                              stroke="#676767"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M7.08301 4.14167L7.26634 3.05001C7.39967 2.25834 7.49967 1.66667 8.90801 1.66667H11.0913C12.4997 1.66667 12.608 2.29167 12.733 3.05834L12.9163 4.14167"
-                              stroke="#676767"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M15.7087 7.61667L15.167 16.0083C15.0753 17.3167 15.0003 18.3333 12.6753 18.3333H7.32533C5.00033 18.3333 4.92533 17.3167 4.83366 16.0083L4.29199 7.61667"
-                              stroke="#676767"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M8.6084 13.75H11.3834"
-                              stroke="#676767"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <path
-                              d="M7.91699 10.4167H12.0837"
-                              stroke="#676767"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </button>
+                        <Button className="text-gray-600 hover:text-gray-900">
+                          Sửa
+                        </Button>
+                        <Button type="dashed" onClick={showModal}>
+                          Xóa
+                        </Button>
                       </td>
                     </tr>
                   ))}
@@ -243,16 +202,15 @@ export default function CVManager() {
                 <button
                   key={index + 1}
                   onClick={() => handleChangePage(index + 1)}
-                  className={`w-[40px] h-[40px] rounded-full ${
-                    index + 1 === currentPage
-                      ? "bg-[#F8E9EA] text-[#AB1F24]"
-                      : "text-[#919191]"
-                  }`}
+                  className={`w-[40px] h-[40px] rounded-full ${index + 1 === currentPage
+                    ? "bg-[#F8E9EA] text-[#AB1F24]"
+                    : "text-[#919191]"
+                    }`}
                 >
                   {index + 1}
                 </button>
               ))}
-              <div className="flex gap-3 ml-2">
+              <div className="flex gap-3 ml-2 mb-[80px]">
                 <button
                   onClick={handlePrevPage}
                   disabled={currentPage === 1}

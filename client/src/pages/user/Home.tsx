@@ -9,18 +9,18 @@ import { Input, Select } from "antd";
 
 export default function Home() {
   const [allJob, setAllJob] = useState<Job[]>([]);
-  const [uniqueLocations, setUniqueLocations] = useState<string[]>([]);
-  const [selectedLocation, setSelectedLocation] = useState<string>("");
+  const [uniqueaddresss, setUniqueaddresss] = useState<string[]>([]);
+  const [selectedaddress, setSelectedaddress] = useState<string>("");
   const [searchTitle, setSearchTitle] = useState<string>("");
 
   const fetchDataJob = async () => {
     try {
       const response = await axios.get<Job[]>(`http://localhost:8080/jobs`);
       setAllJob(response.data);
-      const locations = Array.from(
-        new Set(response.data.map((item) => item.location))
+      const addresss = Array.from(
+        new Set(response.data.map((item) => item.address))
       );
-      setUniqueLocations(locations);
+      setUniqueaddresss(addresss);
     } catch (error) {
       console.log(error);
     }
@@ -32,14 +32,14 @@ export default function Home() {
 
   const filteredJobs = allJob.filter((job) => {
     return (
-      (!selectedLocation || job.location === selectedLocation) &&
+      (!selectedaddress || job.address === selectedaddress) &&
       (!searchTitle ||
         job.title.toLowerCase().includes(searchTitle.toLowerCase()))
     );
   });
 
-  const handleLocationFilter = (location: string) => {
-    setSelectedLocation(location);
+  const handleaddressFilter = (address: string) => {
+    setSelectedaddress(address);
   };
 
   return (
@@ -79,19 +79,19 @@ export default function Home() {
               <div className="flex gap-[24px]">
                 <div className="relative">
                   <img
-                    src="../src/assets/images/location.png"
+                    src="../src/assets/images/address.png"
                     alt="icon"
                     className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[20px] h-[20px]"
                   />
                   <select
                     className="bg-gray-100 px-4 py-2 w-[204px] h-[48px] pl-10 pr-10 border rounded "
-                    onChange={(e) => handleLocationFilter(e.target.value)}
-                    value={selectedLocation}
+                    onChange={(e) => handleaddressFilter(e.target.value)}
+                    value={selectedaddress}
                   >
                     <option value="">Tất cả địa điểm</option>
-                    {uniqueLocations.map((location) => (
-                      <option key={location} value={location}>
-                        {location}
+                    {uniqueaddresss.map((address) => (
+                      <option key={address} value={address}>
+                        {address}
                       </option>
                     ))}
                   </select>
@@ -124,22 +124,22 @@ export default function Home() {
         <div className="flex justify-between ">
           <div className="flex flex-wrap gap-4">
             <button
-              onClick={() => handleLocationFilter("")}
+              onClick={() => handleaddressFilter("")}
               className={`${
-                selectedLocation === "" && "bg-red-500 text-white"
+                selectedaddress === "" && "bg-red-500 text-white"
               } bg-gray-100 outline-none rounded px-4 py-2`}
             >
               Tất cả
             </button>
-            {uniqueLocations.map((location) => (
+            {uniqueaddresss.map((address) => (
               <button
-                key={location}
-                onClick={() => handleLocationFilter(location)}
+                key={address}
+                onClick={() => handleaddressFilter(address)}
                 className={`bg-gray-100 rounded px-4 py-2 outline-none ${
-                  selectedLocation === location ? "bg-red-500 text-white" : ""
+                  selectedaddress === address ? "bg-red-500 text-white" : ""
                 }`}
               >
-                {location}
+                {address}
               </button>
             ))}
           </div>
@@ -151,13 +151,13 @@ export default function Home() {
                 Lọc theo: <b>Địa điểm</b>
               </p>
             }
-            onChange={handleLocationFilter}
-            value={selectedLocation || undefined}
+            onChange={handleaddressFilter}
+            value={selectedaddress || undefined}
             options={[
               { label: "Tất cả địa điểm", value: "" },
-              ...uniqueLocations.map((location) => ({
-                label: location,
-                value: location,
+              ...uniqueaddresss.map((address) => ({
+                label: address,
+                value: address,
               })),
             ]}
           ></Select>
@@ -214,7 +214,7 @@ export default function Home() {
                         alt=""
                         className="w-6 h-6 mr-2"
                       />
-                      <p className="text-[#3D3D3D]">{job.location}</p>
+                      <p className="text-[#3D3D3D]">{job.address}</p>
                     </div>
                     <div className="flex items-center">
                       <img
@@ -222,15 +222,15 @@ export default function Home() {
                         alt=""
                         className="w-6 h-6 mr-2"
                       />
-                      <p className="text-[#3D3D3D]">{job.jobType}</p>
+                      <p className="text-[#3D3D3D]">{job.type}</p>
                     </div>
                   </div>
                   <div className="flex justify-between items-center mt-4">
                     <span className="text-[12px] text-gray-600">
-                      Cập nhật {moment(job.updateAt).format("DD/MM/YYYY")} - Còn{" "}
+                      Cập nhật {moment(job.createAt).format("DD/MM/YYYY")} - Còn{" "}
                       <b>
-                        {moment(job.applyDateEnd).diff(
-                          moment(job.applyDateStart),
+                        {moment(job.expireAt).diff(
+                          moment(job.createAt),
                           "days"
                         )}
                       </b>{" "}

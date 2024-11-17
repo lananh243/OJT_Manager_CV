@@ -19,11 +19,13 @@ import CandidateDetail from "../pages/user/CandidateDetail";
 import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
 import ManageCV from "../pages/user/ManageCV";
-import CVManager from "../pages/admin/CVmanager";
+import Certificate from "../pages/admin/Certificate";
 import CvLanguage from "../pages/admin/CvLanguage";
 import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
-import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
+import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
+import CVManager from "../pages/admin/CVmanager";
+// import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -59,8 +61,12 @@ export const routes = createBrowserRouter([
     element: <CompanyManager />,
     children: [{}],
   },
-  // { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]}
+  { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
   { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  { path: "/admin/certificates", element: <Certificate />, children: [{}] },
+
+  
+
   {
     path: "/changePassBusiness",
     element: <ChangePassBusiness />,
