@@ -3,7 +3,7 @@ import Footer from "../../components/Footer";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
-import { getAllJob, getDetailJob } from "../../services/job.service";
+import { getDetailJob } from "../../services/job.service";
 import {
   addToJobSaved,
   getJobSavedById,
@@ -19,11 +19,8 @@ export default function JobDetail() {
     }
   }, [dispatch, id]);
   const jobDetail = useSelector((state: any) => state.job.jobDetail);
-  if (!jobDetail) {
-    return <p>Loading...</p>;
-  }
 
-  let userData = JSON.parse(localStorage.getItem("user") || "[]");
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
   useEffect(() => {
     if (userData.id) {
@@ -58,6 +55,10 @@ export default function JobDetail() {
       alert("Đã tồn tại trong yêu thích");
     }
   };
+
+  if (!jobDetail) {
+    return <p>Loading...</p>;
+  }
   return (
     <div>
       <Header />
@@ -173,7 +174,7 @@ export default function JobDetail() {
                       />
                       <p className="text-sm text-[#848484] mt-3">
                         Hạn nộp hồ sơ :{" "}
-                        {new Date(jobDetail.applyDateEnd).toLocaleDateString(
+                        {new Date(jobDetail.expireAt).toLocaleDateString(
                           "vi-VN",
                           {
                             day: "2-digit",
@@ -266,7 +267,7 @@ export default function JobDetail() {
                           Hình thức làm việc
                         </p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          {jobDetail.jobType}
+                          {jobDetail.type}
                         </p>
                       </div>
                     </div>
@@ -285,7 +286,7 @@ export default function JobDetail() {
                       <div>
                         <p className="text-[3D3D3D] text-sm">Giới tính</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          Không yêu cầu
+                          {jobDetail.gender}
                         </p>
                       </div>
                     </div>
@@ -306,7 +307,7 @@ export default function JobDetail() {
                       <div>
                         <p className="text-[3D3D3D] text-sm">Số lượng tuyển</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          2 người
+                          {jobDetail.totalCandidate} người
                         </p>
                       </div>
                     </div>
@@ -325,7 +326,7 @@ export default function JobDetail() {
                       <div>
                         <p className="text-[3D3D3D] text-sm">Cấp bậc</p>
                         <p className="text-[3D3D3D] text-lg font-semibold">
-                          Nhân viên
+                          {jobDetail.rank}
                         </p>
                       </div>
                     </div>

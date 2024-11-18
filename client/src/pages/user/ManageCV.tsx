@@ -5,18 +5,14 @@ import { useEffect, useState } from "react";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { storage } from "../../config/firebase";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  addNewCv,
-  getAllCandidateCv,
-} from "../../services/candidateCV.service";
+import { addNewCv, getAllCandidateCv } from "../../services/cv.service";
 
 export default function ManageCV() {
   const dispatch = useDispatch();
-  let userData = JSON.parse(localStorage.getItem("user") || "");
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const profileCandidateCv = useSelector(
     (state: any) => state.profileCv.profileCvs
   );
-  console.log(44444, profileCandidateCv);
 
   const navigate = useNavigate();
   const [fileName, setFileName] = useState("");
@@ -38,17 +34,17 @@ export default function ManageCV() {
 
         const newCvData = {
           idUser: userData.id,
-          cv: {
-            id: Math.ceil(Math.random() * 100000),
-            title: nameWithoutExtension,
-            imgCV: url,
-            updateDate: `${new Date().toLocaleDateString(
-              "vi-VN"
-            )} ${new Date().toLocaleTimeString("vi-VN")}`,
-            confirmAd: false,
-            status: "Pending",
-            cvLanguage: {},
-          },
+          title: nameWithoutExtension,
+          bannerUrl: url,
+          createdAt: `${new Date().toLocaleDateString(
+            "vi-VN"
+          )} ${new Date().toLocaleTimeString("vi-VN")}`,
+          cvLanguageId: 2,
+          status: "pending",
+          updateAt: `${new Date().toLocaleDateString(
+            "vi-VN"
+          )} ${new Date().toLocaleTimeString("vi-VN")}`,
+          isMainCV: true,
         };
 
         await dispatch(addNewCv(newCvData));
@@ -71,7 +67,6 @@ export default function ManageCV() {
   };
   return (
     <>
-      <Header />
       <div className="flex">
         <div className="w-full lg:w-[402px] border-b lg:border-r bg-[#FFFFFF] p-4 lg:p-8">
           <div className="flex items-center gap-4 mb-8">
@@ -142,7 +137,11 @@ export default function ManageCV() {
                 key={info.id}
                 className="relative w-[299px] h-[210px] rounded-md border mt-6"
               >
-                <img src={info.cv.imgCV} alt="" className="w-full rounded-md" />
+                <img
+                  src={info.bannerUrl}
+                  alt=""
+                  className="w-full rounded-md"
+                />
                 <img
                   src="../src/assets/images/Rectangle 139.png"
                   alt=""
@@ -150,10 +149,10 @@ export default function ManageCV() {
                 />
                 <div className="absolute inset-0 flex flex-col justify-end bg-black bg-opacity-40 text-white p-4 border border-transparent rounded-md">
                   <h2 className="text-base font-semibold w-[227px]">
-                    {info.cv.title}
+                    {info.title}
                   </h2>
                   <p className="text-xs font-normal">
-                    Cập nhật lần cuối {info.cv.updateDate}
+                    Cập nhật lần cuối {info.updateAt}
                   </p>
                   <div className="flex justify-between items-center mt-4">
                     <div className="flex gap-4">
@@ -207,12 +206,7 @@ export default function ManageCV() {
             ))}
           </div>
         </div>
-      </div>{" "}
-      <br />
-      <br />
-      <br />
-      <br />
-      <Footer />
+      </div>
     </>
   );
 }

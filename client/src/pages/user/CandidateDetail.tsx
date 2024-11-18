@@ -5,16 +5,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { getDetailCandidate } from "../../services/candidate.service";
 import axios from "axios";
-import { getAllCompanies } from "../../services/companies.service";
-import { Company } from "../../interface/company/Conpany";
-import { getAllJob } from "../../services/job.service";
-import { Job } from "../../interface/user/JobList";
 
 export default function CandidateDetail() {
   const { id } = useParams();
-  const companies = useSelector((state: any) => state.companies.companies);
-  const jobs = useSelector((state: any) => state.job.jobs);
-
   const dispatch = useDispatch();
 
   const candidateDetail = useSelector(
@@ -40,34 +33,12 @@ export default function CandidateDetail() {
 
   useEffect(() => {
     fetchDataCV();
-    dispatch(getAllCompanies());
-    dispatch(getAllJob());
   }, []);
 
-  // if (!candidateDetail) {
-  //   return <p>Loading ...</p>;
-  // }
-  const [isOpen, setIsOpen] = useState(false);
+  if (!candidateDetail) {
+    return <p>Loading ...</p>;
+  }
 
-  const handleClick = () => {
-    setIsOpen(true);
-  };
-  const handleClose = () => {
-    setIsOpen(false);
-  };
-  const [selectCompany, setSelectCompany] = useState("");
-
-  const handleSelectCompany = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectCompany(e.target.value);
-  };
-
-  const findCompany = companies.find(
-    (item: Company) => item.name === selectCompany
-  );
-
-  const filterCompany = jobs.filter(
-    (item: Job) => item.companyId === findCompany?.id
-  );
   return (
     <div>
       <Header />
@@ -75,33 +46,38 @@ export default function CandidateDetail() {
         <div className="flex justify-between">
           <div className="flex gap-6">
             <img
-              src={candidateDetail?.avatar}
+              src={candidateDetail.avatar}
               className="w-[180px] h-[180px] rounded-3xl"
               alt="Candidate Avatar"
             />{" "}
             <div className="w-[269px] h-[169px] p-2">
               <h1 className="text-xl text-[#000000] font-bold">
-                {candidateDetail?.firstName} {candidateDetail?.lastName}
+                {candidateDetail.firstName} {candidateDetail.lastName}
               </h1>
               <div className="mt-2 flex gap-3">
                 <p className="text-[#676767] text-base ">
-                  {candidateDetail?.dateOfBirth} tuổi
+                  {new Date().getFullYear() -
+                    parseInt(
+                      candidateDetail.dateOfBirth.split("/")[2],
+                      10
+                    )}{" "}
+                  tuổi
                 </p>
-                {/* <button
+                <button
                   className={`h-[28px] text-sm rounded-3xl ${
-                    candidateDetail.position === "Full-stack Developer"
+                    candidateDetail.skill === "Full-stack Developer"
                       ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
-                      : candidateDetail.position === "Project Manager"
+                      : candidateDetail.skill === "Project Manager"
                       ? "w-32 bg-[#ECFCF3] text-[#027A48]"
-                      : candidateDetail.position === "Font-end Developer"
+                      : candidateDetail.skill === "Font-end Developer"
                       ? "w-36 bg-[#FEF3F2] text-[#B42318]"
-                      : candidateDetail.position === "Tester"
+                      : candidateDetail.skill === "Tester"
                       ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
                       : "w-32 bg-[#DDDDDD] text-[#676767]"
                   }`}
                 >
-                  {candidateDetail.position}
-                </button> */}
+                  {candidateDetail.skill}
+                </button>
               </div>
               <div className="mt-[16px]">
                 <div className="flex items-center gap-5">
@@ -116,7 +92,7 @@ export default function CandidateDetail() {
                     </p>
                   </div>
                   <p className="text-[#676767] text-sm font-normal">
-                    {candidateDetail?.level}
+                    {candidateDetail.level}
                   </p>
                 </div>
                 <div className="flex items-center gap-5 mt-2">
@@ -131,17 +107,14 @@ export default function CandidateDetail() {
                     </p>
                   </div>
                   <p className="text-[#676767] text-sm font-normal">
-                    {candidateDetail?.foreignLanguage}
+                    {candidateDetail.foreignLanguage}
                   </p>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <button
-              onClick={handleClick}
-              className="bg-[#AB1F24] w-[180px] h-[40px] text-[#FFFFFF] rounded-md text-sm font-semibold"
-            >
+            <button className="bg-[#AB1F24] w-[180px] h-[40px] text-[#FFFFFF] rounded-md text-sm font-semibold">
               Hẹn lịch phỏng vấn
             </button>
           </div>
@@ -156,7 +129,7 @@ export default function CandidateDetail() {
           />
           <p className="text-xl text-[#2D2C2C] font-semibold">Danh sách CV</p>
         </div>
-        <div className="grid grid-cols-4 gap-x-6 mt-6">
+        {/* <div className="grid grid-cols-4 gap-x-6 mt-6">
           {profileCV.map((info: any) => (
             <div
               key={info.id}
@@ -170,10 +143,10 @@ export default function CandidateDetail() {
               />
               <div className="absolute inset-0 flex flex-col justify-end bg-black bg-opacity-40 text-white p-4 border border-transparent rounded-md">
                 <h2 className="text-base font-semibold w-[227px]">
-                  {info.title}
+                  {info.cv.title}
                 </h2>
                 <p className="text-xs font-normal">
-                  Cập nhật lần cuối {info.updateAt}
+                  Cập nhật lần cuối {info.cv.updateDate}
                 </p>
                 <div className="flex justify-between items-center mt-4">
                   <div className="flex gap-4">
@@ -225,180 +198,10 @@ export default function CandidateDetail() {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
-
-      {isOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="w-full max-w-2xl bg-white rounded-lg shadow p-6">
-            <h1 className="text-2xl font-semibold text-gray-900 mb-6">
-              Đặt lịch phỏng vấn
-            </h1>
-
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Tên công ty
-                </label>
-                <div className="relative">
-                  <select
-                    onChange={handleSelectCompany}
-                    value={selectCompany}
-                    className="block w-full rounded-md border border-gray-300 py-2 pl-3 pr-10 text-gray-900 focus:border-gray-500 focus:outline-none"
-                  >
-                    {companies.map((company: Company) => (
-                      <option value={company.name} key={company.id}>
-                        {company.name}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2">
-                    {/* <svg
-                      className="h-4 w-4 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg> */}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Chọn công việc
-                </label>
-                <div className="relative">
-                  <select className="block w-full rounded-md border border-gray-300 py-2 pl-3 pr-10 text-gray-900 focus:border-gray-500 focus:outline-none">
-                    {filterCompany.map((enterprised: Job) => (
-                      <option value={enterprised.title} key={enterprised.id}>
-                        {enterprised.title}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2">
-                    <svg
-                      className="h-4 w-4 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Ngày phỏng vấn
-                </label>
-                <input
-                  type="date"
-                  placeholder="dd/mm/yyyy"
-                  className="block w-full rounded-md border border-gray-300 py-2 px-3 text-gray-900 placeholder-gray-400 focus:border-gray-500 focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Thời gian bắt đầu
-                  </label>
-                  <input
-                    type="time"
-                    className="block w-full rounded-md border border-gray-300 py-2 px-3 text-gray-900 focus:border-gray-500 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Thời gian kết thúc
-                  </label>
-                  <input
-                    type="time"
-                    className="block w-full rounded-md border border-gray-300 py-2 px-3 text-gray-900 focus:border-gray-500 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Hình thức phỏng vấn
-                </label>
-                <div className="relative">
-                  <select className="block w-full rounded-md border border-gray-300 py-2 pl-3 pr-10 text-gray-900 focus:border-gray-500 focus:outline-none">
-                    <option>Offline</option>
-                    <option>Online</option>
-                  </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2">
-                    <svg
-                      className="h-4 w-4 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Địa điểm
-                </label>
-                <input
-                  type="text"
-                  placeholder="Nhập địa điểm"
-                  className="block w-full rounded-md border border-gray-300 py-2 px-3 text-gray-900 placeholder-gray-400 focus:border-gray-500 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Ghi chú (Nếu có)
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Nhập ghi chú"
-                  className="block w-full rounded-md border border-gray-300 py-2 px-3 text-gray-900 placeholder-gray-400 focus:border-gray-500 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex gap-4 justify-end">
-                <button
-                  onClick={handleClose}
-                  className="bg-gray-200 rounded-lg w-[100px] h-10"
-                >
-                  Cancel
-                </button>
-                <button className="bg-red-700 text-white rounded-lg w-[150px] h-10">
-                  Thêm lịch
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="mt-[500px]">
-        <Footer></Footer>
+      <div className="mt-[630px]">
+        <Footer />
       </div>
     </div>
   );

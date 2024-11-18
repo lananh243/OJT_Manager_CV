@@ -1,49 +1,37 @@
 import { useEffect, useState } from "react";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
-import axios from "axios";
-import { useDispatch } from "react-redux";
-import { deleteJobSaved } from "../../services/jobSaved.service";
+import { useDispatch, useSelector } from "react-redux";
+
+import { useParams } from "react-router-dom";
+import { deleteJobSaved, getJobSavedById } from "@/services/jobSaved.service";
 
 export default function JobSaved() {
   const [sortCreationDate, setSortCreationDate] = useState("");
-  const [jobSaved, setJobSaved] = useState([]);
+  const { id } = useParams();
   const dispatch = useDispatch();
-  const fetchDataJobSaved = async () => {
-    try {
-      const response = await axios.get(
-        `http://localhost:8080/jobs-saved?_sort=jobs.createAt&_order=${sortCreationDate}`
-      );
-      setJobSaved(response.data);
-    } catch (error) {
-      console.log(error);
+  const listJobSaveById = useSelector((state: any) => state.jobSaved.jobSaved);
+  console.log(listJobSaveById);
+
+  useEffect(() => {
+    if (id) {
+      dispatch(getJobSavedById(Number(id)));
+    }
+  }, [dispatch, id]);
+
+  // Xóa job đã lưu
+  const deletejobSave = (id: number) => {
+    const confirm = window.confirm("Bạn có muốn xóa không?");
+    if (confirm) {
+      dispatch(deleteJobSaved(id)); // Dispatch action với id cần xóa
     }
   };
 
-  useEffect(() => {
-    fetchDataJobSaved();
-  }, [sortCreationDate]);
-
-  // Xóa job đã lưu
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedJobId, setSelectedJobId] = useState(null); // Store the selected job ID
-
-  const handleDeleteJobSaved = (id: any) => {
-    setSelectedJobId(id); // Set the ID of the job to delete
-    setIsModalOpen(true); // Open the modal
-  };
-
-  const confirmDelete = async (id: any) => {
-    await dispatch(deleteJobSaved(id)); // Perform delete action
-    setIsModalOpen(false); // Close modal after deletion
-    setSelectedJobId(null); // Reset selected job ID
-  };
-
   return (
-    <div className="bg-[#fcfafa] min-h-screen">
+    <div className="bg-[#fcfafa] wrapper">
       <Header />
       <hr />
-      <div className="flex justify-center gap-6">
+      <div className="flex justify-center gap-6 main-content flex-grow">
         <div className="w-[847px] h-[160px] mt-[40px]">
           <div className="flex justify-between items-center">
             <div>
@@ -51,7 +39,7 @@ export default function JobSaved() {
                 Việc làm đã lưu
               </h1>
               <p className="text-[#505050] font-normal mt-1">
-                Danh sách<b> {jobSaved.length} </b>việc làm đã lưu
+                Danh sách<b> {listJobSaveById.length} </b>việc làm đã lưu
               </p>
             </div>
             <div className="flex gap-2 items-center">
@@ -81,7 +69,7 @@ export default function JobSaved() {
             </div>
           </div>
           <hr className="mt-[24px]" />
-          {jobSaved.length === 0 ? (
+          {listJobSaveById.length === 0 ? (
             <div className="text-center ">
               <img
                 src="../src/assets/images/Not-search.png"
@@ -101,7 +89,7 @@ export default function JobSaved() {
               </div>
             </div>
           ) : (
-            jobSaved.map((item: any) => {
+            listJobSaveById.map((item: any) => {
               return (
                 <div
                   key={item.id}
@@ -168,7 +156,7 @@ export default function JobSaved() {
                                 className="w-[16px] h-[16px]"
                               />
                               <p className="text-[#3D3D3D] text-sm whitespace-nowrap">
-                                {item.jobs.location}
+                                {item.jobs.address}
                               </p>
                             </div>
                             <div className="flex gap-3 text-sm items-center">
@@ -178,7 +166,7 @@ export default function JobSaved() {
                                 className="w-[16px] h-[16px]"
                               />
                               <p className="text-[#3D3D3D] text-sm whitespace-nowrap">
-                                {item.jobs.jobType}
+                                {item.jobs.type}
                               </p>
                             </div>
                           </div>
@@ -201,7 +189,10 @@ export default function JobSaved() {
                           <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
                             Ứng tuyển
                           </button>
-                          <button className="w-[95px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
+                          <button
+                            onClick={() => deletejobSave(item.id)}
+                            className="w-[95px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
+                          >
                             <svg
                               width="20"
                               height="20"
@@ -245,15 +236,24 @@ export default function JobSaved() {
                                 stroke-linejoin="round"
                               />
                             </svg>
-                            <span
-                              onClick={() => handleDeleteJobSaved(item.id)}
-                              className="text-[#676767] font-semibold ml-1"
-                            >
+                            <span className="text-[#676767] font-semibold ml-1">
                               Bỏ lưu
                             </span>
                           </button>
                         </div>
                       </div>
+
+                      {/* Modal xóa công việc khỏi phần lưu */}
+                      {/* <Modal
+                        title="Bỏ lưu"
+                        open={isModalOpen}
+                        onOk={handleOk}
+                        onCancel={handleCancel}
+                        okText="Đồng ý"
+                        cancelText="Hủy"
+                      >
+                        <p>Bạn có chắc chắn muốn xóa không ??</p>
+                      </Modal> */}
                     </div>
                   </div>
                 </div>
@@ -446,34 +446,10 @@ export default function JobSaved() {
           </div>
         </div>
       </div>
-      <div className="mt-[90px]">
-        <Footer />
-      </div>
-
-      {/* Modal xóa job */}
-      {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white p-4 rounded-lg shadow-lg">
-            <p className="text-gray-700 mb-4">
-              Bạn có muốn xóa công việc này không?
-            </p>
-            <div className="flex justify-end space-x-2">
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
-              >
-                Hủy
-              </button>
-              <button
-                onClick={() => confirmDelete(selectedJobId)}
-                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-              >
-                Xóa
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <br />
+      <br />
+      <br />
+      <Footer />
     </div>
   );
 }

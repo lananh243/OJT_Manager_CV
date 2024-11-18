@@ -4,7 +4,7 @@ import candidateSlice from "./reducers/candidateReducer";
 import relatedReducer from "./reducers/recruimentReducer";
 import calendarReducer from "./reducers/calendarReducer";
 import jobSavedReducer from "./reducers/jobSavedReducer";
-import managerCVCandidateReducer from "./reducers/managerCVCandidateReducer";
+import cvCandidateReducer from "./reducers/cvCandidateReducer";
 import candidateCertificateReducer from "./reducers/certificateCandidateReducer";
 const store = configureStore({
     reducer: {
@@ -13,7 +13,7 @@ const store = configureStore({
         jobs: relatedReducer,
         calendar: calendarReducer,
         jobSaved: jobSavedReducer,
-        profileCv: managerCVCandidateReducer,
+        profileCv: cvCandidateReducer,
         certificateCandidate: candidateCertificateReducer,
     },
 });

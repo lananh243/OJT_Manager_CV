@@ -8,19 +8,19 @@
       "role": "enterpise",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
-      "avatar": "",
+      "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
       "status": "active",
-      "firstName": "Đỗ",
-      "lastName": "Hữu Duy",
-      "address": "",
-      "phone": "",
-      "deleteAt": "",
-      "dateOfBirth": "",
-      "gender": "",
-      "skill": "",
-      "level": "",
-      "experience": "",
-      "foreignLanguage": ""
+      "firstName": "Nguyễn Thị",
+      "lastName": "Việt An",
+      "address": "Hà Nội",
+      "phone": "0973782789",
+      "deleteAt": "25/9/2028",
+      "dateOfBirth": "05/09/2001",
+      "gender": "male",
+      "skill": "Full-stack Developer",
+      "level": "Senior",
+      "experience": "4 - 7 năm",
+      "foreignLanguage": "IELTS 7.5"
     },
     {
       "id": 2,
@@ -31,7 +31,7 @@
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
-      "status": "inactive",
+      "status": "active",
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
       "address": "Thanh Xuân, Hà Nội",
@@ -39,85 +39,54 @@
       "deleteAt": "",
       "dateOfBirth": "12/12/2000",
       "gender": "male",
-      "skill": "Frontend Development",
+      "skill": "Project Manager",
       "level": "Senior",
       "experience": "3 - 5 năm",
       "foreignLanguage": "IELTS 7.5"
     },
     {
-      "email": "abc123@gmail.com",
-      "password": "44444",
-      "status": "inactive",
-      "id": 87,
-      "firstName": "",
-      "lastName": "",
-      "userName": "",
-      "gender": "",
-      "createAt": "2024-11-15T09:20:48.679Z",
-      "updateAt": "2024-11-15T09:20:48.679Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "Sơn La",
-      "emailVerified": 0,
-      "phone": "123454321",
-      "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "CEO",
-      "age": "8",
-      "level": "12/12",
-      "foreignLanguage": "IELTS 6.0",
-      "experience": "9 year",
-      "idCertificate": 0
-    },
-    {
-      "email": "abc123@gmail.com",
-      "password": "44444",
-      "status": "active",
-      "id": 51,
-      "firstName": "",
-      "lastName": "",
-      "userName": "",
-      "gender": "",
-      "createAt": "2024-11-15T09:20:52.083Z",
-      "updateAt": "2024-11-15T09:20:52.083Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "Sơn La",
-      "emailVerified": 0,
-      "phone": "123454321",
-      "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "CEO",
-      "age": "8",
-      "level": "12/12",
-      "foreignLanguage": "IELTS 6.0",
-      "experience": "9 year",
-      "idCertificate": 0
-    },
-    {
       "id": 3,
       "email": "trang@gmail.com",
-      "password": "44444",
-      "status": "active",
-      "id": 33,
-      "firstName": "",
-      "lastName": "",
-      "userName": "",
-      "gender": "",
-      "createAt": "2024-11-16T17:22:14.317Z",
-      "updateAt": "2024-11-16T17:22:14.317Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "",
-      "phone": "",
+      "userName": "hahuyentrang",
+      "password": "123456",
       "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "",
-      "age": 0,
-      "level": "",
-      "foreignLanguage": "",
-      "experience": "",
-      "idCertificate": 0
+      "createAt": "2024-11-11T09:24:43.839Z",
+      "updateAt": "2024-11-13T10:10:51.005Z",
+      "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
+      "status": "active",
+      "firstName": "Hồ",
+      "lastName": "Huy Anh",
+      "address": "Tây Hồ, Hà Nội",
+      "phone": "0654345612",
+      "deleteAt": "",
+      "dateOfBirth": "22/01/2003",
+      "gender": "male",
+      "skill": "Tester",
+      "level": "Middle",
+      "experience": "3 - 5 năm",
+      "foreignLanguage": "IELTS 7.5"
+    },
+    {
+      "id": 4,
+      "email": "phanh@gmail.com",
+      "userName": "phanhphanh",
+      "password": "123456",
+      "role": "user",
+      "createAt": "2024-11-11T09:24:43.839Z",
+      "updateAt": "2024-11-13T10:10:51.005Z",
+      "avatar": "../src/assets/images/avata.png",
+      "status": "active",
+      "firstName": "Nguyễn",
+      "lastName": "Hồng Thái",
+      "address": "Thượng Đình, Hà Nội",
+      "phone": "05434567",
+      "deleteAt": "",
+      "dateOfBirth": "22/01/2002",
+      "gender": "male",
+      "skill": "Font-end Developer",
+      "level": "Junior",
+      "experience": "2 - 3 năm",
+      "foreignLanguage": "IELTS 8.5"
     }
   ],
   "enterpriseAddress": [
@@ -153,90 +122,28 @@
   ],
   "certificates": [
     {
-      "id": 1,
-      "type": "Toiec",
-      "value": "Có giá trị trong nước",
-      "level": [
-        {
-          "number": "20-20"
-        },
-        {
-          "number": "10-20"
-        }
-      ]
+      "type": "Tiếng Nhật",
+      "grade": "N2",
+      "receivedDate": "2024-10-28",
+      "id": 1
     },
     {
-      "id": 2,
-      "type": "N3",
-      "value": "Có giá trị trong nước và nước ngoài",
-      "level": [
-        {
-          "number": "20-20"
-        },
-        {
-          "number": "10-20"
-        }
-      ]
+      "type": "Kĩ sư CNTT",
+      "grade": "Junior",
+      "receivedDate": "2024-10-28",
+      "id": 2
     },
     {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
+      "type": "Thạc sĩ Khoa học máy tính",
+      "grade": "GPA 3.8",
+      "receivedDate": "2024-11-06",
+      "id": 3
+    },
+    {
+      "type": "Thạc sĩ Khoa học máy tính",
+      "grade": "GPA 3.8",
+      "receivedDate": "2024-11-05",
       "id": 4
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 5
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 6
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 7
-    },
-    {
-      "type": "TOIC",
-      "value": "Nước ngoài",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 8
-    },
-    {
-      "type": "TOIC555",
-      "value": "Nước ngoài-Trong nước",
-      "level": [
-        {
-          "number": "30-40"
-        }
-      ],
-      "id": 9
     }
   ],
   "user-certificates": [
@@ -259,9 +166,7 @@
       "enterpiseId": 1,
       "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Tester"
+        "Fresher"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -280,6 +185,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T12:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "pending"
     },
@@ -288,9 +194,7 @@
       "enterpiseId": 1,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Tester"
+        "Junior"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -309,6 +213,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -321,7 +226,7 @@
         "Junior"
       ],
       "description": "Develop and maintain software applications",
-      "address": "Hà Nội",
+      "address": "Nhật Bản",
       "gender": "Không yêu cầu",
       "totalCandidate": 3,
       "type": "Toàn thời gian ",
@@ -337,6 +242,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-16T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -364,6 +270,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-12-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -394,6 +301,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T13:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -402,10 +310,7 @@
       "enterpised": 5,
       "title": " Senior Java and zOS SW Engineers",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle",
-        "+1"
+        "Senior"
       ],
       "description": "Develop and maintain software applications",
       "address": "Mỹ",
@@ -424,6 +329,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-17T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -453,6 +359,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2025-02-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -481,6 +388,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -510,6 +418,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-20T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     }
@@ -522,15 +431,60 @@
     },
     {
       "id": 2,
-      "name": "Công ty TNHH Rikkei Academy",
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 3,
+      "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
+    },
+    {
+      "id": 4,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 5,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     }
   ],
   "job-saved": [
     {
-      "id": 1,
       "idUser": 1,
-      "jobId": 1
+      "jobs": {
+        "id": 5,
+        "enterpised": 5,
+        "title": "  Business Analyst (Global Market)",
+        "positionEmployee": [
+          "Fresher",
+          "Junior",
+          "Middle",
+          "+1"
+        ],
+        "description": "Develop and maintain software applications",
+        "address": "Nhật Bản",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 1,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 200,
+        "salaryTo": 600,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "experion": "2 - 4 năm",
+        "profession": "Quản trị hệ thống",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-11-15T13:15:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "active"
+      },
+      "id": 2
     }
   ],
   "interview-booking": [
@@ -556,74 +510,56 @@
       "id": 1,
       "code": "en",
       "name": "Tiếng Anh",
-      "status": true
+      "status": "active"
     },
     {
       "id": 2,
       "code": "vi",
       "name": "Tiếng Việt",
-      "status": false
+      "status": "active"
     },
     {
       "id": 3,
       "code": "jp",
       "name": "Tiếng Nhật",
-      "status": true
-    },
-    {
-      "id": 4,
-      "code": "tl",
-      "name": "Tiếng Thái Lan",
-      "status": true
-    },
-    {
-      "id": 5,
-      "code": "fr",
-      "name": "Tiếng Pháp",
-      "status": false
-    },
-    {
-      "id": 6,
-      "code": "de",
-      "name": "Tiếng Đức",
-      "status": true
-    },
-    {
-      "id": 7,
-      "code": "es",
-      "name": "Tiếng Tây Ban Nha",
-      "status": false
-    },
-    {
-      "id": 8,
-      "code": "it",
-      "name": "Tiếng Ý",
-      "status": true
-    },
-    {
-      "id": 9,
-      "code": "kr",
-      "name": "Tiếng Hàn Quốc",
-      "status": true
-    },
-    {
-      "id": 10,
-      "code": "zh",
-      "name": "Tiếng Trung Quốc",
-      "status": false
-    },
-    {
-      "id": 11,
-      "code": "ru",
-      "name": "Tiếng Nga",
-      "status": true
-    },
-    {
-      "id": 12,
-      "code": "ar",
-      "name": "Tiếng Ả Rập",
-      "status": false
+      "status": "active"
     }
   ],
-  "profile-cv": []
+  "profile-cv": [
+    {
+      "idUser": 1,
+      "cv": {
+        "id": 61833,
+        "title": "cv-xin-viec-don-gian-21",
+        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=95e93bcd-6f03-4eaf-91ff-d0e64fca98c3",
+        "updateDate": "17/11/2024 21:56:17",
+        "confirmAd": false,
+        "status": "Pending",
+        "cvLanguage": {}
+      },
+      "id": 1
+    },
+    {
+      "idUser": 1,
+      "title": "cv-xin-viec-don-gian-21",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=5cfa4133-4da1-4a04-9696-211aa113e2c0",
+      "createdAt": "18/11/2024 12:43:45",
+      "cvLanguageId": 2,
+      "status": "pending",
+      "updateAt": "18/11/2024 12:43:45",
+      "isMainCV": true,
+      "id": 2
+    },
+    {
+      "idUser": 1,
+      "title": "images",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages.jpg?alt=media&token=c99487ee-8be7-499f-89a4-05f0a12c5058",
+      "createdAt": "18/11/2024 13:42:13",
+      "cvLanguageId": 2,
+      "status": "pending",
+      "updateAt": "18/11/2024 13:42:13",
+      "isMainCV": true,
+      "id": 3
+    }
+  ]
 }
