@@ -186,15 +186,24 @@ export default function Home() {
                       <h2 className="font-semibold text-lg mb-2">
                         {job.title}
                       </h2>
-                      <button
-                        className={`px-3 py-1 text-sm font-medium rounded-full ${
-                          job.positionEmployee.includes("Senior")
-                            ? "bg-[#FEF3F2] text-[#B42318]"
-                            : "bg-[#ECFDF3] text-[#027A48]"
-                        }`}
-                      >
-                        {job.positionEmployee.join(", ")}
-                      </button>
+                      {job.positionEmployee.map((position, index) => (
+                        <button
+                          key={index}
+                          className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                            position === "Senior"
+                              ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                              : position === "Fresher"
+                              ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                              : position === "Junior"
+                              ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                              : position === "Middle"
+                              ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                              : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                          }`}
+                        >
+                          {position}
+                        </button>
+                      ))}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-4 mt-4">
