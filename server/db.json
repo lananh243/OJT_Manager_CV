@@ -95,11 +95,10 @@
       "idCertificate": 0
     },
     {
-      "id": 3,
+      "id": 33,
       "email": "trang@gmail.com",
       "password": "44444",
       "status": "active",
-      "id": 33,
       "firstName": "",
       "lastName": "",
       "userName": "",
@@ -135,12 +134,13 @@
       "id": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
-      "companySize": "100 - 200",
-      "industry": "Giáo dục",
+      "companySize": "200 - 600",
+      "industry": "Dạy ",
       "introduction": "Là một học viện đào tạo CNTT",
       "websiteUrl": "",
       "facebookUrl": "",
-      "bannerUrl": "",
+      "address": "Hà Nội",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2Fimage%2044.png?alt=media&token=b7e73c27-1ff4-448e-a6ec-1afe627bb9ae",
       "avatarUrl": "",
       "zaloUrl": "",
       "taxCode": "Mã số thuế",
@@ -148,7 +148,47 @@
       "email": "enterprise01@gmail.com",
       "businessLicense": "Giấy phép kinh doanh",
       "enterpriseAddressId": 1,
-      "status": "pending"
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Công ty TNHH Rikkei Soft",
+      "deleteAt": "",
+      "companySize": "300 - 200",
+      "industry": "Giáo dục",
+      "introduction": "Là một học viện đào tạo CNTT",
+      "websiteUrl": "",
+      "facebookUrl": "",
+      "address": "Hà Nội",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
+      "avatarUrl": "",
+      "zaloUrl": "",
+      "taxCode": "Mã số thuế",
+      "phone": "04567897",
+      "email": "enterprise02@gmail.com",
+      "businessLicense": "Giấy phép kinh doanh",
+      "enterpriseAddressId": 2,
+      "status": "inactive"
+    },
+    {
+      "id": 3,
+      "name": "Công ty TNHH Rikkei Education",
+      "deleteAt": "",
+      "companySize": "100 - 200",
+      "industry": "Giáo dục",
+      "introduction": "Là một học viện đào tạo CNTT",
+      "websiteUrl": "",
+      "facebookUrl": "",
+      "address": "Mỹ",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
+      "avatarUrl": "",
+      "zaloUrl": "",
+      "taxCode": "Mã số thuế",
+      "phone": "0899675651",
+      "email": "enterprise01@gmail.com",
+      "businessLicense": "Giấy phép kinh doanh",
+      "enterpriseAddressId": 1,
+      "status": "active"
     }
   ],
   "certificates": [
@@ -261,7 +301,7 @@
       "positionEmployee": [
         "Fresher",
         "Junior",
-        "Tester"
+        "+1"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -290,7 +330,7 @@
       "positionEmployee": [
         "Fresher",
         "Junior",
-        "Tester"
+        "+1"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -556,7 +596,7 @@
       "id": 1,
       "code": "en",
       "name": "Tiếng Anh",
-      "status": true
+      "status": false
     },
     {
       "id": 2,
@@ -580,7 +620,7 @@
       "id": 5,
       "code": "fr",
       "name": "Tiếng Pháp",
-      "status": false
+      "status": true
     },
     {
       "id": 6,

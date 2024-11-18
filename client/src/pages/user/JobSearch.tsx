@@ -65,7 +65,7 @@ export default function JobSearch() {
       );
       setAllJob(response.data);
       const locations = Array.from(
-        new Set(response.data.map((item) => item.location))
+        new Set(response.data.map((item:any) => item.location))
       );
       setUniqueLocations(locations);
     } catch (error) {
