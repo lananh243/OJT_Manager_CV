@@ -1,0 +1,19 @@
+export interface Enterprises {
+    id:number,
+    name:string,
+    deleteAt:string,
+    companySize:string,
+    industry:string,
+    introduction:string,
+    address:string,
+    websiteUrl:string,
+    facebookUrl:string,
+    bannerUrl:string,
+    avatarUrl:string,
+    zaloUrl:string,
+    taxCode:string,
+    phone:number,
+    email:number,
+    enterpriseAddressId:number,
+    status:string
+}
