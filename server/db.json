@@ -45,10 +45,69 @@
       "foreignLanguage": "IELTS 7.5"
     },
     {
-      "id": 3,
+      "email": "abc123@gmail.com",
+      "password": "44444",
+      "status": "inactive",
+      "id": 87,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-15T09:20:48.679Z",
+      "updateAt": "2024-11-15T09:20:48.679Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "Sơn La",
+      "emailVerified": 0,
+      "phone": "123454321",
+      "role": "user",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "CEO",
+      "age": "8",
+      "level": "12/12",
+      "foreignLanguage": "IELTS 6.0",
+      "experience": "9 year",
+      "idCertificate": 0
+    },
+    {
+      "email": "abc123@gmail.com",
+      "password": "44444",
+      "status": "active",
+      "id": 51,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-15T09:20:52.083Z",
+      "updateAt": "2024-11-15T09:20:52.083Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "Sơn La",
+      "emailVerified": 0,
+      "phone": "123454321",
+      "role": "user",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "CEO",
+      "age": "8",
+      "level": "12/12",
+      "foreignLanguage": "IELTS 6.0",
+      "experience": "9 year",
+      "idCertificate": 0
+    },
+    {
+      "id": 33,
       "email": "trang@gmail.com",
-      "userName": "hahuyentrang",
-      "password": "123456",
+      "password": "44444",
+      "status": "active",
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-16T17:22:14.317Z",
+      "updateAt": "2024-11-16T17:22:14.317Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "",
+      "phone": "",
       "role": "user",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
@@ -104,12 +163,13 @@
       "id": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
-      "companySize": "100 - 200",
-      "industry": "Giáo dục",
+      "companySize": "200 - 600",
+      "industry": "Dạy ",
       "introduction": "Là một học viện đào tạo CNTT",
       "websiteUrl": "",
       "facebookUrl": "",
-      "bannerUrl": "",
+      "address": "Hà Nội",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2Fimage%2044.png?alt=media&token=b7e73c27-1ff4-448e-a6ec-1afe627bb9ae",
       "avatarUrl": "",
       "zaloUrl": "",
       "taxCode": "Mã số thuế",
@@ -117,7 +177,47 @@
       "email": "enterprise01@gmail.com",
       "businessLicense": "Giấy phép kinh doanh",
       "enterpriseAddressId": 1,
-      "status": "pending"
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Công ty TNHH Rikkei Soft",
+      "deleteAt": "",
+      "companySize": "300 - 200",
+      "industry": "Giáo dục",
+      "introduction": "Là một học viện đào tạo CNTT",
+      "websiteUrl": "",
+      "facebookUrl": "",
+      "address": "Hà Nội",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
+      "avatarUrl": "",
+      "zaloUrl": "",
+      "taxCode": "Mã số thuế",
+      "phone": "04567897",
+      "email": "enterprise02@gmail.com",
+      "businessLicense": "Giấy phép kinh doanh",
+      "enterpriseAddressId": 2,
+      "status": "inactive"
+    },
+    {
+      "id": 3,
+      "name": "Công ty TNHH Rikkei Education",
+      "deleteAt": "",
+      "companySize": "100 - 200",
+      "industry": "Giáo dục",
+      "introduction": "Là một học viện đào tạo CNTT",
+      "websiteUrl": "",
+      "facebookUrl": "",
+      "address": "Mỹ",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
+      "avatarUrl": "",
+      "zaloUrl": "",
+      "taxCode": "Mã số thuế",
+      "phone": "0899675651",
+      "email": "enterprise01@gmail.com",
+      "businessLicense": "Giấy phép kinh doanh",
+      "enterpriseAddressId": 1,
+      "status": "active"
     }
   ],
   "certificates": [
@@ -522,7 +622,61 @@
       "id": 3,
       "code": "jp",
       "name": "Tiếng Nhật",
-      "status": "active"
+      "status": true
+    },
+    {
+      "id": 4,
+      "code": "tl",
+      "name": "Tiếng Thái Lan",
+      "status": true
+    },
+    {
+      "id": 5,
+      "code": "fr",
+      "name": "Tiếng Pháp",
+      "status": true
+    },
+    {
+      "id": 6,
+      "code": "de",
+      "name": "Tiếng Đức",
+      "status": true
+    },
+    {
+      "id": 7,
+      "code": "es",
+      "name": "Tiếng Tây Ban Nha",
+      "status": false
+    },
+    {
+      "id": 8,
+      "code": "it",
+      "name": "Tiếng Ý",
+      "status": true
+    },
+    {
+      "id": 9,
+      "code": "kr",
+      "name": "Tiếng Hàn Quốc",
+      "status": true
+    },
+    {
+      "id": 10,
+      "code": "zh",
+      "name": "Tiếng Trung Quốc",
+      "status": false
+    },
+    {
+      "id": 11,
+      "code": "ru",
+      "name": "Tiếng Nga",
+      "status": true
+    },
+    {
+      "id": 12,
+      "code": "ar",
+      "name": "Tiếng Ả Rập",
+      "status": false
     }
   ],
   "profile-cv": [
