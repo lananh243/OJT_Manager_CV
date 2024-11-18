@@ -25,6 +25,8 @@ import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import CVManager from "../pages/admin/CvManager";
+import Jobs from "../pages/admin/Jobs";
+
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
@@ -64,6 +66,8 @@ export const routes = createBrowserRouter([
   { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
   { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
   { path: "/admin/certificates", element: <Certificate />, children: [{}] },
+  { path: "/admin/jobs", element: <Jobs />, children: [{}] },
+
 
   
 
