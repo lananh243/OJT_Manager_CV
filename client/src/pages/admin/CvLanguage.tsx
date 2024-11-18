@@ -25,7 +25,42 @@ export default function CvLanguage() {
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const [usersPerPage] = useState(5);  // You can adjust this number based on your needs
+  const [usersPerPage] = useState(5);
+
+
+  // sắp xếp
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const handleSortChange = (order: "asc" | "desc") => {
+    setSortOrder(order);
+    setCvLanguages((prevLanguages) =>
+      [...prevLanguages].sort((a, b) => {
+        if (order === "asc") return a.code.localeCompare(b.code);
+        return b.code.localeCompare(a.code);
+      })
+    );
+  };
+
+
+
+  // Tìm kiếm
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Hàm xử lý thay đổi ô tìm kiếm
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
+
+  // Lọc và phân trang ngôn ngữ
+  const filteredLanguages = cvLanguages.filter((lang) =>
+    lang.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    lang.code.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const indexOfLastLanguage = currentPage * usersPerPage;
+  const indexOfFirstLanguage = indexOfLastLanguage - usersPerPage;
+
+  const currentLanguages = filteredLanguages.slice(indexOfFirstLanguage, indexOfLastLanguage);
+
 
   // Fetch data function
   const fetchData = async () => {
@@ -145,10 +180,10 @@ export default function CvLanguage() {
     setCurrentPage(pageNumber);
   };
 
-  // Get current languages to display based on pagination
-  const indexOfLastLanguage = currentPage * usersPerPage;
-  const indexOfFirstLanguage = indexOfLastLanguage - usersPerPage;
-  const currentLanguages = cvLanguages.slice(indexOfFirstLanguage, indexOfLastLanguage);
+  // // Get current languages to display based on pagination
+  // const indexOfLastLanguage = currentPage * usersPerPage;
+  // const indexOfFirstLanguage = indexOfLastLanguage - usersPerPage;
+  // const currentLanguages = cvLanguages.slice(indexOfFirstLanguage, indexOfLastLanguage);
 
   return (
     <div className="flex">
@@ -161,6 +196,25 @@ export default function CvLanguage() {
         <div className="p-7">
           <div className="flex justify-between">
             <h1 className="text-3xl font-bold mb-4">Ngôn ngữ CV</h1>
+            {/* tìm kiếm */}
+            <input
+              type="text"
+              placeholder="Tìm kiếm ngôn ngữ..."
+              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-[280px] h-[40px]"
+              value={searchQuery}
+              onChange={handleSearchChange}
+            />
+            {/* sắp xếp theo mã  */}
+            <select
+              className="p-2 border border-gray-300 rounded-md h-[40px]"
+              value={sortOrder}
+              onChange={(e) => handleSortChange(e.target.value as "asc" | "desc")}
+            >
+              <option value="asc">Sắp xếp abc</option>
+              <option value="desc">Sắp xếp zxy</option>
+            </select>
+
+
             <button
               className="bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]"
               onClick={() => setIsAddModalOpen(true)}

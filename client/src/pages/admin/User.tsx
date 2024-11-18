@@ -28,26 +28,26 @@ export default function User() {
   //   return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
   // });
 
- 
+
 
   // sắp xếp
   const [sortOrder, setSortOrder] = useState<"asc" | "desc" | null>(null); // 'asc' = tăng dần, 'desc' = giảm dần
   const filteredUsers = users
-  .filter((user) => {
-    const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
-    return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
-  })
-  .sort((a, b) => {
-    if (!a.createAt || !b.createAt) return 0;
-    if (sortOrder === "asc") {
-      return new Date(a.createAt).getTime() - new Date(b.createAt).getTime();
-    } else if (sortOrder === "desc") {
-      return new Date(b.createAt).getTime() - new Date(a.createAt).getTime();
-    }
-    return 0;
-  });
+    .filter((user) => {
+      const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
+      return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
+    })
+    .sort((a, b) => {
+      if (!a.createAt || !b.createAt) return 0;
+      if (sortOrder === "asc") {
+        return new Date(a.createAt).getTime() - new Date(b.createAt).getTime();
+      } else if (sortOrder === "desc") {
+        return new Date(b.createAt).getTime() - new Date(a.createAt).getTime();
+      }
+      return 0;
+    });
 
- const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
+  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
 
 
 
@@ -109,6 +109,36 @@ export default function User() {
       })
       .catch((error) => console.error("Error updating user:", error));
   };
+
+  const toggleUserStatus = (user: User) => {
+    // Xác định kiểu mới của status
+    const newStatus: 'active' | 'inactive' = user.status === 'active' ? 'inactive' : 'active';
+  
+    const updatedUser: User = { ...user, status: newStatus };
+  
+    // Optimistic UI: cập nhật ngay giao diện
+    setUsers((prevUsers) =>
+      prevUsers.map((u) => (u.id === user.id ? updatedUser : u))
+    );
+  
+    // Gửi yêu cầu cập nhật trạng thái
+    axios
+      .put(`http://localhost:8080/users/${user.id}`, updatedUser)
+      .then(() => {
+        console.log(`User ${user.id} status updated to ${newStatus}`);
+      })
+      .catch((error) => {
+        console.error('Error updating user status:', error);
+        // Rollback trạng thái nếu xảy ra lỗi
+        setUsers((prevUsers) =>
+          prevUsers.map((u) =>
+            u.id === user.id ? { ...u, status: user.status } : u
+          )
+        );
+      });
+  };
+  
+
   return (
     <div className="flex ">
       <div>
@@ -219,6 +249,13 @@ export default function User() {
                       onClick={() => openDeleteModal(user)}
                     >
                       Xóa
+                    </button>
+                    <button
+                      className={`rounded p-3 w-[80px] h-[40px] ${user.status === "active" ? "bg-gray-300" : "bg-blue-200 text-white"
+                        }`}
+                      onClick={() => toggleUserStatus(user)}
+                    >
+                      {user.status === "active" ? "Khóa" : "Mở khóa"}
                     </button>
                   </td>
                 </tr>

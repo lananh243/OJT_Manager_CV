@@ -31,7 +31,7 @@
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
-      "status": "active",
+      "status": "inactive",
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
       "address": "Thanh Xuân, Hà Nội",
@@ -47,7 +47,7 @@
     {
       "email": "abc123@gmail.com",
       "password": "44444",
-      "status": "active",
+      "status": "inactive",
       "id": 87,
       "firstName": "",
       "lastName": "",
