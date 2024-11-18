@@ -16,7 +16,7 @@ export default function MenuBusiness() {
           <hr />
           <div className="border-none w-[338px] h-[392px] pt-[24px]">
             <div className="flex gap-[12px]">
-              <Link to="/changeinfo " className="flex gap-[12px] items-center ">
+              <Link to="/change-business" className="flex gap-[12px] items-center ">
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon1.png"

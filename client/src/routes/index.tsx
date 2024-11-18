@@ -8,6 +8,7 @@ import { createBrowserRouter } from "react-router-dom";
 import AboutUs from "../pages/user/AboutUs";
 import Contact from "../pages/user/Contact";
 import JobSearch from "../pages/user/JobSearch";
+import ManageCV from "../pages/user/ManageCV";
 import AdminHome from "../pages/admin/AdminHome";
 import Home from "../pages/user/Home";
 import User from "../pages/admin/User";
@@ -16,14 +17,16 @@ import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
 import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
 import CompanyManager from "../pages/admin/CompanyManager";
 import CandidateDetail from "../pages/user/CandidateDetail";
-import JobSaved from "../pages/user/JobSaved";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
-import ManageCV from "../pages/user/ManageCV";
-import CVManager from "../pages/admin/CVmanager";
+// import ManageCV from "../pages/user/ManageCV";
+import Certificate from "../pages/admin/Certificate";
 import CvLanguage from "../pages/admin/CvLanguage";
 import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
+import CVManager from "../pages/admin/CvManager";
+// import CVManager from "../pages/admin/CVmanager";
+// import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -43,7 +46,6 @@ export const routes = createBrowserRouter([
   { path: "/aboutUs", element: <AboutUs />, children: [{}] },
   { path: "/contact", element: <Contact />, children: [{}] },
   { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path: "/job-saved", element: <JobSaved /> },
   { path: "/manage-cv", element: <ManageCV />, children: [{}] },
   {
     path: "/manageCandidate-certificate",
@@ -59,8 +61,12 @@ export const routes = createBrowserRouter([
     element: <CompanyManager />,
     children: [{}],
   },
-  { path: "/admin/cv-manager", element: <CVManager />, children: [{}] },
+  { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
   { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
+  { path: "/admin/certificates", element: <Certificate />, children: [{}] },
+
+  
+
   {
     path: "/changePassBusiness",
     element: <ChangePassBusiness />,

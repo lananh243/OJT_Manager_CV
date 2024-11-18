@@ -31,7 +31,7 @@
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
-      "status": "active",
+      "status": "inactive",
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
       "address": "Thanh Xuân, Hà Nội",
@@ -45,48 +45,79 @@
       "foreignLanguage": "IELTS 7.5"
     },
     {
-      "id": 3,
-      "email": "trang@gmail.com",
-      "userName": "hahuyentrang",
-      "password": "123456",
+      "email": "abc123@gmail.com",
+      "password": "44444",
+      "status": "inactive",
+      "id": 87,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-15T09:20:48.679Z",
+      "updateAt": "2024-11-15T09:20:48.679Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "Sơn La",
+      "emailVerified": 0,
+      "phone": "123454321",
       "role": "user",
-      "createAt": "2024-11-11T09:24:43.839Z",
-      "updateAt": "2024-11-13T10:10:51.005Z",
-      "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "CEO",
+      "age": "8",
+      "level": "12/12",
+      "foreignLanguage": "IELTS 6.0",
+      "experience": "9 year",
+      "idCertificate": 0
+    },
+    {
+      "email": "abc123@gmail.com",
+      "password": "44444",
       "status": "active",
-      "firstName": "Đỗ",
-      "lastName": "Hữu Duy",
-      "address": "Tây Hồ, Hà Nội",
-      "phone": "0654345612",
-      "deleteAt": "",
-      "dateOfBirth": "22/01/2003",
-      "gender": "male",
-      "skill": "Frontend Development",
-      "level": "Middle",
-      "experience": "3 - 5 năm",
-      "foreignLanguage": "IELTS 7.5"
+      "id": 51,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-15T09:20:52.083Z",
+      "updateAt": "2024-11-15T09:20:52.083Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "Sơn La",
+      "emailVerified": 0,
+      "phone": "123454321",
+      "role": "user",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "CEO",
+      "age": "8",
+      "level": "12/12",
+      "foreignLanguage": "IELTS 6.0",
+      "experience": "9 year",
+      "idCertificate": 0
     },
     {
       "id": 3,
-      "email": "phanh@gmail.com",
-      "userName": "phanhphanh",
-      "password": "123456",
-      "role": "user",
-      "createAt": "2024-11-11T09:24:43.839Z",
-      "updateAt": "2024-11-13T10:10:51.005Z",
-      "avatar": "../src/assets/images/avata.png",
+      "email": "trang@gmail.com",
+      "password": "44444",
       "status": "active",
-      "firstName": "Nguyễn",
-      "lastName": "Hồng Thái",
-      "address": "Thượng Đình, Hà Nội",
-      "phone": "05434567",
-      "deleteAt": "",
-      "dateOfBirth": "22/01/2003",
-      "gender": "male",
-      "skill": "Frontend Development",
-      "level": "Junior",
-      "experience": "4 - 8 năm",
-      "foreignLanguage": "IELTS 8.5"
+      "id": 33,
+      "firstName": "",
+      "lastName": "",
+      "userName": "",
+      "gender": "",
+      "createAt": "2024-11-16T17:22:14.317Z",
+      "updateAt": "2024-11-16T17:22:14.317Z",
+      "avatar": "../src/assets/images/default-avatar.png",
+      "address": "",
+      "phone": "",
+      "role": "user",
+      "deletedAt": "",
+      "permissionList": [],
+      "position": "",
+      "age": 0,
+      "level": "",
+      "foreignLanguage": "",
+      "experience": "",
+      "idCertificate": 0
     }
   ],
   "enterpriseAddress": [
@@ -104,13 +135,12 @@
       "id": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
-      "companySize": "100 - 300",
+      "companySize": "100 - 200",
       "industry": "Giáo dục",
-      "address": "Nhật Bản ",
       "introduction": "Là một học viện đào tạo CNTT",
       "websiteUrl": "",
       "facebookUrl": "",
-      "bannerUrl": "https://dwvfu7v8wlua7.cloudfront.net/58eda692-4646-4fe0-bcb2-bff985cfc223_Logo_Color3x.png",
+      "bannerUrl": "",
       "avatarUrl": "",
       "zaloUrl": "",
       "taxCode": "Mã số thuế",
@@ -119,58 +149,94 @@
       "businessLicense": "Giấy phép kinh doanh",
       "enterpriseAddressId": 1,
       "status": "pending"
-    },
-    {
-      "id": 2,
-      "name": "Công ty TNHH Rikkei Soft",
-      "deleteAt": "",
-      "companySize": "100 - 200",
-      "industry": "Giảng viên",
-      "address": "Khu vực Sông Đà",
-      "introduction": "Là một học viện đào tạo CNTT",
-      "websiteUrl": "",
-      "facebookUrl": "",
-      "bannerUrl": "https://dwvfu7v8wlua7.cloudfront.net/58eda692-4646-4fe0-bcb2-bff985cfc223_Logo_Color3x.png",
-      "avatarUrl": "",
-      "zaloUrl": "",
-      "taxCode": "Mã số thuế",
-      "phone": "07654567",
-      "email": "enterprise02@gmail.com",
-      "businessLicense": "Giấy phép kinh doanh",
-      "enterpriseAddressId": 2,
-      "status": "active"
-    },
-    {
-      "id": 3,
-      "name": "Công ty TNHH Rikkei Sdemy",
-      "deleteAt": "",
-      "companySize": "100 - 200",
-      "industry": "IT",
-      "address": "Hồ Chí Minh",
-      "introduction": "Là một sinh viên CNTT",
-      "websiteUrl": "",
-      "facebookUrl": "",
-      "bannerUrl": "https://dwvfu7v8wlua7.cloudfront.net/58eda692-4646-4fe0-bcb2-bff985cfc223_Logo_Color3x.png",
-      "avatarUrl": "",
-      "zaloUrl": "",
-      "taxCode": "Mã số thuế",
-      "phone": "087654567",
-      "email": "enterprise03@gmail.com",
-      "businessLicense": "Giấy phép kinh doanh",
-      "enterpriseAddressId": 2,
-      "status": "inactive"
     }
   ],
   "certificates": [
     {
       "id": 1,
       "type": "Toiec",
-      "value": "Có giá trị trong nước"
+      "value": "Có giá trị trong nước",
+      "level": [
+        {
+          "number": "20-20"
+        },
+        {
+          "number": "10-20"
+        }
+      ]
     },
     {
       "id": 2,
       "type": "N3",
-      "value": "Có giá trị trong nước và nước ngoài"
+      "value": "Có giá trị trong nước và nước ngoài",
+      "level": [
+        {
+          "number": "20-20"
+        },
+        {
+          "number": "10-20"
+        }
+      ]
+    },
+    {
+      "type": "IELTS",
+      "value": "Giá trị trong nước",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "type": "IELTS",
+      "value": "Giá trị trong nước",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 5
+    },
+    {
+      "type": "IELTS",
+      "value": "Giá trị trong nước",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 6
+    },
+    {
+      "type": "IELTS",
+      "value": "Giá trị trong nước",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 7
+    },
+    {
+      "type": "TOIC",
+      "value": "Nước ngoài",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 8
+    },
+    {
+      "type": "TOIC555",
+      "value": "Nước ngoài-Trong nước",
+      "level": [
+        {
+          "number": "30-40"
+        }
+      ],
+      "id": 9
     }
   ],
   "user-certificates": [
@@ -399,7 +465,7 @@
         "Junior"
       ],
       "description": "Develop and maintain software applications",
-      "address": "Việt Name",
+      "address": "Việt Nam",
       "gender": "Không yêu cầu",
       "totalCandidate": 3,
       "type": "Toàn thời gian ",
@@ -428,7 +494,7 @@
         "Middle"
       ],
       "description": "Develop and maintain software applications",
-      "address": "Việt Name",
+      "address": "Việt Nam",
       "gender": "Không yêu cầu",
       "totalCandidate": 3,
       "type": "Toàn thời gian ",
@@ -456,23 +522,8 @@
     },
     {
       "id": 2,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 3,
-      "name": "Công ty TNHH Rikkei Education",
+      "name": "Công ty TNHH Rikkei Academy",
       "status": "Pending"
-    },
-    {
-      "id": 4,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
-    },
-    {
-      "id": 5,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
     }
   ],
   "job-saved": [
@@ -505,45 +556,74 @@
       "id": 1,
       "code": "en",
       "name": "Tiếng Anh",
-      "status": "active"
+      "status": true
     },
     {
       "id": 2,
       "code": "vi",
       "name": "Tiếng Việt",
-      "status": "active"
+      "status": false
     },
     {
       "id": 3,
       "code": "jp",
       "name": "Tiếng Nhật",
-      "status": "active"
-    }
-  ],
-  "profile-cv": [
-    {
-      "id": 1,
-      "userId": 1731317223976,
-      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "status": "pending",
-      "cvLanguageId": 1,
-      "isMainCV": true,
-      "createdAt": "23:26:28 12/11/2024",
-      "updateAt": "23:26:28 12/11/2024"
+      "status": true
     },
     {
-      "id": 2,
-      "userId": 1731317223976,
-      "title": "[CV] Front-End Developer - Nguyễn Hoàng An. PDF",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "status": "pending",
-      "cvLanguageId": 1,
-      "isMainCV": false,
-      "createdAt": "23:26:28 12/11/2024",
-      "updateAt": "23:26:28 12/11/2024"
+      "id": 4,
+      "code": "tl",
+      "name": "Tiếng Thái Lan",
+      "status": true
+    },
+    {
+      "id": 5,
+      "code": "fr",
+      "name": "Tiếng Pháp",
+      "status": false
+    },
+    {
+      "id": 6,
+      "code": "de",
+      "name": "Tiếng Đức",
+      "status": true
+    },
+    {
+      "id": 7,
+      "code": "es",
+      "name": "Tiếng Tây Ban Nha",
+      "status": false
+    },
+    {
+      "id": 8,
+      "code": "it",
+      "name": "Tiếng Ý",
+      "status": true
+    },
+    {
+      "id": 9,
+      "code": "kr",
+      "name": "Tiếng Hàn Quốc",
+      "status": true
+    },
+    {
+      "id": 10,
+      "code": "zh",
+      "name": "Tiếng Trung Quốc",
+      "status": false
+    },
+    {
+      "id": 11,
+      "code": "ru",
+      "name": "Tiếng Nga",
+      "status": true
+    },
+    {
+      "id": 12,
+      "code": "ar",
+      "name": "Tiếng Ả Rập",
+      "status": false
     }
-  ]
+  ],
+  "profile-cv": []
 }

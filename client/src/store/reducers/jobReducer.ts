@@ -13,6 +13,8 @@ const jobSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder.addCase(getAllJob.fulfilled, (state, action) => {
+            console.log(action);
+            
             state.jobs = action.payload;
         })
             .addCase(getDetailJob.fulfilled, (state, action) => {

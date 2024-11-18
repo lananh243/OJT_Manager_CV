@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import MenuAdmin from "../../components/MenuAdmin";
-import HeaderAdmin from "../../components/HeaderAdmin";
+// import HeaderAdmin from "../../components/HeaderAdmin";
 import axios from "axios";
 import type { User } from "../../interface/user/user";
 import FormAddUser from "./FormAddUser";
@@ -13,7 +13,7 @@ export default function User() {
   const usersPerPage = 5; // số người dùng hiển thị mỗi trang
   const indexOfLastUser = currentPage * usersPerPage;
   const indexOfFirstUser = indexOfLastUser - usersPerPage;
-  const currentUsers = users.slice(indexOfFirstUser, indexOfLastUser);
+  // const currentUsers = users.slice(indexOfFirstUser, indexOfLastUser);
   // sửa
   const [userToEdit, setUserToEdit] = useState<User | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -22,6 +22,34 @@ export default function User() {
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
   };
+  const [searchTerm, setSearchTerm] = useState<string>(""); // Lưu giá trị tìm kiếm
+  // const filteredUsers = users.filter((user) => {
+  //   const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
+  //   return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
+  // });
+
+
+
+  // sắp xếp
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc" | null>(null); // 'asc' = tăng dần, 'desc' = giảm dần
+  const filteredUsers = users
+    .filter((user) => {
+      const emailName = user.email?.split('@')[0]; // Lấy phần trước dấu @
+      return emailName?.toLowerCase().includes(searchTerm.toLowerCase());
+    })
+    .sort((a, b) => {
+      if (!a.createAt || !b.createAt) return 0;
+      if (sortOrder === "asc") {
+        return new Date(a.createAt).getTime() - new Date(b.createAt).getTime();
+      } else if (sortOrder === "desc") {
+        return new Date(b.createAt).getTime() - new Date(a.createAt).getTime();
+      }
+      return 0;
+    });
+
+  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
+
+
 
   useEffect(() => {
     axios
@@ -30,6 +58,7 @@ export default function User() {
       .catch((error) => console.error("Error fetching users:", error));
   }, []);
 
+  //thêm 
   const handleAddUser = (newUser: User) => {
     axios
       .post("http://localhost:8080/users", newUser)
@@ -80,6 +109,36 @@ export default function User() {
       })
       .catch((error) => console.error("Error updating user:", error));
   };
+
+  const toggleUserStatus = (user: User) => {
+    // Xác định kiểu mới của status
+    const newStatus: 'active' | 'inactive' = user.status === 'active' ? 'inactive' : 'active';
+  
+    const updatedUser: User = { ...user, status: newStatus };
+  
+    // Optimistic UI: cập nhật ngay giao diện
+    setUsers((prevUsers) =>
+      prevUsers.map((u) => (u.id === user.id ? updatedUser : u))
+    );
+  
+    // Gửi yêu cầu cập nhật trạng thái
+    axios
+      .put(`http://localhost:8080/users/${user.id}`, updatedUser)
+      .then(() => {
+        console.log(`User ${user.id} status updated to ${newStatus}`);
+      })
+      .catch((error) => {
+        console.error('Error updating user status:', error);
+        // Rollback trạng thái nếu xảy ra lỗi
+        setUsers((prevUsers) =>
+          prevUsers.map((u) =>
+            u.id === user.id ? { ...u, status: user.status } : u
+          )
+        );
+      });
+  };
+  
+
   return (
     <div className="flex ">
       <div>
@@ -92,6 +151,25 @@ export default function User() {
         <div className="p-7">
           <div className="flex justify-between">
             <h1 className="text-3xl font-bold mb-4">Quản lí người dùng</h1>
+            <input
+              type="text"
+              placeholder="Tìm kiếm người dùng..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-[190px] h-[40px]"
+            />
+            {/* sắp xếp theo ngày createAt */}
+            <select
+              value={sortOrder || ""}
+              onChange={(e) =>
+                setSortOrder(e.target.value === "asc" ? "asc" : e.target.value === "desc" ? "desc" : null)
+              }
+              className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-300 ml-2 h-[40px]"
+            >
+              <option value="">Sắp xếp</option>
+              <option value="asc">Tăng dần</option>
+              <option value="desc">Giảm dần</option>
+            </select>
             <button
               className="bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]"
               onClick={() => setIsModalOpen(true)}
@@ -150,8 +228,15 @@ export default function User() {
                     {user.address || "không xác định"}
                   </td>
                   <td className="px-4 py-4 text-gray-900">
-                    {user.createAt || "không xác định"}
+                    {user.createAt
+                      ? new Date(user.createAt).toLocaleDateString("vi-VN", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                      })
+                      : "không xác định"}
                   </td>
+
                   <td className="flex  gap-[10px] text-gray-900">
                     <button
                       className="rounded p-3 bg-red-700 text-white w-[80px] h-[40px]  "
@@ -164,6 +249,13 @@ export default function User() {
                       onClick={() => openDeleteModal(user)}
                     >
                       Xóa
+                    </button>
+                    <button
+                      className={`rounded p-3 w-[80px] h-[40px] ${user.status === "active" ? "bg-gray-300" : "bg-blue-200 text-white"
+                        }`}
+                      onClick={() => toggleUserStatus(user)}
+                    >
+                      {user.status === "active" ? "Khóa" : "Mở khóa"}
                     </button>
                   </td>
                 </tr>
@@ -178,11 +270,10 @@ export default function User() {
               <button
                 key={index}
                 onClick={() => handlePageChange(index + 1)}
-                className={`px-3 py-1 mx-1 ${
-                  index + 1 === currentPage
-                    ? "bg-red-600 text-white"
-                    : "bg-gray-200"
-                }`}
+                className={`px-3 py-1 mx-1 ${index + 1 === currentPage
+                  ? "bg-red-600 text-white"
+                  : "bg-gray-200"
+                  }`}
               >
                 {index + 1}
               </button>
@@ -195,6 +286,7 @@ export default function User() {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onAddUser={handleAddUser}
+        existingUsers={users} // Truyền danh sách người dùng hiện tại
       />
 
       {/* Modal xác nhận xóa */}

@@ -3,6 +3,13 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { Form, Input, Modal, DatePicker, TimePicker, Select } from "antd";
 import dayjs from "dayjs";
+// Import img
+import LogoCompany from "../../assets/images/IMG.png";
+import profileIcon from "../../assets/images/profile-2user.png";
+import dateIcon from "../../assets/icons/calendar-2.png";
+import clockIcon from "../../assets/images/clock.jpg";
+import locationIcon from "../../assets/images/location.png";
+
 import {
   addDataCalendar,
   deleteCalendar,
@@ -39,12 +46,9 @@ export default function CalenderBusiness() {
   // State data input
   const [formData, setFormData] = useState({
     title: "",
-    company: "",
-    nameCandidate: "",
     cv: "",
     date: "",
     time: "",
-    meetingLink: "",
     location: "",
   });
 
@@ -70,12 +74,9 @@ export default function CalenderBusiness() {
       setIsModalOpen(false);
       setFormData({
         title: "",
-        company: "",
-        nameCandidate: "",
         cv: "",
         date: "",
         time: "",
-        meetingLink: "",
         location: "",
       });
       form.resetFields();
@@ -87,20 +88,49 @@ export default function CalenderBusiness() {
   // Cập nhật
 
   const handleIsUpdate = (calendar: Calendar) => {
-    setIsUpdate(!isUpdate);
+    setIsUpdate(true);
     setEditCalendar(calendar);
+    setFormData({
+      title: calendar.title,
+      cv: calendar.cv,
+      date: calendar.date,
+      time: calendar.time,
+      location: calendar.location,
+    });
     setIsModalOpen(true);
   };
+
   const handleUpdate = async () => {
-    const update = {
-      id: editCalendar?.id,
-      date: editCalendar?.date,
-      time: editCalendar?.time,
-      format: interview,
-      cv: editCalendar?.cv,
-      location: editCalendar?.location,
-    };
-    await dispatch(updateDataCalendar(update));
+    console.log(editCalendar);
+
+    if (editCalendar) {
+      const bodyPayload = {
+        id: editCalendar.id,
+        title: formData.title,
+        cv: formData.cv,
+        date: formData.date,
+        time: formData.time,
+        location: formData.location,
+      };
+
+      try {
+        await dispatch(updateDataCalendar(bodyPayload)).unwrap();
+        setIsModalOpen(false);
+        setIsUpdate(false);
+        setEditCalendar(null);
+        setFormData({
+          title: "",
+          cv: "",
+          date: "",
+          time: "",
+          location: "",
+        });
+        form.resetFields();
+        await dispatch(getDataCalendar()); // Làm mới dữ liệu lịch sau khi cập nhật
+      } catch (error) {
+        console.error("Failed to update calendar data:", error);
+      }
+    }
   };
 
   // xoa
@@ -142,7 +172,7 @@ export default function CalenderBusiness() {
       <div className="flex">
         <MenuEnterprise />
 
-        <div className="bg-gray-50">
+        <div className="bg-gray-50 w-full">
           <div className="container mx-auto px-4 py-8">
             <div className="flex justify-between  ">
               <div>
@@ -166,98 +196,225 @@ export default function CalenderBusiness() {
               {calendarDetail &&
                 calendarDetail.length > 0 &&
                 currentInterviews.map((calendar: any, index: Number) => (
+                  // <div
+                  //   className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
+                  //   key={calendar.id}
+                  // >
+                  //   <div className="flex items-start gap-4 mb-4">
+                  //     <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                  //       <span>
+                  //         <img
+                  //           src={"../src/assets/images/IMG.png"}
+                  //           alt="icon"
+                  //         />
+                  //       </span>
+                  //     </div>
+                  //     <div>
+                  //       <h3 className="font-semibold">{calendar.title}</h3>
+                  //       <p className="text-gray-600 text-sm">
+                  //         {calendar.company}
+                  //       </p>
+                  //     </div>
+                  //   </div>
+
+                  //   <div className="space-y-3">
+                  //     <div className="flex gap-2">
+                  //       <span>
+                  //         <img src={Profile} alt="icon" />
+                  //       </span>
+                  //       <span className="text-black ">Tên ứng viên:</span>
+                  //       <span className="text-gray-600">Đỗ Phú Quý</span>
+                  //     </div>
+                  //     <div className="flex gap-2">
+                  //       <span>
+                  //         <img className="" src={Profile} alt="icon" />
+                  //       </span>
+                  //       <span className="text-black w-24">CV:</span>
+                  //       <a
+                  //         href="#"
+                  //         className="text-blue-600 truncate hover:underline"
+                  //       >
+                  //         {calendar.cv}
+                  //       </a>
+                  //     </div>
+
+                  //     <div className="flex gap-2">
+                  //       <span>
+                  //         <img
+                  //           className="pt-1 "
+                  //           src="../src/assets/icons/calendar-2.png"
+                  //           alt=""
+                  //         />
+                  //       </span>
+                  //       <span className="text-black w-24">Ngày:</span>
+                  //       <span className="text-gray-600">{calendar.date}</span>
+                  //     </div>
+                  //     <div className="flex gap-2">
+                  //       <span>
+                  //         <img
+                  //           className="pt-1 "
+                  //           src="../src/assets/icons/clock.png"
+                  //           alt=""
+                  //         />
+                  //       </span>
+                  //       <span className="text-black w-24">Thời gian:</span>
+                  //       <span className="text-gray-600">{calendar.time}</span>
+                  //     </div>
+                  //     <div className="flex gap-2">
+                  //       <span>
+                  //         <img
+                  //           className="pt-1 w-8"
+                  //           src="../src/assets/icons/location.png"
+                  //           alt=""
+                  //         />
+                  //       </span>
+                  //       <span className="text-black ">Địa điểm:</span>
+                  //       <a
+                  //         href="#"
+                  //         className="text-blue-600 truncate hover:underline"
+                  //       >
+                  //         {calendar.location}
+                  //       </a>
+                  //     </div>
+                  //   </div>
+
+                  //   <div className="flex gap-4 mt-6">
+                  //     <button
+                  //       className="flex-1 bg-red-700 text-white py-2 px-4 w-[162px] rounded hover:bg-red-800"
+                  //       onClick={() => handleIsUpdate(calendar)}
+                  //     >
+                  //       Chỉnh sửa
+                  //     </button>
+                  //     <button
+                  //       onClick={() => handleDelete(calendar.id)}
+                  //       className="flex-1 bg-gray-100 text-gray-700 py-2 px-4 rounded hover:bg-gray-200"
+                  //     >
+                  //       Xóa
+                  //     </button>
+                  //   </div>
+                  // </div>
+
                   <div
-                    className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
                     key={calendar.id}
+                    className="bg-[#FFFFFF] w-[282px] rounded-lg p-5"
                   >
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                        <span>
-                          <img
-                            src={"../src/assets/images/IMG.png"}
-                            alt="icon"
-                          />
-                        </span>
+                    {/* Phan dau */}
+                    <div
+                      className="flex items-start gap-3 h-[68px]"
+                      style={{ borderBottom: "1px solid #DDDDDD" }}
+                    >
+                      <div className="h-[52px] w-[52px]">
+                        <img
+                          src={LogoCompany}
+                          alt="logo"
+                          className="w-full h-full object-cover"
+                        />
                       </div>
+
                       <div>
-                        <h3 className="font-semibold">{calendar.title}</h3>
-                        <p className="text-gray-600 text-sm">
-                          {calendar.company}
+                        <h3 className="text-[#000000] font-semibold text-base">
+                          Front-end Developer
+                        </h3>
+                        <p className="text-[#676767] font-normal text-xs">
+                          Công ty Cổ phần Rikkeisoft
                         </p>
                       </div>
                     </div>
 
-                    <div className="space-y-3">
-                      <div className="flex gap-2">
-                        <span>
+                    {/* Phan body */}
+                    <div className="mt-4 flex flex-col gap-2 items-start">
+                      {/* Ten ung vien */}
+                      <div className="flex items-center">
+                        <div className="w-4 h-4">
                           <img
-                            className="pt-1"
-                            src="../src/assets/icons/profile.png"
-                            alt=""
+                            src={profileIcon}
+                            alt="icon"
+                            className="w-full h-full object-cover"
                           />
-                        </span>
-                        <span className="text-black ">Tên ứng viên:</span>
-                        <span className="text-gray-600">
-                          {calendar.nameCandidate}
-                        </span>
-                      </div>
-                      <div className="flex gap-2">
-                        <span>
-                          <img
-                            className="pt-1 w-8"
-                            src="../src/assets/icons/profile.png"
-                            alt=""
-                          />
-                        </span>
-                        <span className="text-black w-24">CV:</span>
-                        <a
-                          href="#"
-                          className="text-blue-600 truncate hover:underline"
-                        >
-                          https://meet.google.com/landing
-                        </a>
+                        </div>
+
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                          Tên ứng viên:
+                        </div>
+                        <div className="text-[#3D3D3D] font-normal text-sm ml-3">
+                          Đỗ Phú Quý
+                        </div>
                       </div>
 
-                      <div className="flex gap-2">
-                        <span>
+                      {/* CV */}
+                      <div className="flex items-center">
+                        <div className="w-4 h-4">
                           <img
-                            className="pt-1 "
-                            src="../src/assets/icons/calendar-2.png"
-                            alt=""
+                            src={profileIcon}
+                            alt="icon"
+                            className="w-full h-full object-cover"
                           />
-                        </span>
-                        <span className="text-black w-24">Ngày:</span>
-                        <span className="text-gray-600">{calendar.date}</span>
+                        </div>
+
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                          CV:
+                        </div>
+                        <div className="text-[#3D3D3D] font-normal text-sm ml-3 truncate overflow-hidden whitespace-nowrap w-44">
+                          {calendar.meetingLink}
+                        </div>
                       </div>
-                      <div className="flex gap-2">
-                        <span>
+
+                      {/* Date */}
+                      <div className="flex items-center">
+                        <div className="w-4 h-4">
                           <img
-                            className="pt-1 "
-                            src="../src/assets/icons/clock.png"
-                            alt=""
+                            src={dateIcon}
+                            alt="icon"
+                            className="w-full h-full object-cover"
                           />
-                        </span>
-                        <span className="text-black w-24">Thời gian:</span>
-                        <span className="text-gray-600">{calendar.time}</span>
+                        </div>
+
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                          Ngày:
+                        </div>
+                        <div className="text-[#3D3D3D] font-normal text-sm ml-3">
+                          {calendar.createAt}
+                        </div>
                       </div>
-                      <div className="flex gap-2">
-                        <span>
+
+                      {/* Time */}
+                      {/* <div className="flex items-center">
+                        <div className="w-4 h-4">
                           <img
-                            className="pt-1 w-8"
-                            src="../src/assets/icons/location.png"
-                            alt=""
+                            src={clockIcon}
+                            alt="icon"
+                            className="w-full h-full object-cover"
                           />
-                        </span>
-                        <span className="text-black ">Địa điểm:</span>
-                        <a
-                          href="#"
-                          className="text-blue-600 truncate hover:underline"
-                        >
+                        </div>
+
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                          Thời gian:
+                        </div>
+                        <div className="text-[#3D3D3D] font-normal text-sm ml-3">
+                          {calendar.time}
+                        </div>
+                      </div> */}
+
+                      {/* Location */}
+                      <div className="flex items-center">
+                        <div className="w-4 h-4">
+                          <img
+                            src={locationIcon}
+                            alt="icon"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                          Location:
+                        </div>
+                        <div className="text-[#3D3D3D] font-normal text-sm ml-3 truncate overflow-hidden whitespace-nowrap w-36">
                           {calendar.location}
-                        </a>
+                        </div>
                       </div>
                     </div>
 
+                    {/* Footer */}
                     <div className="flex gap-4 mt-6">
                       <button
                         className="flex-1 bg-red-700 text-white py-2 px-4 w-[162px] rounded hover:bg-red-800"
@@ -280,7 +437,10 @@ export default function CalenderBusiness() {
           <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[600px] ">
             <div className="flex items-center space-x-2">
               {[...Array(totalPages)].map((_, index) => (
-                <button className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold" onClick={() => handleSelectPage(index + 1)}>
+                <button
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
+                  onClick={() => handleSelectPage(index + 1)}
+                >
                   {index + 1}
                 </button>
               ))}
@@ -333,9 +493,7 @@ export default function CalenderBusiness() {
                 <DatePicker
                   className="h-11"
                   value={
-                    editCalendar?.date
-                      ? dayjs(editCalendar?.date, "DD/MM/YYYY")
-                      : null
+                    formData.date ? dayjs(formData.date, "DD/MM/YYYY") : null
                   }
                   format="DD/MM/YYYY"
                   onChange={(date) =>
@@ -356,16 +514,11 @@ export default function CalenderBusiness() {
                 <label>Thời gian</label>
                 <TimePicker
                   className="h-11"
-                  value={
-                    editCalendar?.time
-                      ? dayjs(editCalendar?.time, "HH:mm")
-                      : null
-                  }
+                  value={formData.time ? dayjs(formData.time, "HH:mm") : null}
                   format="HH:mm"
-                  onChange={(time) => {
-                    // Update time in the form or state
-                    handleChangeInput("time", time ? time.format("HH:mm") : "");
-                  }}
+                  onChange={(time) =>
+                    handleChangeInput("time", time ? time.format("HH:mm") : "")
+                  }
                 />
               </div>
             </Form.Item>
@@ -395,16 +548,14 @@ export default function CalenderBusiness() {
             </Form.Item>
 
             {interview === "Online" ? (
-              <Form.Item name="meetingLink">
+              <Form.Item name="cv">
                 <div className="flex flex-col gap-[6px]">
                   <label>Link cuộc họp</label>
                   <Input
                     className="h-11"
                     placeholder="Link"
-                    value={editCalendar?.cv}
-                    onChange={(e) =>
-                      handleChangeInput("meetingLink", e.target.value)
-                    }
+                    value={formData.cv}
+                    onChange={(e) => handleChangeInput("cv", e.target.value)}
                   />
                 </div>
               </Form.Item>
@@ -415,7 +566,7 @@ export default function CalenderBusiness() {
                   <Input
                     className="h-11"
                     placeholder="Address"
-                    value={editCalendar?.location}
+                    value={formData?.location}
                     onChange={(e) =>
                       handleChangeInput("location", e.target.value)
                     }
