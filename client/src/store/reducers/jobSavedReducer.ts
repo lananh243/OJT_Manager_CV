@@ -2,21 +2,23 @@ import { createSlice } from "@reduxjs/toolkit";
 import { addToJobSaved, deleteJobSaved, getJobSavedById } from "../../services/jobSaved.service";
 
 const jobSavedReducer = createSlice({
-    name: "jobs-saved",
+    name: "job-saved",
     initialState: {
-        jobsSaved: []
+        jobSaved: []
     },
     reducers: {},
     extraReducers: (builder) => {
         builder
             .addCase(getJobSavedById.fulfilled, (state, action) => {
-                state.jobsSaved = action.payload
+                state.jobSaved = action.payload
             })
             .addCase(addToJobSaved.fulfilled, (state: any, action) => {
-                state.jobsSaved.push(action.payload)
+                console.log("Action: ", action);
+
+                state.jobSaved.push(action.payload)
             })
             .addCase(deleteJobSaved.fulfilled, (state, action) => {
-                state.jobsSaved = state.jobsSaved.filter((job: any) => job.id !== action.payload.id);
+                state.jobSaved = state.jobSaved.filter((job: any) => job.id != action.payload);
 
             })
 
