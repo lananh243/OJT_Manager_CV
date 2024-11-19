@@ -6,6 +6,10 @@ export default function Header() {
   const location = useLocation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
+  const userLocal = localStorage.getItem("user");
+
+  const userData = userLocal ? JSON.parse(userLocal) : null;
+
   const handleClick = (path: any) => {
     navigate(path);
     setIsDropdownOpen(false); // Close dropdown after navigation
@@ -23,12 +27,12 @@ export default function Header() {
       : "text-black";
   };
 
-  const handleRegister=()=>{
-    navigate("/register")
+  const handleRegister = () => {
+    navigate("/register");
   };
-  const handleLogin=()=>{
-    navigate("login")
-  }
+  const handleLogin = () => {
+    navigate("login");
+  };
 
   return (
     <div className="flex w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
@@ -60,7 +64,7 @@ export default function Header() {
               </p>
               <p
                 className="flex items-center gap-2 p-2 cursor-pointer hover:bg-gray-100"
-                onClick={() => handleClick("/job-saved")}
+                onClick={() => handleClick(`/job-saved/${userData.id}`)}
               >
                 <img src="../src/assets/images/heart.svg" alt="" /> Việc làm đã
                 lưu
@@ -100,18 +104,24 @@ export default function Header() {
           <option value="TQ">TQ</option>
         </select>
         <p className="text-gray-300">|</p>
-        <div className="flex justify-center items-center text-center">
-          <Link to="/register">
-            <button className="w-[80px] text-[14px] h-[40px] text-[#848484]">
-              Đăng ký
-            </button>
-          </Link>
-          <Link to="/login">
-            <button className="bg-[#AB1F24] text-[14px] text-white w-[100px] h-[40px] rounded-[8px]">
-              Đăng nhập
-            </button>
-          </Link>
-        </div>
+        {userData ? (
+          <>Profile</>
+        ) : (
+          <>
+            <div className="flex justify-center items-center text-center">
+              <Link to="/register">
+                <button className="w-[80px] text-[14px] h-[40px] text-[#848484]">
+                  Đăng ký
+                </button>
+              </Link>
+              <Link to="/login">
+                <button className="bg-[#AB1F24] text-[14px] text-white w-[100px] h-[40px] rounded-[8px]">
+                  Đăng nhập
+                </button>
+              </Link>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -48,7 +48,8 @@ export default function CalenderBusiness() {
     title: "",
     cv: "",
     date: "",
-    time: "",
+    meetingStartTime: "",
+    meetingEndTime:"",
     location: "",
   });
 
@@ -76,7 +77,8 @@ export default function CalenderBusiness() {
         title: "",
         cv: "",
         date: "",
-        time: "",
+        meetingStartTime: "",
+        meetingEndTime:"",
         location: "",
       });
       form.resetFields();
@@ -94,7 +96,8 @@ export default function CalenderBusiness() {
       title: calendar.title,
       cv: calendar.cv,
       date: calendar.date,
-      time: calendar.time,
+      meetingStartTime: calendar.meetingStartTime,
+      meetingEndTime:calendar.meetingEndTime,
       location: calendar.location,
     });
     setIsModalOpen(true);
@@ -109,7 +112,8 @@ export default function CalenderBusiness() {
         title: formData.title,
         cv: formData.cv,
         date: formData.date,
-        time: formData.time,
+        meetingStartTime: formData.meetingStartTime,
+        meetingEndTime:formData.meetingEndTime,
         location: formData.location,
       };
 
@@ -122,7 +126,8 @@ export default function CalenderBusiness() {
           title: "",
           cv: "",
           date: "",
-          time: "",
+          meetingStartTime:"",
+          meetingEndTime:"",
           location: "",
         });
         form.resetFields();
@@ -358,7 +363,7 @@ export default function CalenderBusiness() {
                           {calendar.meetingLink}
                         </div>
                       </div>
-
+                      
                       {/* Date */}
                       <div className="flex items-center">
                         <div className="w-4 h-4">
@@ -373,7 +378,7 @@ export default function CalenderBusiness() {
                           Ngày:
                         </div>
                         <div className="text-[#3D3D3D] font-normal text-sm ml-3">
-                          {calendar.createAt}
+                          {calendar.date}
                         </div>
                       </div>
 
@@ -488,6 +493,8 @@ export default function CalenderBusiness() {
               //   { required: true, message: "Vui lòng chọn ngày phỏng vấn!" },
               // ]}
             >
+              {/* Ten cong ty */}
+             
               <div className="flex flex-col gap-[6px]">
                 <label>Ngày phỏng vấn</label>
                 <DatePicker
@@ -505,24 +512,40 @@ export default function CalenderBusiness() {
                 />
               </div>
             </Form.Item>
-
+{/*  */}
             <Form.Item
-              name="time"
+              name="meetingStartTime"
               // rules={[{ required: true, message: "Vui lòng chọn thời gian!" }]}
             >
               <div className="flex flex-col gap-[6px]">
-                <label>Thời gian</label>
+                <label>Thời gian bắt đầu</label>
                 <TimePicker
                   className="h-11"
-                  value={formData.time ? dayjs(formData.time, "HH:mm") : null}
+                  value={formData.meetingStartTime ? dayjs(formData.meetingStartTime, "HH:mm") : null}
                   format="HH:mm"
-                  onChange={(time) =>
-                    handleChangeInput("time", time ? time.format("HH:mm") : "")
+                  onChange={(meetingStartTime) =>
+                    handleChangeInput("time", meetingStartTime ? meetingStartTime.format("HH:mm") : "")
                   }
                 />
               </div>
             </Form.Item>
-
+{/*  */}
+<Form.Item
+              name="meetingEndTime"
+              // rules={[{ required: true, message: "Vui lòng chọn thời gian!" }]}
+            >
+              <div className="flex flex-col gap-[6px]">
+                <label>Thời gian kết thúc</label>
+                <TimePicker
+                  className="h-11"
+                  value={formData.meetingEndTime ? dayjs(formData.meetingEndTime, "HH:mm") : null}
+                  format="HH:mm"
+                  onChange={(meetingEndTime) =>
+                    handleChangeInput("time", meetingEndTime ? meetingEndTime.format("HH:mm") : "")
+                  }
+                />
+              </div>
+            </Form.Item>
             {/* Cách thức phỏng vấn */}
             <Form.Item
               name="interviewMethod"

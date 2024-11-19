@@ -11,6 +11,13 @@ export default function ChangeInfoCandidate() {
   const [formData, setFormData] = useState<Partial<User>>({});
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const userLogin = JSON.parse(localStorage.getItem("user") || "{}");
+
+  useEffect(() => {
+    if (!userLogin) {
+      navigate("/login");
+    }
+  }, []);
 
   const fetchDataUser = async () => {
     try {
@@ -74,7 +81,6 @@ export default function ChangeInfoCandidate() {
   };
   return (
     <>
-      <Header />
       <div className="flex flex-col lg:flex-row">
         {/* Sidebar */}
         <div className="w-full lg:w-[320px] h-full border-b lg:border-r border-gray-200 p-4 lg:p-8">
@@ -296,7 +302,6 @@ export default function ChangeInfoCandidate() {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

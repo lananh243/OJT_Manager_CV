@@ -7,17 +7,18 @@ import {
   addCertificateToCandidate,
   getAllCandidateCertificate,
 } from "../../services/certificate.service";
+import { Select } from "antd";
 
 export default function ManagerCertificateCandidate() {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [certificateValue, setCertificateValue] = useState("");
+  const [type, setType] = useState("");
   const [grade, setGrade] = useState("");
   const [receivedDate, setReceivedDate] = useState("");
-
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const certificateCandidate = useSelector(
-    (state) => state.certificateCandidate.certificates
+    (state: any) => state.certificateCandidate.certificates
   );
 
   const openModal = () => setIsModalOpen(true);
@@ -27,18 +28,53 @@ export default function ManagerCertificateCandidate() {
     dispatch(getAllCandidateCertificate());
   }, [dispatch]);
 
+  const gradeOptions: any = {
+    "Tiếng Nhật": [
+      { value: "N1", label: "N1" },
+      { value: "N2", label: "N2" },
+      { value: "N3", label: "N3" },
+    ],
+    TOEIC: [
+      { value: "600+", label: "600+" },
+      { value: "750+", label: "750+" },
+      { value: "900+", label: "900+" },
+    ],
+    "Kĩ sư CNTT": [
+      { value: "Fresher", label: "Fresher" },
+      { value: "Junior", label: "Junior" },
+      { value: "Senior", label: "Senior" },
+    ],
+    IELTS: [
+      { value: "6.5", label: "6.5" },
+      { value: "7.5", label: "7.5" },
+      { value: "8.0", label: "8.0" },
+    ],
+    "Thạc sĩ Khoa học máy tính": [
+      { value: "GPA 3.5", label: "GPA 3.5" },
+      { value: "GPA 3.8", label: "GPA 3.8" },
+      { value: "GPA 4.0", label: "GPA 4.0" },
+    ],
+  };
   const addCertificate = async () => {
+    if (!type || !grade || !receivedDate) {
+      setError(
+        "Vui lòng chọn đầy đủ thông tin chứng chỉ, xếp loại và ngày cấp."
+      );
+      return;
+    }
+
     const newCertificate = {
-      certificateValue,
+      type,
       grade,
       receivedDate,
     };
 
     await dispatch(addCertificateToCandidate(newCertificate));
 
-    setCertificateValue("");
+    setType("");
     setGrade("");
     setReceivedDate("");
+    setError("");
     closeModal();
   };
 
@@ -126,10 +162,10 @@ export default function ManagerCertificateCandidate() {
                 </tr>
               </thead>
               <tbody className="bg-[#fffdfd] text-center">
-                {certificateCandidate.map((cert, index) => (
+                {certificateCandidate.map((cert: any, index: number) => (
                   <tr key={index} className="border-b-2 border-gray-200">
                     <td className="h-[50px]">{index + 1}</td>
-                    <td>{cert.certificateValue}</td>
+                    <td>{cert.type}</td>
                     <td>{cert.grade}</td>
                     <td>{cert.receivedDate}</td>
                   </tr>
@@ -141,32 +177,41 @@ export default function ManagerCertificateCandidate() {
       </div>
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white rounded-lg p-8 w-[460px] h-[490px]">
+          <div className="bg-white rounded-lg p-8 w-[540px] h-[500px]">
             <h2 className="text-xl font-bold mb-4">Thêm Chứng Chỉ</h2>
             <hr className="mb-4" />
             <label className="block mb-2">Chứng chỉ/Bằng cấp</label>
-            <select
-              value={certificateValue} // this binds the value to state
-              onChange={(e) => setCertificateValue(e.target.value)} // updates state on change
+            <Select
+              value={type}
+              onChange={(value) => {
+                setType(value);
+                setGrade("");
+              }}
               className="border rounded w-full h-11"
-            >
-              <option value="">Chọn chứng chỉ</option>
-              <option value="TOEIC">TOEIC</option>
-              <option value="CNTT">Kỹ sư CNTT</option>
-              <option value="Thạc sĩ">Thạc sĩ Khoa học Máy tính</option>
-              <option value="IELTS">IELTS</option>
-            </select>
-
-            <br />
-            <br />
-            <label className="block mb-2">Xếp loại</label>
-            <input
-              type="text"
-              placeholder="780/990"
-              value={grade}
-              onChange={(e) => setGrade(e.target.value)}
-              className="w-full p-2 border border-gray-300 h-11 rounded mb-4"
+              options={[
+                { value: "Chọn chứng chỉ" },
+                { value: "Tiếng Nhật", label: "Tiếng Nhật" },
+                { value: "TOEIC", label: "TOEIC" },
+                { value: "Kĩ sư CNTT", label: "Kĩ sư CNTT" },
+                { value: "IELTS", label: "IELTS" },
+                {
+                  value: "Thạc sĩ Khoa học máy tính",
+                  label: "Thạc sĩ Khoa học máy tính",
+                },
+              ]}
             />
+            <br />
+            <br />
+
+            <label className="block mb-2">Xếp loại</label>
+            <Select
+              value={grade}
+              onChange={(value) => setGrade(value)}
+              className="border rounded w-full h-11"
+              options={gradeOptions[type]}
+              placeholder="Chọn cấp độ"
+            />
+
             <br />
             <br />
             <label className="block mb-2">Thời hạn/ Ngày cấp</label>
@@ -177,6 +222,7 @@ export default function ManagerCertificateCandidate() {
               className="w-full p-2 border border-gray-300 h-11 rounded mb-4"
             />
             <br />
+            {error && <p className="text-red-600 mt-3">{error}</p>}
             <br />
             <div className="flex justify-end gap-4">
               <button
@@ -195,6 +241,7 @@ export default function ManagerCertificateCandidate() {
           </div>
         </div>
       )}
+      <br />
       <div className="mt-28">
         <Footer />
       </div>

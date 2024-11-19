@@ -8,6 +8,7 @@ import { createBrowserRouter } from "react-router-dom";
 import AboutUs from "../pages/user/AboutUs";
 import Contact from "../pages/user/Contact";
 import JobSearch from "../pages/user/JobSearch";
+import JobSaved from "../pages/user/JobSaved";
 import ManageCV from "../pages/user/ManageCV";
 import AdminHome from "../pages/admin/AdminHome";
 import Home from "../pages/user/Home";
@@ -25,55 +26,61 @@ import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import CVManager from "../pages/admin/CvManager";
-import Jobs from "../pages/admin/Jobs";
+import ClientLayout from "@/layouts/ClientLayout";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
 export const routes = createBrowserRouter([
   { path: "/", element: <Home /> },
-  { path: "/home-page", element: <ApplyJobs />, children: [{}] },
-  { path: "/login", element: <Login />, children: [{}] },
-  { path: "/register", element: <Register />, children: [{}] },
-  { path: "/candidate", element: <Candidate />, children: [{}] },
+  { path: "/login", element: <Login /> },
+  { path: "/register", element: <Register /> },
+  { path: "/home-page", element: <ApplyJobs /> },
+  { path: "/candidate", element: <Candidate /> },
   {
     path: "/candidate-detail/:id",
     element: <CandidateDetail />,
   },
-  { path: "/list-job", element: <JobList />, children: [{}] },
-  { path: "/changeinfo", element: <ChangeInfoCandidate />, children: [{}] },
-  { path: "/infor-business", element: <InfoBusiness />, children: [{}] },
-  { path: "/apply-job", element: <ApplyJobs />, children: [{}] },
+  { path: "/list-job", element: <JobList /> },
+  { path: "/changeinfo", element: <ChangeInfoCandidate /> },
+  { path: "/infor-business", element: <InfoBusiness /> },
+  { path: "/apply-job", element: <ApplyJobs /> },
   { path: "/job-detail/:id", element: <JobDetail /> },
-  { path: "/aboutUs", element: <AboutUs />, children: [{}] },
-  { path: "/contact", element: <Contact />, children: [{}] },
-  { path: "/job-search", element: <JobSearch />, children: [{}] },
-  { path: "/manage-cv", element: <ManageCV />, children: [{}] },
+  { path: "/aboutUs", element: <AboutUs /> },
+  { path: "/contact", element: <Contact /> },
+  { path: "/job-search", element: <JobSearch /> },
+  { path: "/job-saved/:id", element: <JobSaved /> },
+  { path: "/manage-cv", element: <ManageCV /> },
   {
     path: "/manageCandidate-certificate",
     element: <ManagerCertificateCandidate />,
   },
-  { path: "/admin", element: <AdminHome />, children: [{}] },
-  { path: "/admin/user", element: <User />, children: [{}] },
-  { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
-  { path: "/calendarBusiness", element: <CalenderBusiness />, children: [{}] },
-  { path: "/recruitmentNew", element: <RecruitmentNews />, children: [{}] },
+
+  {
+    path: "/private",
+    element: <ClientLayout />,
+    children: [
+      { index: true, element: <ChangeInfoCandidate /> },
+      { path: "job-saved/:id", element: <JobSaved /> },
+      { path: "manage-cv", element: <ManageCV /> },
+    ],
+  },
+
+  { path: "/admin", element: <AdminHome /> },
+  { path: "/admin/user", element: <User /> },
+  { path: "/homepageBusiness", element: <HomepageBusiness /> },
+  { path: "/calendarBusiness", element: <CalenderBusiness /> },
+  { path: "/recruitmentNew", element: <RecruitmentNews /> },
   {
     path: "/admin/company-manager",
     element: <CompanyManager />,
-    children: [{}],
   },
-  { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
-  { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
-  { path: "/admin/certificates", element: <Certificate />, children: [{}] },
-  { path: "/admin/jobs", element: <Jobs />, children: [{}] },
-
-
-  
+  { path: "/admin/cv-manager", element: <CVManager /> },
+  { path: "/admin/cvLanguage", element: <CvLanguage /> },
+  { path: "/admin/certificates", element: <Certificate /> },
 
   {
     path: "/changePassBusiness",
     element: <ChangePassBusiness />,
-    children: [{}],
   },
 ]);

@@ -1,8 +1,5 @@
-"use client";
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 
-import axios from "axios";
-import { Job } from "../../interface/user/JobList";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
@@ -10,64 +7,65 @@ import {
   addToJobSaved,
   getJobSavedById,
 } from "../../services/jobSaved.service";
+import { Input, message, Select } from "antd";
+import { Job } from "src/interface/job/job";
+import { functionOfJob } from "@/api/jobApi";
 
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
-  const [uniqueLocations, setUniqueLocations] = useState<string[]>([]);
-  const [selectedLocation, setSelectedLocation] = useState<string>("");
-  const [searchPosition, setSearchPosition] = useState("");
-  const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterByAddress, setFilterByAddress] = useState("");
   const [filterByProfession, setFilterByProfession] = useState("");
   const [sortCreationDate, setSortCreationDate] = useState("");
   const dispatch = useDispatch();
-  let userData = JSON.parse(localStorage.getItem("user") || "[]");
-  const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
+  let userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const jobSaved = useSelector((state: any) => state.jobSaved.jobSaved);
+  console.log("jobSaved: ", jobSaved);
+
   useEffect(() => {
     if (userData.id) {
       dispatch(getJobSavedById(userData.id));
     }
   }, [dispatch, userData.id]);
 
-  const handleAddJobToSave = async (job: any) => {
-    const existJob = jobSaved.find((item: any) => item.jobs.id === job.id);
+  const handleAddJobToSave = async (job: Job) => {
+    const existJob = jobSaved.find((item: any) => item?.jobs.id === job.id);
+    console.log("existJob; ", existJob);
+
     if (!existJob) {
       const newJobSaved = {
         idUser: userData.id,
-        jobs: {
-          id: job.id,
-          title: job.title,
-          positionEmployee: job.positionEmployee,
-          location: job.location,
-          createAt: job.createAt,
-          updateAt: job.updateAt,
-          jobType: job.jobType,
-          salaryFrom: job.salaryFrom,
-          salaryTo: job.salaryTo,
-          status: job.status,
-          thumbnail: job.thumbnail,
-          flagImage: job.flagImage,
-          applyAcount: job.applyAcount,
-        },
+        jobs: { ...job },
       };
-      await dispatch(addToJobSaved(newJobSaved));
-      alert("Thêm vào yêu thích thành công");
+
+      try {
+        await dispatch(addToJobSaved(newJobSaved));
+        message.success("Lưu công việc thành công !!");
+      } catch (error) {
+        console.log(error);
+      }
     } else {
-      alert("Đã tồn tại trong yêu thích");
+      message.warning("Công việc đã tồn tại trong mục lưu !!");
     }
   };
+
   const fetchDataJob = async () => {
     try {
+      const locationFilter = filterByAddress
+        ? `&address=${filterByAddress}`
+        : "";
+
       const professionFilter = filterByProfession
         ? `&profession=${filterByProfession}`
         : "";
-      const response = await axios.get<Job[]>(
-        `http://localhost:8080/jobs?positionEmployee_like=${searchPosition}${professionFilter}&_sort=createAt&_order=${sortCreationDate}`
+      const response = await functionOfJob(
+        locationFilter,
+        professionFilter,
+        searchTerm,
+        sortCreationDate
       );
       setAllJob(response.data);
-      const locations = Array.from(
-        new Set(response.data.map((item:any) => item.location))
-      );
-      setUniqueLocations(locations);
     } catch (error) {
       console.log(error);
     }
@@ -75,110 +73,202 @@ export default function JobSearch() {
 
   useEffect(() => {
     fetchDataJob();
-  }, [filterByProfession, sortCreationDate]);
+  }, [filterByProfession, sortCreationDate, filterByAddress, searchTerm]);
 
-  const handleSearch = () => {
-    fetchDataJob();
+  const handleSearchValue = (e: ChangeEvent<HTMLInputElement>) => {
+    setInputValue(e.target.value);
   };
 
-  const handleLocationSelect = (location: string) => {
-    setSelectedLocation(location);
-    setIsLocationDropdownOpen(false);
+  const handleSearchClick = () => {
+    setSearchTerm(inputValue);
   };
-
-  const toggleLocationDropdown = () => {
-    setIsLocationDropdownOpen(!isLocationDropdownOpen);
-  };
-
-  const filteredJobs = selectedLocation
-    ? allJob.filter((job) => job.location === selectedLocation)
-    : allJob;
 
   const [viewMode, setViewMode] = useState("listView");
 
   return (
     <div className="min-h-screen">
       <Header />
-      <div className="container mx-auto  px-[120px] py-8">
+      <div className="mx-auto px-[110px] py-8">
         <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
-          <div className=" w-4/5 flex flex-col md:flex-row gap-4">
-            <div className="relative w-full md:w-1/2">
-              <input
+          <div className="w-4/5 flex flex-col md:flex-row gap-4">
+            <div className="relative ">
+              <Input
                 type="text"
-                value={searchPosition}
-                onChange={(e) => setSearchPosition(e.target.value)}
-                className="w-full h-12 pl-10 pr-4 border rounded-md"
+                value={inputValue}
+                onChange={handleSearchValue}
+                className="w-[583px] h-12 pl-10 pr-4 border rounded-md"
                 placeholder="Vị trí ứng tuyển"
-              />
+              ></Input>
               <img
                 src="../src/assets/images/search-normal.svg"
                 alt="icon"
                 className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
               />
             </div>
-            <div className="relative w-full md:w-1/4">
-              <img
-                src="../src/assets/images/briefcase.svg"
-                alt="icon"
-                className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
-              />
-              <select
-                onChange={(e) => setFilterByProfession(e.target.value)}
+            <div className="relative w-full ">
+              <Select
                 value={filterByProfession}
-                className="w-full h-12 pl-10 pr-4 border rounded-md bg-white"
-              >
-                <option value="">Tất cả các ngành nghề</option>
-                <option value="Lập trình viên">Lập trình viên</option>
-                <option value="Quản trị hệ thống">Quản trị hệ thống</option>
-                <option value="Quản trị cơ sở dữ liệu">
-                  Quản trị cơ sở dữ liệu
-                </option>
-                <option value="Kỹ sư mạng">Kỹ sư mạng</option>
-                <option value="Kỹ sư kiểm thử phần mềm">
-                  Kỹ sư kiểm thử phần mềm
-                </option>
-                <option value="Chuyên viên thực tế ảo">
-                  Chuyên viên thực tế ảo
-                </option>
-              </select>
-            </div>
-            <div className="relative w-full md:w-1/4">
-              <img
-                src="../src/assets/images/location.svg"
-                alt="icon"
-                className="absolute top-1/2 left-3 transform -translate-y-1/2 w-5 h-5"
+                className="w-[230px] h-[48px] rounded-md bg-[#FFFFFF]"
+                onChange={(value) => setFilterByProfession(value)}
+                options={[
+                  {
+                    value: "",
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Tất cả các ngành nghề
+                      </div>
+                    ),
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Lập trình viên
+                      </div>
+                    ),
+                    value: "Lập trình viên",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Quản trị hệ thống
+                      </div>
+                    ),
+                    value: "Quản trị hệ thống",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Quản trị cơ sở dữ liệu
+                      </div>
+                    ),
+                    value: "Quản trị cơ sở dữ liệu",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Kỹ sư mạng
+                      </div>
+                    ),
+                    value: "Kỹ sư mạng",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Kỹ sư kiểm thử phần mềm
+                      </div>
+                    ),
+                    value: "Kỹ sư kiểm thử phần mềm",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/briefcase.svg"
+                          alt="icon"
+                          className=" w-[20px] h-[20px] mr-3"
+                        />
+                        Chuyên viên thực tế ảo
+                      </div>
+                    ),
+                    value: "Chuyên viên thực tế ảo",
+                  },
+                ]}
               />
-              <button
-                onClick={toggleLocationDropdown}
-                className="w-full h-12 pl-10 pr-4 border rounded-md bg-white text-left"
-              >
-                {selectedLocation || "Tất cả các địa điểm"}
-              </button>
-              {isLocationDropdownOpen && (
-                <div className="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg max-h-60 overflow-y-auto">
-                  <ul>
-                    <li
-                      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                      onClick={() => handleLocationSelect("")}
-                    >
-                      Tất cả các địa điểm
-                    </li>
-                    {uniqueLocations.map((location, index) => (
-                      <li
-                        key={index}
-                        className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => handleLocationSelect(location)}
-                      >
-                        {location}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            </div>
+            <div className="relative w-full ">
+              <Select
+                value={filterByAddress}
+                className="w-[205px] h-[48px] rounded-md bg-[#FFFFFF]"
+                onChange={(value) => setFilterByAddress(value)}
+                options={[
+                  {
+                    value: "",
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/location.svg"
+                          alt="icon"
+                          className="mr-3 w-[20px] h-[20px]"
+                        />
+                        Tất cả các địa điểm
+                      </div>
+                    ),
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/location.svg"
+                          alt="icon"
+                          className="mr-3 w-[20px] h-[20px]"
+                        />
+                        Việt Nam
+                      </div>
+                    ),
+                    value: "Việt Nam",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/location.svg"
+                          alt="icon"
+                          className="mr-3 w-[20px] h-[20px]"
+                        />
+                        Nhật Bản
+                      </div>
+                    ),
+                    value: "Nhật Bản",
+                  },
+                  {
+                    label: (
+                      <div className="flex items-center">
+                        <img
+                          src="../src/assets/images/location.svg"
+                          alt="icon"
+                          className="mr-3 w-[20px] h-[20px]"
+                        />
+                        Mỹ
+                      </div>
+                    ),
+                    value: "Mỹ",
+                  },
+                ]}
+              />
             </div>
           </div>
           <button
-            onClick={handleSearch}
+            onClick={handleSearchClick}
             className="w-full md:w-auto h-12 bg-[#AB1F24] text-lg rounded-md font-semibold text-white px-6"
           >
             Tìm kiếm
@@ -223,18 +313,16 @@ export default function JobSearch() {
         </div>
         <p className="text-[16px]">
           Tìm thấy{" "}
-          <span className="text-[#BC2228] font-medium">
-            {filteredJobs.length}
-          </span>{" "}
+          <span className="text-[#BC2228] font-medium">{allJob.length}</span>{" "}
           việc làm phù hợp "
           <span className="text-[#BC2228] font-medium">
-            {searchPosition || "Tất cả"}
+            {searchTerm || "Tất cả"}
           </span>{" "}
           "
         </p>
         <hr className="mt-6" />
 
-        {filteredJobs.length === 0 ? (
+        {allJob.length === 0 ? (
           <div className="flex flex-col justify-center items-center mt-14">
             <img src="../src/assets/images/Frame.png" alt="No Results" />
             <p className="font-bold text-[20px] mt-4">
@@ -246,7 +334,7 @@ export default function JobSearch() {
           </div>
         ) : viewMode === "listView" ? (
           <div className="w-full mt-[22px]">
-            {filteredJobs.map((job) => (
+            {allJob.map((job) => (
               <div
                 key={job.id}
                 className="flex justify-between items-center border mt-[22px] rounded-md"
@@ -309,7 +397,7 @@ export default function JobSearch() {
                             alt=""
                             className="w-[16px] h-[16px]"
                           />
-                          <p className="text-[#3D3D3D]">{job.location}</p>
+                          <p className="text-[#3D3D3D]">{job.address}</p>
                         </div>
                         <div className="flex gap-3 items-center">
                           <img
@@ -317,7 +405,7 @@ export default function JobSearch() {
                             alt=""
                             className="w-[16px] h-[16px]"
                           />
-                          <p className="text-[#3D3D3D]">{job.jobType}</p>
+                          <p className="text-[#3D3D3D]">{job.type}</p>
                         </div>
                       </div>
                       <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2">
@@ -352,8 +440,8 @@ export default function JobSearch() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-6 mt-[24px]">
-            {filteredJobs.map((job) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-[24px]">
+            {allJob.map((job) => (
               <div
                 key={job.id}
                 className="w-[405px] h-[230px] bg-[#ffffff] rounded-md border p-5"
@@ -402,7 +490,7 @@ export default function JobSearch() {
                   <div className="flex gap-2 items-center">
                     <img src={job.flagImage} alt="" className="w-6 h-6" />
                     <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                      {job.location}
+                      {job.address}
                     </p>
                   </div>
                   <div className="flex gap-2 items-center">
@@ -412,7 +500,7 @@ export default function JobSearch() {
                       className="w-6 h-6"
                     />
                     <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                      {job.jobType}
+                      {job.type}
                     </p>
                   </div>
                 </div>

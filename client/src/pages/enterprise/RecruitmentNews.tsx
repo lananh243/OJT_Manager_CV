@@ -8,9 +8,10 @@ import {
   searchRecruitment,
 } from "../../services/recruitment.service";
 import MenuEnterprise from "../../components/MenuEnterprise";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 export default function RecruitmentNews() {
+  const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [search, setSearch] = useState<string>("");
@@ -22,6 +23,11 @@ export default function RecruitmentNews() {
   const recruimentState = useSelector((state: any) => state.jobs.jobsState);
   console.log(recruimentState);
 
+  // useEffect(()=>{
+  //   if(id){
+  //     dispatch(getByIdRecruitment(Number(id)))
+  //   }
+  // },[dispatch,id])
   useEffect(() => {
     dispatch(getAllRecruiments());
   }, [dispatch]);
@@ -32,7 +38,7 @@ export default function RecruitmentNews() {
   //
 
   const handleClick = (id: number) => {
-    navigate(`/modal/${id}`);
+    navigate(`/edit-editRecruitment/${id}`);
   };
   return (
     <>
@@ -135,9 +141,7 @@ export default function RecruitmentNews() {
                         <div className="px-6 py-4">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-gray-500 h-5 bg-gray-200 rounded items-center">
-                                #123456
-                              </span>
+                              <span className="text-gray-500 h-5 bg-gray-200 rounded items-center"></span>
                               <span
                                 className={`text-xs px-2 py-0.5 rounded ${
                                   item.status === "pending"
@@ -195,6 +199,7 @@ export default function RecruitmentNews() {
                                 - Kinh nghiệm: {item.experion}
                               </div>
                               <div className="text-sm font-bold ">
+                                {" "}
                                 - Nghề nghiệp: {item.profession}
                               </div>
                               <div className="text-sm font-bold ">
@@ -239,7 +244,7 @@ export default function RecruitmentNews() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                          <div>
+                            <div>
                               <img
                                 src="../src/assets/icons/calendar-2.png"
                                 alt=""
@@ -276,7 +281,7 @@ export default function RecruitmentNews() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                          <div>
+                            <div>
                               <img
                                 src="../src/assets/icons/calendar-2.png"
                                 alt=""

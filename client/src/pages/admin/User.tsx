@@ -211,7 +211,7 @@ export default function User() {
             </thead>
             <tbody>
               {currentUsers.map((user: User) => (
-                <tr key={user.id} className="hover:bg-gray-100  ">
+                <tr key={user.id} className=" border-t border-gray-200 hover:bg-gray-100  ">
                   <td className="px-4 py-4 text-gray-900">
                     {user.id || "không xác định"}
                   </td>

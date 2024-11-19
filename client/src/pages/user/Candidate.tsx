@@ -1,11 +1,11 @@
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
-import { User } from "../../interface/user/user";
-import axios from "axios";
+import { Input, Select } from "antd";
+
 import { useNavigate } from "react-router-dom";
-import { searchAndFilterCandidate } from "../../api/candidateApi";
-import { Input } from "antd";
+import { User } from "src/interface";
+import { searchAndFilterCandidate } from "@/api/candidateApi";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 export default function Candidate() {
   const [candidate, setCandidate] = useState<User[]>([]);
@@ -13,7 +13,7 @@ export default function Candidate() {
   const [filterByExperience, setFilterByExperience] = useState("");
   const [inputValue, setInputValue] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortAge, setSortAge] = useState("");
+  const [sortUsename, setSortUsename] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(2);
   const [totalRecord, setTotalRecord] = useState<number>(0);
@@ -22,7 +22,7 @@ export default function Candidate() {
   const fetchDataCandidate = useCallback(async () => {
     try {
       const positionFilter = filterByPosition
-        ? `&position=${filterByPosition}`
+        ? `&skill=${filterByPosition}`
         : "";
       const experienceFilter = filterByExperience
         ? `&experience=${filterByExperience}`
@@ -32,7 +32,7 @@ export default function Candidate() {
         positionFilter,
         experienceFilter,
         searchTerm,
-        sortAge,
+        sortUsename,
         currentPage,
         pageSize
       );
@@ -50,7 +50,7 @@ export default function Candidate() {
     filterByPosition,
     filterByExperience,
     searchTerm,
-    sortAge,
+    sortUsename,
     currentPage,
     pageSize,
     searchTerm,
@@ -118,7 +118,7 @@ export default function Candidate() {
                   <img
                     src="../src/assets/images/Vector.svg"
                     alt="icon"
-                    className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[16px] h-[16px]"
+                    className="absolute top-1/2 left-3 transform -translate-y-1/3 w-[16px] h-[16px]"
                   />
 
                   <img
@@ -128,49 +128,140 @@ export default function Candidate() {
                   />
                 </div>
 
-                <div className="relative w-[338px]">
-                  <img
-                    src="../src/assets/images/briefcase.svg"
-                    alt="briefcase icon"
-                    className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none"
-                  />
-                  <select
-                    name=""
-                    id=""
-                    className="w-full h-[44px] border-[#DDDDDD] border-2 pl-10 rounded-md bg-[#FFFFFF]"
-                    onChange={(e) => setFilterByPosition(e.target.value)}
+                <div className="relative">
+                  <Select
                     value={filterByPosition}
-                  >
-                    <option value="">Vị trí</option>
-                    <option value="Project Manager">Project Manager</option>
-                    <option value="Full-stack Developer">
-                      Full-stack Developer
-                    </option>
-                    <option value="Tester">Tester</option>
-                    <option value="Font-end Developer">
-                      Font-end Developer
-                    </option>
-                  </select>
-                </div>
-                <div className="relative w-[338px]">
-                  <img
-                    src="../src/assets/images/award.svg"
-                    alt="briefcase icon"
-                    className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none"
+                    className="w-[338px] h-[44px] rounded-md bg-[#FFFFFF]"
+                    onChange={(value) => setFilterByPosition(value)}
+                    options={[
+                      {
+                        value: "",
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/briefcase.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Vị trí
+                          </div>
+                        ),
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/briefcase.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Project Manager
+                          </div>
+                        ),
+                        value: "Project Manager",
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/briefcase.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Full-stack Developer
+                          </div>
+                        ),
+                        value: "Full-stack Developer",
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/briefcase.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Tester
+                          </div>
+                        ),
+                        value: "Tester",
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/briefcase.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Font-end Developer
+                          </div>
+                        ),
+                        value: "Font-end Developer",
+                      },
+                    ]}
                   />
-                  <select
-                    name=""
-                    id=""
-                    className="w-full h-[44px] border-[#DDDDDD] border-2 pl-10 rounded-md bg-[#FFFFFF]"
-                    onChange={(e) => setFilterByExperience(e.target.value)}
+                </div>
+                <div className="relative">
+                  <Select
                     value={filterByExperience}
-                  >
-                    <option value="">Kinh nghiệm làm việc</option>
-                    <option value="2-3 năm">2-3 năm</option>
-                    <option value="3-5 năm">3-5 năm</option>
-                    <option value="4 năm">4 năm</option>
-                    <option value="2 năm">2 năm</option>
-                  </select>
+                    className="w-[338px] h-[44px] rounded-md bg-[#FFFFFF]"
+                    onChange={(value) => setFilterByExperience(value)}
+                    options={[
+                      {
+                        value: "",
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/award.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            Kinh nghiệm làm việc
+                          </div>
+                        ),
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/award.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            4 - 7 năm
+                          </div>
+                        ),
+                        value: "4 - 7 năm",
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/award.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            3 - 5 năm
+                          </div>
+                        ),
+                        value: "3 - 5 năm",
+                      },
+                      {
+                        label: (
+                          <div className="flex items-center">
+                            <img
+                              src="../src/assets/images/award.svg"
+                              alt="briefcase icon"
+                              className="w-[20px] h-[20px] mr-3"
+                            />
+                            2 - 3 năm
+                          </div>
+                        ),
+                        value: "2 - 3 năm",
+                      },
+                    ]}
+                  />
                 </div>
               </div>
               <div>
@@ -194,20 +285,30 @@ export default function Candidate() {
               <select
                 name=""
                 id=""
-                onChange={(e) => setSortAge(e.target.value)}
-                value={sortAge}
+                onChange={(e) => setSortUsename(e.target.value)}
+                value={sortUsename}
                 className="w-[100px] h-[20px] text-[#BC2228] text-sm font-semibold"
               >
-                <option value="asc">Bé -&gt; lớn</option>
-                <option value="desc">Lớn -&gt; bé</option>
+                <option
+                  value="asc"
+                  className="text-[#BC2228] text-sm font-semibold"
+                >
+                  A -&gt; Z
+                </option>
+                <option
+                  value="desc"
+                  className="text-[#BC2228] text-sm font-semibold"
+                >
+                  Z -&gt; A
+                </option>
               </select>
             </div>
           </div>
           <hr className="mt-[24px]" />
           <div className="mt-[24px] grid gap-[24px] grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {candidate.map((user) => (
+            {candidate.map((user: any) => (
               <div
-                key={`first-${user.id}`}
+                key={user.id}
                 className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
               >
                 <div className="flex justify-between">
@@ -219,18 +320,18 @@ export default function Candidate() {
                   />
                   <button
                     className={`h-[28px] text-sm rounded-3xl ${
-                      user.position === "Full-stack Developer"
+                      user.skill === "Full-stack Developer"
                         ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
-                        : user.position === "Project Manager"
+                        : user.skill === "Project Manager"
                         ? "w-32 bg-[#ECFCF3] text-[#027A48]"
-                        : user.position === "Font-end Developer"
+                        : user.skill === "Font-end Developer"
                         ? "w-36 bg-[#FEF3F2] text-[#B42318]"
-                        : user.position === "Tester"
+                        : user.skill === "Tester"
                         ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
                         : "w-32 bg-[#DDDDDD] text-[#676767]"
                     }`}
                   >
-                    {user.position}
+                    {user.skill}
                   </button>
                 </div>
                 <div className="mt-3">
@@ -238,220 +339,9 @@ export default function Candidate() {
                     {user.firstName} {user.lastName}
                   </p>
                   <p className="text-[#676767] text-base font-normal">
-                    {user.age} tuổi
-                  </p>
-                </div>
-                <hr className="mt-4" />
-                <div className="mt-4">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/teacher.svg"
-                      className="w-[25px] h-[25px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Trình độ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.level}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/archive-book.svg"
-                      className="w-[20px] h-[20px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Ngoại ngữ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.foreignLanguage}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {/* lần thứ 2 */}
-            {candidate.map((user) => (
-              <div
-                key={`second-${user.id}`}
-                className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
-              >
-                <div className="flex justify-between">
-                  <img
-                    src={user.avatar}
-                    alt=""
-                    onClick={() => handleDetailCandidate(user.id)}
-                    className="w-16 h-16 rounded-md"
-                  />
-                  <button
-                    className={`h-[28px] text-sm rounded-3xl ${
-                      user.position === "Full-stack Developer"
-                        ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
-                        : user.position === "Project Manager"
-                        ? "w-32 bg-[#ECFCF3] text-[#027A48]"
-                        : user.position === "Font-end Developer"
-                        ? "w-36 bg-[#FEF3F2] text-[#B42318]"
-                        : user.position === "Tester"
-                        ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
-                        : "w-32 bg-[#DDDDDD] text-[#676767]"
-                    }`}
-                  >
-                    {user.position}
-                  </button>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[#000000] text-lg font-bold">
-                    {user.firstName} {user.lastName}
-                  </p>
-                  <p className="text-[#676767] text-base font-normal">
-                    {user.age} tuổi
-                  </p>
-                </div>
-                <hr className="mt-4" />
-                <div className="mt-4">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/teacher.svg"
-                      className="w-[25px] h-[25px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Trình độ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.level}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/archive-book.svg"
-                      className="w-[20px] h-[20px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Ngoại ngữ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.foreignLanguage}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {/* Lần 3 */}
-            {candidate.map((user) => (
-              <div
-                key={`three-${user.id}`}
-                className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
-              >
-                <div className="flex justify-between">
-                  <img
-                    src={user.avatar}
-                    alt=""
-                    onClick={() => handleDetailCandidate(user.id)}
-                    className="w-16 h-16 rounded-md"
-                  />
-                  <button
-                    className={`h-[28px] text-sm rounded-3xl ${
-                      user.position === "Full-stack Developer"
-                        ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
-                        : user.position === "Project Manager"
-                        ? "w-32 bg-[#ECFCF3] text-[#027A48]"
-                        : user.position === "Font-end Developer"
-                        ? "w-36 bg-[#FEF3F2] text-[#B42318]"
-                        : user.position === "Tester"
-                        ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
-                        : "w-32 bg-[#DDDDDD] text-[#676767]"
-                    }`}
-                  >
-                    {user.position}
-                  </button>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[#000000] text-lg font-bold">
-                    {user.firstName} {user.lastName}
-                  </p>
-                  <p className="text-[#676767] text-base font-normal">
-                    {user.age} tuổi
-                  </p>
-                </div>
-                <hr className="mt-4" />
-                <div className="mt-4">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/teacher.svg"
-                      className="w-[25px] h-[25px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Trình độ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.level}
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-2">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="../src/assets/images/archive-book.svg"
-                      className="w-[20px] h-[20px]"
-                      alt=""
-                    />
-                    <p className="text-[#2D2C2C] font-semibold text-base">
-                      Ngoại ngữ:
-                    </p>
-                    <p className="text-[#676767] text-sm font-normal ml-2">
-                      {user.foreignLanguage}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {/* lần 4 */}
-            {candidate.map((user) => (
-              <div
-                key={`four-${user.id}`}
-                className="w-[300px] h-[250px] bg-[#FFFFFF] rounded-md p-5 shadow-md"
-              >
-                <div className="flex justify-between">
-                  <img
-                    src={user.avatar}
-                    alt=""
-                    onClick={() => handleDetailCandidate(user.id)}
-                    className="w-16 h-16 rounded-md"
-                  />
-                  <button
-                    className={`h-[28px] text-sm rounded-3xl ${
-                      user.position === "Full-stack Developer"
-                        ? "w-36 bg-[#F0F9FF] text-[#026AA2]"
-                        : user.position === "Project Manager"
-                        ? "w-32 bg-[#ECFCF3] text-[#027A48]"
-                        : user.position === "Font-end Developer"
-                        ? "w-36 bg-[#FEF3F2] text-[#B42318]"
-                        : user.position === "Tester"
-                        ? "w-16 bg-[#FFF6ED] text-[#C4320A]"
-                        : "w-32 bg-[#DDDDDD] text-[#676767]"
-                    }`}
-                  >
-                    {user.position}
-                  </button>
-                </div>
-                <div className="mt-3">
-                  <p className="text-[#000000] text-lg font-bold">
-                    {user.firstName} {user.lastName}
-                  </p>
-                  <p className="text-[#676767] text-base font-normal">
-                    {user.age} tuổi
+                    {new Date().getFullYear() -
+                      parseInt(user.dateOfBirth.split("/")[2], 10)}{" "}
+                    tuổi
                   </p>
                 </div>
                 <hr className="mt-4" />

@@ -2,25 +2,25 @@
   "users": [
     {
       "id": 1,
-      "email": "quynh111@gmail.com",
-      "userName": "quynhthinguyen",
-      "password": "123456",
+      "email": "quynh123@gmail.com",
+      "userName": "quynhthiTran",
+      "password": "123456789",
       "role": "enterpise",
-      "createAt": "2024-11-11T09:24:43.839Z",
+      "createAt": "1998-02-23",
       "updateAt": "2024-11-13T10:10:51.005Z",
-      "avatar": "",
+      "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
       "status": "active",
-      "firstName": "Đỗ",
-      "lastName": "Hữu Duy",
-      "address": "",
-      "phone": "",
-      "deleteAt": "",
-      "dateOfBirth": "",
-      "gender": "",
-      "skill": "",
-      "level": "",
-      "experience": "",
-      "foreignLanguage": ""
+      "firstName": "Nguyễn Thị",
+      "lastName": "Việt An",
+      "address": "Hà Nội",
+      "phone": "0973782789",
+      "deleteAt": "25/9/2028",
+      "dateOfBirth": "05/09/2001",
+      "gender": "male",
+      "skill": "Full-stack Developer",
+      "level": "Senior",
+      "experience": "4 - 7 năm",
+      "foreignLanguage": "IELTS 7.5"
     },
     {
       "id": 2,
@@ -31,7 +31,7 @@
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-2-TQ0A2wuI.png",
-      "status": "inactive",
+      "status": "active",
       "firstName": "Đỗ",
       "lastName": "Hữu Duy",
       "address": "Thanh Xuân, Hà Nội",
@@ -39,7 +39,7 @@
       "deleteAt": "",
       "dateOfBirth": "12/12/2000",
       "gender": "male",
-      "skill": "Frontend Development",
+      "skill": "Project Manager",
       "level": "Senior",
       "experience": "3 - 5 năm",
       "foreignLanguage": "IELTS 7.5"
@@ -109,14 +109,43 @@
       "address": "",
       "phone": "",
       "role": "user",
-      "deletedAt": "",
-      "permissionList": [],
-      "position": "",
-      "age": 0,
-      "level": "",
-      "foreignLanguage": "",
-      "experience": "",
-      "idCertificate": 0
+      "createAt": "2024-11-11T09:24:43.839Z",
+      "updateAt": "2024-11-13T10:10:51.005Z",
+      "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
+      "status": "active",
+      "firstName": "Hồ",
+      "lastName": "Huy Anh",
+      "address": "Tây Hồ, Hà Nội",
+      "phone": "0654345612",
+      "deleteAt": "",
+      "dateOfBirth": "22/01/2003",
+      "gender": "male",
+      "skill": "Tester",
+      "level": "Middle",
+      "experience": "3 - 5 năm",
+      "foreignLanguage": "IELTS 7.5"
+    },
+    {
+      "id": 4,
+      "email": "phanh@gmail.com",
+      "userName": "phanhphanh",
+      "password": "123456",
+      "role": "user",
+      "createAt": "2024-11-11T09:24:43.839Z",
+      "updateAt": "2024-11-13T10:10:51.005Z",
+      "avatar": "../src/assets/images/avata.png",
+      "status": "active",
+      "firstName": "Nguyễn",
+      "lastName": "Hồng Thái",
+      "address": "Thượng Đình, Hà Nội",
+      "phone": "05434567",
+      "deleteAt": "",
+      "dateOfBirth": "22/01/2002",
+      "gender": "male",
+      "skill": "Font-end Developer",
+      "level": "Junior",
+      "experience": "2 - 3 năm",
+      "foreignLanguage": "IELTS 8.5"
     }
   ],
   "enterpriseAddress": [
@@ -132,6 +161,7 @@
   "enterprises": [
     {
       "id": 1,
+      "userId": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
       "companySize": "200 - 600",
@@ -193,90 +223,28 @@
   ],
   "certificates": [
     {
-      "id": 1,
-      "type": "Toiec",
-      "value": "Có giá trị trong nước",
-      "level": [
-        {
-          "number": "20-20"
-        },
-        {
-          "number": "10-20"
-        }
-      ]
+      "type": "Tiếng Nhật",
+      "grade": "N2",
+      "receivedDate": "2024-10-28",
+      "id": 1
     },
     {
-      "id": 2,
-      "type": "N3",
-      "value": "Có giá trị trong nước và nước ngoài",
-      "level": [
-        {
-          "number": "20-20"
-        },
-        {
-          "number": "10-20"
-        }
-      ]
+      "type": "Kĩ sư CNTT",
+      "grade": "Junior",
+      "receivedDate": "2024-10-28",
+      "id": 2
     },
     {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
+      "type": "Thạc sĩ Khoa học máy tính",
+      "grade": "GPA 3.8",
+      "receivedDate": "2024-11-06",
+      "id": 3
+    },
+    {
+      "type": "Thạc sĩ Khoa học máy tính",
+      "grade": "GPA 3.8",
+      "receivedDate": "2024-11-05",
       "id": 4
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 5
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 6
-    },
-    {
-      "type": "IELTS",
-      "value": "Giá trị trong nước",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 7
-    },
-    {
-      "type": "TOIC",
-      "value": "Nước ngoài",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 8
-    },
-    {
-      "type": "TOIC555",
-      "value": "Nước ngoài-Trong nước",
-      "level": [
-        {
-          "number": "30-40"
-        }
-      ],
-      "id": 9
     }
   ],
   "user-certificates": [
@@ -299,9 +267,7 @@
       "enterpiseId": 1,
       "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "+1"
+        "Fresher"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -320,6 +286,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T12:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "pending"
     },
@@ -328,9 +295,7 @@
       "enterpiseId": 1,
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "+1"
+        "Junior"
       ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
@@ -349,6 +314,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -361,7 +327,7 @@
         "Junior"
       ],
       "description": "Develop and maintain software applications",
-      "address": "Hà Nội",
+      "address": "Nhật Bản",
       "gender": "Không yêu cầu",
       "totalCandidate": 3,
       "type": "Toàn thời gian ",
@@ -377,6 +343,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-16T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -404,6 +371,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-12-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -434,6 +402,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T13:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -442,10 +411,7 @@
       "enterpised": 5,
       "title": " Senior Java and zOS SW Engineers",
       "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle",
-        "+1"
+        "Senior"
       ],
       "description": "Develop and maintain software applications",
       "address": "Mỹ",
@@ -464,6 +430,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-17T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -493,6 +460,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2025-02-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -521,6 +489,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     },
@@ -550,6 +519,7 @@
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
+      "updateAt": "2024-11-20T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
     }
@@ -557,38 +527,160 @@
   "companies": [
     {
       "id": 1,
+      "enterpiseId": 1,
+      "email": "",
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
     },
     {
       "id": 2,
-      "name": "Công ty TNHH Rikkei Academy",
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 3,
+      "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
+    },
+    {
+      "id": 4,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
+    },
+    {
+      "id": 5,
+      "name": "Công ty Cổ phần Rikkeisoft",
+      "status": "Approved"
     }
   ],
   "job-saved": [
     {
-      "id": 1,
       "idUser": 1,
-      "jobId": 1
+      "jobs": {
+        "id": 5,
+        "enterpised": 5,
+        "title": "  Business Analyst (Global Market)",
+        "positionEmployee": [
+          "Fresher",
+          "Junior",
+          "Middle",
+          "+1"
+        ],
+        "description": "Develop and maintain software applications",
+        "address": "Nhật Bản",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 1,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 200,
+        "salaryTo": 600,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "experion": "2 - 4 năm",
+        "profession": "Quản trị hệ thống",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-11-15T13:15:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "active"
+      },
+      "id": 2
     }
   ],
+  "job-saved": [],
   "interview-booking": [
     {
       "id": 1,
       "enterpiseId": 1,
       "userId": 1,
+      "companyId": 1,
       "status": "pending",
       "createAt": "2024-04-02T10:00:00Z",
       "note": "",
       "type": "online",
-      "meetingLink": "",
+      "meetingLink": "test.com",
       "meetingStartTime": "",
       "meetingEndTime": "",
       "doneAt": "",
       "cancelAt": "",
       "cancelReson": "",
       "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "id": 2,
+      "date": "06/11/2024",
+      "time": "04:04",
+      "location": "Ha Noi"
+    },
+    {
+      "id": 3,
+      "enterpiseId": 1,
+      "userId": 1,
+      "status": "pending",
+      "createAt": "2024-04-02T10:00:00Z",
+      "note": "",
+      "type": "online",
+      "meetingLink": "test12.com",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "location": "",
+      "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "14/11/2024",
+      "time": "02:03",
+      "location": "ha noi",
+      "id": 4
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "",
+      "time": "",
+      "location": "",
+      "id": 5
+    },
+    {
+      "title": "",
+      "cv": "test123456.com",
+      "date": "06/11/2024",
+      "time": "12:06",
+      "location": "",
+      "id": 6
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "08/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "ha noi",
+      "time": "07:02",
+      "id": 7
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "05/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "Ha Noi",
+      "time": "05:00",
+      "id": 8
     }
   ],
   "cv-languages": [
@@ -596,13 +688,13 @@
       "id": 1,
       "code": "en",
       "name": "Tiếng Anh",
-      "status": false
+      "status": "active"
     },
     {
       "id": 2,
       "code": "vi",
       "name": "Tiếng Việt",
-      "status": false
+      "status": "active"
     },
     {
       "id": 3,

@@ -1,14 +1,15 @@
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
-import { Job } from "../../interface/user/user";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addToJobSaved,
   getJobSavedById,
 } from "../../services/jobSaved.service";
+import { searchAndFilterJob } from "@/api/jobApi";
+import { Input, message, Select } from "antd";
+import { Job } from "@/interface/job/job";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 export default function ApplyJobs() {
   const [listJob, setListJob] = useState<Job[]>([]);
@@ -24,14 +25,19 @@ export default function ApplyJobs() {
   const fetchDataListJob = useCallback(async () => {
     try {
       const locationFilter = filterByAddress
-        ? `&location=${filterByAddress}`
+        ? `&address=${filterByAddress}`
         : "";
 
       const professionFilter = filterByProfession
         ? `&profession=${filterByProfession}`
         : "";
-      const response = await axios.get(
-        `http://localhost:8080/jobs?positionEmployee_like=${searchTerm.trim()}&_page=${currentPage}&_limit=${pageSize}${locationFilter}${professionFilter}&_sort=createAt&_order=${sortCreationDate}`
+      const response = await searchAndFilterJob(
+        locationFilter,
+        professionFilter,
+        searchTerm,
+        sortCreationDate,
+        currentPage,
+        pageSize
       );
       if (response.headers["x-total-count"]) {
         const totalRecords = parseInt(response.headers["x-total-count"]);
@@ -90,39 +96,32 @@ export default function ApplyJobs() {
   const [viewMode, setViewMode] = useState("listView");
 
   const dispatch = useDispatch();
-  let userData = JSON.parse(localStorage.getItem("user") || "[]");
+  const userData = JSON.parse(localStorage.getItem("user") || "[]");
   const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
+  console.log(jobSaved);
+
   useEffect(() => {
     if (userData.id) {
       dispatch(getJobSavedById(userData.id));
     }
   }, [dispatch, userData.id]);
 
-  const handleAddJobToSave = async (job: any) => {
-    const existJob = jobSaved.find((item: any) => item.jobs.id === job.id);
+  const handleAddJobToSave = async (job: Job) => {
+    const existJob = jobSaved.find((item: any) => item.id === job.id);
     if (!existJob) {
       const newJobSaved = {
         idUser: userData.id,
-        jobs: {
-          id: job.id,
-          title: job.title,
-          positionEmployee: job.positionEmployee,
-          location: job.location,
-          createAt: job.createAt,
-          updateAt: job.updateAt,
-          jobType: job.jobType,
-          salaryFrom: job.salaryFrom,
-          salaryTo: job.salaryTo,
-          companyUrl: job.companyUrl,
-          status: job.status,
-          thumbnail: job.thumbnail,
-          flagImage: job.flagImage,
-        },
+        jobs: { ...job },
       };
-      await dispatch(addToJobSaved(newJobSaved));
-      alert("Thêm vào yêu thích thành công");
+
+      try {
+        await dispatch(addToJobSaved(newJobSaved));
+        message.success("Lưu công việc thành công !!");
+      } catch (error) {
+        console.log(error);
+      }
     } else {
-      alert("Đã tồn tại trong yêu thích");
+      message.warning("Công việc đã tồn tại trong mục lưu !!");
     }
   };
   return (
@@ -140,13 +139,13 @@ export default function ApplyJobs() {
           <div className="flex justify-between">
             <div className="w-[1070px] flex justify-between">
               <div className="relative w-[583px]">
-                <input
+                <Input
                   type="text"
                   className="w-full h-[48px] pl-10 pr-20 border rounded-md"
                   placeholder="Vị trí ứng tuyển"
                   value={inputValue}
                   onChange={handleSearchValue}
-                />
+                ></Input>
                 <img
                   src="../src/assets/images/Vector.svg"
                   alt="icon"
@@ -159,53 +158,167 @@ export default function ApplyJobs() {
                   className="pl-7 absolute top-[30px]"
                 />
               </div>
-              <div className="relative w-[230px]">
-                <img
-                  src="../src/assets/images/briefcase.svg"
-                  alt="icon"
-                  className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[20px] h-[20px]"
-                />
-                <select
-                  name=""
-                  id=""
-                  className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
-                  onChange={(e) => setFilterByProfession(e.target.value)}
+              <div className="relative">
+                <Select
                   value={filterByProfession}
-                >
-                  <option value="">Tất cả các ngành nghề</option>
-                  <option value="Lập trình viên">Lập trình viên</option>
-                  <option value="Quản trị hệ thống">Quản trị hệ thống</option>
-                  <option value="Quản trị cơ sở dữ liệu">
-                    Quản trị cơ sở dữ liệu
-                  </option>
-                  <option value="Kỹ sư mạng">Kỹ sư mạng</option>
-                  <option value="Kỹ sư kiểm thử phần mềm">
-                    Kỹ sư kiểm thử phần mềm
-                  </option>
-                  <option value="Chuyên viên thực tế ảo">
-                    Chuyên viên thực tế ảo
-                  </option>
-                </select>
+                  className="w-[230px] h-[48px] rounded-md bg-[#FFFFFF]"
+                  onChange={(value) => setFilterByProfession(value)}
+                  options={[
+                    {
+                      value: "",
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Tất cả các ngành nghề
+                        </div>
+                      ),
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Lập trình viên
+                        </div>
+                      ),
+                      value: "Lập trình viên",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Quản trị hệ thống
+                        </div>
+                      ),
+                      value: "Quản trị hệ thống",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Quản trị cơ sở dữ liệu
+                        </div>
+                      ),
+                      value: "Quản trị cơ sở dữ liệu",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Kỹ sư mạng
+                        </div>
+                      ),
+                      value: "Kỹ sư mạng",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Kỹ sư kiểm thử phần mềm
+                        </div>
+                      ),
+                      value: "Kỹ sư kiểm thử phần mềm",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/briefcase.svg"
+                            alt="icon"
+                            className=" w-[20px] h-[20px] mr-3"
+                          />
+                          Chuyên viên thực tế ảo
+                        </div>
+                      ),
+                      value: "Chuyên viên thực tế ảo",
+                    },
+                  ]}
+                />
               </div>
 
-              <div className="relative w-[205px]">
-                <img
-                  src="../src/assets/images/location.svg"
-                  alt="icon"
-                  className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[20px] h-[20px]"
-                />
-                <select
-                  name=""
-                  id=""
-                  className="w-full h-[48px] border pl-10 rounded-md bg-[#FFFFFF]"
-                  onChange={(e) => setFilterByAddress(e.target.value)}
+              <div className="relative ">
+                <Select
                   value={filterByAddress}
-                >
-                  <option value="">Tất cả các địa điểm</option>
-                  <option value="Việt Nam">Việt Nam</option>
-                  <option value="Nhật Bản">Nhật Bản</option>
-                  <option value="Mỹ">Mỹ</option>
-                </select>
+                  className="w-[205px] h-[48px] rounded-md bg-[#FFFFFF]"
+                  onChange={(value) => setFilterByAddress(value)}
+                  options={[
+                    {
+                      value: "",
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/location.svg"
+                            alt="icon"
+                            className="mr-3 w-[20px] h-[20px]"
+                          />
+                          Tất cả các địa điểm
+                        </div>
+                      ),
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/location.svg"
+                            alt="icon"
+                            className="mr-3 w-[20px] h-[20px]"
+                          />
+                          Việt Nam
+                        </div>
+                      ),
+                      value: "Việt Nam",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/location.svg"
+                            alt="icon"
+                            className="mr-3 w-[20px] h-[20px]"
+                          />
+                          Nhật Bản
+                        </div>
+                      ),
+                      value: "Nhật Bản",
+                    },
+                    {
+                      label: (
+                        <div className="flex items-center">
+                          <img
+                            src="../src/assets/images/location.svg"
+                            alt="icon"
+                            className="mr-3 w-[20px] h-[20px]"
+                          />
+                          Mỹ
+                        </div>
+                      ),
+                      value: "Mỹ",
+                    },
+                  ]}
+                />
               </div>
             </div>
 
@@ -305,7 +418,15 @@ export default function ApplyJobs() {
                                 className="w-[16px] h-[16px]"
                               />
                               <p className="text-[#3D3D3D]">
-                                Cập nhật 3 giờ trước
+                                Cập nhật{" "}
+                                {new Date(job.updateAt).toLocaleTimeString(
+                                  "vi-VN",
+                                  {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  }
+                                )}{" "}
+                                giờ trước
                               </p>
                             </div>
                             <div className="flex gap-3 items-center">
@@ -314,7 +435,7 @@ export default function ApplyJobs() {
                                 alt=""
                                 className="w-[16px] h-[16px]"
                               />
-                              <p className="text-[#3D3D3D]">{job.location}</p>
+                              <p className="text-[#3D3D3D]">{job.address}</p>
                             </div>
                             <div className="flex gap-3 items-center">
                               <img
@@ -322,7 +443,7 @@ export default function ApplyJobs() {
                                 alt=""
                                 className="w-[16px] h-[16px]"
                               />
-                              <p className="text-[#3D3D3D]">{job.jobType}</p>
+                              <p className="text-[#3D3D3D]">{job.type}</p>
                             </div>
                           </div>
                           <span className="text-[#848484] font-semibold h-[18px] flex items-center mt-2 text-base">
@@ -359,12 +480,12 @@ export default function ApplyJobs() {
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-6 mt-[24px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-[24px]">
               {/* Lần render thứ nhất */}
               {listJob.map((job) => (
                 <div
-                  key={`first-${job.id}`}
-                  className="w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5"
+                  key={job.id}
+                  className="bg-[#ffffff] rounded-md border p-5"
                 >
                   <div className="flex gap-5">
                     <div
@@ -399,7 +520,7 @@ export default function ApplyJobs() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex gap-5 pt-4">
+                  <div className=" pt-4 flex gap-5">
                     <div className="flex gap-2 items-center">
                       <img
                         src="../src/assets/images/money.svg"
@@ -413,7 +534,7 @@ export default function ApplyJobs() {
                     <div className="flex gap-2 items-center">
                       <img src={job.flagImage} alt="" className="w-6 h-6" />
                       <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                        {job.location}
+                        {job.address}
                       </p>
                     </div>
                     <div className="flex gap-2 items-center">
@@ -423,14 +544,18 @@ export default function ApplyJobs() {
                         className="w-6 h-6"
                       />
                       <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                        {job.jobType}
+                        {job.type}
                       </p>
                     </div>
                   </div>
                   <div className="pt-4 flex justify-between">
                     <span className="text-[#848484] font-normal text-sm whitespace-nowrap">
-                      Cập nhật 3 giờ trước - Còn <b>{job.applyAcount}</b> ngày
-                      để ứng tuyển
+                      Cập nhật{" "}
+                      {new Date(job.updateAt).toLocaleTimeString("vi-VN", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}{" "}
+                      giờ trước - Còn <b>{job.applyAcount}</b> ngày để ứng tuyển
                     </span>
                     <button
                       onClick={() => handleAddJobToSave(job)}
