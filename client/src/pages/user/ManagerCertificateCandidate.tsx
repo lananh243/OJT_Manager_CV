@@ -86,7 +86,6 @@ export default function ManagerCertificateCandidate() {
 
   return (
     <div>
-      <Header />
       <div className="flex">
         <div className="w-full lg:w-[402px] border-b lg:border-r bg-[#FFFFFF] p-4 lg:p-8">
           <div className="flex items-center gap-4 mb-8">
@@ -241,10 +240,6 @@ export default function ManagerCertificateCandidate() {
           </div>
         </div>
       )}
-      <br />
-      <div className="mt-28">
-        <Footer />
-      </div>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
-import { useSelector } from "react-redux";
+
 import MenuBusiness from "../../components/MenuBusiness";
 import { Link } from "react-router-dom";
 
@@ -21,7 +19,6 @@ export default function HomepageBusiness() {
 
   return (
     <>
-      <Header />
       <div className="flex">
         <MenuBusiness />
 
@@ -154,7 +151,6 @@ export default function HomepageBusiness() {
           </div>
         </div>
       )}
-      <Footer />
     </>
   );
 }

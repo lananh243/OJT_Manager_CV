@@ -1,6 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import apiInstance from "../api/instance";
-import axios from "axios";
 
 export const getDataCalendar: any = createAsyncThunk(
   "calendar/getDataCalendar",
@@ -10,7 +9,7 @@ export const getDataCalendar: any = createAsyncThunk(
   }
 );
 
-export const addDataCalendar = createAsyncThunk(
+export const addDataCalendar: any = createAsyncThunk(
   "calendar/addDataCalendar",
   async (newCalendar: any) => {
     const response = await apiInstance.post("calendar", newCalendar);

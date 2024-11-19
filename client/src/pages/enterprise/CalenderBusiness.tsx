@@ -168,7 +168,6 @@ export default function CalenderBusiness() {
 
   return (
     <>
-      <Header />
       <div className="flex">
         <MenuEnterprise />
 
@@ -466,7 +465,6 @@ export default function CalenderBusiness() {
           </div>
         </div>
       </div>
-      <Footer />
 
       {/* Modal */}
       <Modal

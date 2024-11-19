@@ -146,19 +146,19 @@ export default function CVManager() {
                         <select className="border rounded-md p-1 w-[120px]">
                           <option
                             value="en"
-                            // selected={item.cvLanguage.code === "en"}
+                          // selected={item.cvLanguage.code === "en"}
                           >
                             English
                           </option>
                           <option
                             value="vi"
-                            // selected={item.cvLanguage.code === "vi"}
+                          // selected={item.cvLanguage.code === "vi"}
                           >
                             Vietnamese
                           </option>
                           <option
                             value="jp"
-                            // selected={item.cvLanguage.code === "jp"}
+                          // selected={item.cvLanguage.code === "jp"}
                           >
                             Japanese
                           </option>
@@ -176,11 +176,10 @@ export default function CVManager() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span
-                          className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                            item.status
-                              ? "bg-green-100 text-green-800"
-                              : "bg-red-100 text-red-800"
-                          }`}
+                          className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${item.status
+                            ? "bg-green-100 text-green-800"
+                            : "bg-red-100 text-red-800"
+                            }`}
                         >
                           {item.status ? "ACTIVE" : "INACTIVE"}
                         </span>
@@ -203,11 +202,10 @@ export default function CVManager() {
                 <button
                   key={index + 1}
                   onClick={() => handleChangePage(index + 1)}
-                  className={`w-[40px] h-[40px] rounded-full ${
-                    index + 1 === currentPage
-                      ? "bg-[#F8E9EA] text-[#AB1F24]"
-                      : "text-[#919191]"
-                  }`}
+                  className={`w-[40px] h-[40px] rounded-full ${index + 1 === currentPage
+                    ? "bg-[#F8E9EA] text-[#AB1F24]"
+                    : "text-[#919191]"
+                    }`}
                 >
                   {index + 1}
                 </button>

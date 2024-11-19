@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { useParams } from "react-router-dom";
 import { deleteJobSaved, getJobSavedById } from "@/services/jobSaved.service";
+import { Modal } from "antd";
 
 export default function JobSaved() {
   const [sortCreationDate, setSortCreationDate] = useState("");
@@ -20,11 +21,24 @@ export default function JobSaved() {
   }, [dispatch, id]);
 
   // Xóa job đã lưu
-  const deletejobSave = (id: number) => {
-    const confirm = window.confirm("Bạn có muốn xóa không?");
-    if (confirm) {
-      dispatch(deleteJobSaved(id)); // Dispatch action với id cần xóa
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null); // Lưu ID công việc được chọn
+
+  const showModal = (id: number) => {
+    setSelectedId(id); // Lưu ID công việc vào state
+    setIsModalOpen(true); // Mở modal
+  };
+
+  const handleOk = () => {
+    if (selectedId !== null) {
+      dispatch(deleteJobSaved(selectedId)); // Gửi action xóa công việc
     }
+    setIsModalOpen(false); // Đóng modal sau khi xóa
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false); // Đóng modal khi nhấn "Hủy"
+    setSelectedId(null); // Xóa ID công việc đã chọn
   };
 
   return (
@@ -190,7 +204,7 @@ export default function JobSaved() {
                             Ứng tuyển
                           </button>
                           <button
-                            onClick={() => deletejobSave(item.id)}
+                            onClick={() => showModal(item.id)}
                             className="w-[95px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
                           >
                             <svg
@@ -244,7 +258,7 @@ export default function JobSaved() {
                       </div>
 
                       {/* Modal xóa công việc khỏi phần lưu */}
-                      {/* <Modal
+                      <Modal
                         title="Bỏ lưu"
                         open={isModalOpen}
                         onOk={handleOk}
@@ -252,8 +266,11 @@ export default function JobSaved() {
                         okText="Đồng ý"
                         cancelText="Hủy"
                       >
-                        <p>Bạn có chắc chắn muốn xóa không ??</p>
-                      </Modal> */}
+                        <p>
+                          Bạn có chắc chắn muốn xóa công việc khỏi phần lưu
+                          không?
+                        </p>
+                      </Modal>
                     </div>
                   </div>
                 </div>
