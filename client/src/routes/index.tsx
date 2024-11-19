@@ -25,6 +25,8 @@ import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import CVManager from "../pages/admin/CvManager";
+import EditRecruitment from "@/pages/enterprise/EditRecruitment";
+import ChangeInfoBussiness from "@/pages/enterprise/ChangeInfoBussiness";
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
 
@@ -51,6 +53,13 @@ export const routes = createBrowserRouter([
     path: "/manageCandidate-certificate",
     element: <ManagerCertificateCandidate />,
   },
+  {
+    path: "/edit-editRecruitment/:id",
+    element: <EditRecruitment />,
+    children: [{}],
+  },
+  { path: "/changeInfo-Business", element: <ChangeInfoBussiness />, children: [{}] },
+
   { path: "/admin", element: <AdminHome />, children: [{}] },
   { path: "/admin/user", element: <User />, children: [{}] },
   { path: "/homepageBusiness", element: <HomepageBusiness />, children: [{}] },
@@ -61,11 +70,9 @@ export const routes = createBrowserRouter([
     element: <CompanyManager />,
     children: [{}],
   },
-  { path: "/admin/cv-manager", element:<CVManager/>,children:[{}]},
+  { path: "/admin/cv-manager", element: <CVManager />, children: [{}] },
   { path: "/admin/cvLanguage", element: <CvLanguage />, children: [{}] },
   { path: "/admin/certificates", element: <Certificate />, children: [{}] },
-
-  
 
   {
     path: "/changePassBusiness",

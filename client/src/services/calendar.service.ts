@@ -3,32 +3,32 @@ import apiInstance from "../api/instance";
 import axios from "axios";
 
 export const getDataCalendar: any = createAsyncThunk(
-  "calendar/getDataCalendar",
+  "interview-booking/getDataCalendar",
   async () => {
-    const response = await apiInstance.get("calendar");
+    const response = await apiInstance.get("interview-booking");
     return response.data;
   }
 );
 
 export const addDataCalendar = createAsyncThunk(
-  "calendar/addDataCalendar",
+  "interview-booking/addDataCalendar",
   async (newCalendar: any) => {
-    const response = await apiInstance.post("calendar", newCalendar);
+    const response = await apiInstance.post("interview-booking", newCalendar);
     return response.data;
   }
 );
 export const deleteCalendar: any = createAsyncThunk(
-  "calendar/deleteCalendar",
+  "interview-booking/deleteCalendar",
   async (id: number) => {
-    const response = await apiInstance.delete(`calendar/${id}`);
+    const response = await apiInstance.delete(`interview-booking/${id}`);
     return response.data;
   }
 );
 export const updateDataCalendar: any = createAsyncThunk(
-  "calendar/updateDataCalendar",
+  "interview-booking/updateDataCalendar",
   async (newCalendar: any) => {
     const response = await apiInstance.put(
-      `calendar/${newCalendar.id}`,
+      `interview-booking/${newCalendar.id}`,
       newCalendar
     );
     return response.data;

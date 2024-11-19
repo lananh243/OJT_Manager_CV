@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getAllCompanies } from "../../services/companies.service";
+import { addDataCompanies, getAllCompanies } from "../../services/companies.service";
 import { Company } from "../../interface/company/Conpany";
 
 const companiesState: Company[] = [];
@@ -15,6 +15,9 @@ const companiesSlice = createSlice({
         builder.addCase(getAllCompanies.fulfilled, (state, action) => {
             state.companies = action.payload;
         })
+        .addCase(addDataCompanies.fulfilled, (state, action) => {
+            state.companies.push(action.payload);
+          })
     },
   
 });

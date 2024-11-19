@@ -2,21 +2,21 @@
   "users": [
     {
       "id": 1,
-      "email": "quynh111@gmail.com",
-      "userName": "quynhthinguyen",
-      "password": "123456",
+      "email": "quynh123@gmail.com",
+      "userName": "quynhthiTran",
+      "password": "123456789",
       "role": "enterpise",
-      "createAt": "2024-11-11T09:24:43.839Z",
+      "createAt": "1998-02-23",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "",
       "status": "active",
-      "firstName": "Đỗ",
+      "firstName": "Nguyễn",
       "lastName": "Hữu Duy",
       "address": "",
       "phone": "",
       "deleteAt": "",
       "dateOfBirth": "",
-      "gender": "",
+      "gender": "female",
       "skill": "",
       "level": "",
       "experience": "",
@@ -95,11 +95,10 @@
       "idCertificate": 0
     },
     {
-      "id": 3,
+      "id": 33,
       "email": "trang@gmail.com",
       "password": "44444",
       "status": "active",
-      "id": 33,
       "firstName": "",
       "lastName": "",
       "userName": "",
@@ -133,6 +132,7 @@
   "enterprises": [
     {
       "id": 1,
+      "userId": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
       "companySize": "100 - 200",
@@ -149,6 +149,19 @@
       "businessLicense": "Giấy phép kinh doanh",
       "enterpriseAddressId": 1,
       "status": "pending"
+    },
+    {
+      "email": "",
+      "enterpriseId": 1,
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
+      "name": "",
+      "status": "Pending",
+      "id": 2
     }
   ],
   "certificates": [
@@ -254,35 +267,6 @@
     }
   ],
   "jobs": [
-    {
-      "id": 1,
-      "enterpiseId": 1,
-      "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Tester"
-      ],
-      "description": "Develop and maintain software applications",
-      "address": "Nhật Bản",
-      "gender": "Không yêu cầu",
-      "totalCandidate": 2,
-      "type": "Toàn thời gian ",
-      "rank": "Nhân viên",
-      "salaryFrom": 400,
-      "salaryTo": 600,
-      "companyUrl": "https://www.xyzcorp.com",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "flagImage": "../src/assets/images/JP.jpg",
-      "experion": "1-3 năm",
-      "profession": "Lập trình viên",
-      "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
-      "interest": "Được nghỉ thứ 7 và chủ nhật",
-      "createAt": "2024-05-02T10:00:00Z",
-      "expireAt": "2024-10-01T15:00:00Z",
-      "status": "pending"
-    },
     {
       "id": 2,
       "enterpiseId": 1,
@@ -517,6 +501,14 @@
   "companies": [
     {
       "id": 1,
+      "enterpiseId": 1,
+      "email": "",
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
     },
@@ -524,31 +516,106 @@
       "id": 2,
       "name": "Công ty TNHH Rikkei Academy",
       "status": "Pending"
-    }
-  ],
-  "job-saved": [
+    },
     {
-      "id": 1,
-      "idUser": 1,
-      "jobId": 1
+      "email": "",
+      "enterpriseId": 1,
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
+      "name": "company",
+      "status": "Pending",
+      "id": 4
     }
   ],
+  "job-saved": [],
   "interview-booking": [
     {
       "id": 1,
       "enterpiseId": 1,
       "userId": 1,
+      "companyId": 1,
       "status": "pending",
       "createAt": "2024-04-02T10:00:00Z",
       "note": "",
       "type": "online",
-      "meetingLink": "",
+      "meetingLink": "test.com",
       "meetingStartTime": "",
       "meetingEndTime": "",
       "doneAt": "",
       "cancelAt": "",
       "cancelReson": "",
       "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "id": 2,
+      "date": "06/11/2024",
+      "time": "04:04",
+      "location": "Ha Noi"
+    },
+    {
+      "id": 3,
+      "enterpiseId": 1,
+      "userId": 1,
+      "status": "pending",
+      "createAt": "2024-04-02T10:00:00Z",
+      "note": "",
+      "type": "online",
+      "meetingLink": "test12.com",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "location": "",
+      "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "14/11/2024",
+      "time": "02:03",
+      "location": "ha noi",
+      "id": 4
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "",
+      "time": "",
+      "location": "",
+      "id": 5
+    },
+    {
+      "title": "",
+      "cv": "test123456.com",
+      "date": "06/11/2024",
+      "time": "12:06",
+      "location": "",
+      "id": 6
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "08/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "ha noi",
+      "time": "07:02",
+      "id": 7
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "05/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "Ha Noi",
+      "time": "05:00",
+      "id": 8
     }
   ],
   "cv-languages": [
