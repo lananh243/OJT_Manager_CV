@@ -2,11 +2,11 @@
   "users": [
     {
       "id": 1,
-      "email": "quynh111@gmail.com",
-      "userName": "quynhthinguyen",
-      "password": "123456",
+      "email": "quynh123@gmail.com",
+      "userName": "quynhthiTran",
+      "password": "123456789",
       "role": "enterpise",
-      "createAt": "2024-11-11T09:24:43.839Z",
+      "createAt": "1998-02-23",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
       "status": "active",
@@ -107,6 +107,7 @@
   "enterprises": [
     {
       "id": 1,
+      "userId": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
       "companySize": "200 - 600",
@@ -466,6 +467,14 @@
   "companies": [
     {
       "id": 1,
+      "enterpiseId": 1,
+      "email": "",
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
     },
@@ -623,22 +632,91 @@
       "id": 5
     }
   ],
+  "job-saved": [],
   "interview-booking": [
     {
       "id": 1,
       "enterpiseId": 1,
       "userId": 1,
+      "companyId": 1,
       "status": "pending",
       "createAt": "2024-04-02T10:00:00Z",
       "note": "",
       "type": "online",
-      "meetingLink": "",
+      "meetingLink": "test.com",
       "meetingStartTime": "",
       "meetingEndTime": "",
       "doneAt": "",
       "cancelAt": "",
       "cancelReson": "",
       "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "id": 2,
+      "date": "06/11/2024",
+      "time": "04:04",
+      "location": "Ha Noi"
+    },
+    {
+      "id": 3,
+      "enterpiseId": 1,
+      "userId": 1,
+      "status": "pending",
+      "createAt": "2024-04-02T10:00:00Z",
+      "note": "",
+      "type": "online",
+      "meetingLink": "test12.com",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "location": "",
+      "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "14/11/2024",
+      "time": "02:03",
+      "location": "ha noi",
+      "id": 4
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "",
+      "time": "",
+      "location": "",
+      "id": 5
+    },
+    {
+      "title": "",
+      "cv": "test123456.com",
+      "date": "06/11/2024",
+      "time": "12:06",
+      "location": "",
+      "id": 6
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "08/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "ha noi",
+      "time": "07:02",
+      "id": 7
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "05/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "Ha Noi",
+      "time": "05:00",
+      "id": 8
     }
   ],
   "cv-languages": [
@@ -717,39 +795,29 @@
   ],
   "profile-cv": [
     {
-      "idUser": 1,
-      "cv": {
-        "id": 61833,
-        "title": "cv-xin-viec-don-gian-21",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=95e93bcd-6f03-4eaf-91ff-d0e64fca98c3",
-        "updateDate": "17/11/2024 21:56:17",
-        "confirmAd": false,
-        "status": "Pending",
-        "cvLanguage": {}
-      },
-      "id": 1
+      "id": 1,
+      "userId": 1731317223976,
+      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "status": "active",
+      "cvLanguageId": 1,
+      "isMainCV": true,
+      "createdAt": "23:26:28 12/11/2024",
+      "updateAt": "23:26:28 12/11/2024"
     },
     {
-      "idUser": 1,
-      "title": "cv-xin-viec-don-gian-21",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=5cfa4133-4da1-4a04-9696-211aa113e2c0",
-      "createdAt": "18/11/2024 12:43:45",
-      "cvLanguageId": 2,
-      "status": "pending",
-      "updateAt": "18/11/2024 12:43:45",
-      "isMainCV": true,
-      "id": 2
-    },
-    {
-      "idUser": 1,
-      "title": "images",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages.jpg?alt=media&token=c99487ee-8be7-499f-89a4-05f0a12c5058",
-      "createdAt": "18/11/2024 13:42:13",
-      "cvLanguageId": 2,
-      "status": "pending",
-      "updateAt": "18/11/2024 13:42:13",
-      "isMainCV": true,
-      "id": 3
+      "id": 1,
+      "userId": 1731317223976,
+      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "status": "inactive",
+      "cvLanguageId": 1,
+      "isMainCV": false,
+      "createdAt": "23:26:28 12/11/2024",
+      "updateAt": "23:26:28 12/11/2024"
     }
+  
   ]
 }

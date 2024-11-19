@@ -1,60 +1,13 @@
 import HeaderCompany from "../../components/HeaderCompany";
 import Footer from "../../components/Footer";
+import MenuEnterprise from "@/components/MenuEnterprise";
 
 export default function InfoBusiness() {
   return (
     <>
       <HeaderCompany />
       <div className="flex">
-        <div className="flex">
-          <div className="w-[402px] h-[720px] border border-#F4F4F4-50 pt-[24px] px-[32px]">
-            <div className="border-none w-[338px] h-[392px]">
-              <div className="flex gap-[12px] ">
-                <img src="../src/assets/images/Dropdown.png" />
-                <div>
-                  <h1 className="font-bold text-lg">
-                    Công ty TNHH Rikkei Education
-                  </h1>
-                  <p className="text-gray-400">rikkeiedu123@gmail.com</p>
-                </div>
-              </div>
-              <br />
-              <hr />
-              <div className="border-none w-[338px] h-[392px] pt-[24px]">
-                <div className="flex gap-[12px]">
-                  <img
-                    className="w-[20px] h-[20px]"
-                    src="../src/assets/icons/icon1.png"
-                    alt=""
-                  />
-                  <h1 className="text-gray-900 font-semibold text-[16px]">
-                    Thông tin doanh nghiệp
-                  </h1>
-                </div>
-                <br />
-                <br />
-                <div className="flex gap-[12px]">
-                  <img
-                    className="w-[20px] h-[20px]"
-                    src="../src/assets/icons/note-2.png"
-                    alt=""
-                  />
-                  <h1 className="text-gray-900 font-semibold text-[16px]">
-                    Tin tuyển dụng
-                  </h1>
-                </div>
-                <br />
-                <br />
-                <div className="flex gap-[12px]">
-                  <img src="../src/assets/icons/icon3.png" alt="" />
-                  <h1 className="text-gray-900 font-semibold text-[16px]">
-                    Lịch Phỏng Vấn
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <MenuEnterprise/>
         <div className="bg-gray-100 w-full flex flex-col px-[24px] pt-[32px]">
           <div className="flex items-center">
             <img
