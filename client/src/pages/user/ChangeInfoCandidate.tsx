@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { Upload, message } from "antd";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
 import { User } from "../../interface/user/user";
 
 export default function ChangeInfoCandidate() {

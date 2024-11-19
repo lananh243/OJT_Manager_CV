@@ -27,13 +27,6 @@ export default function Header() {
       : "text-black";
   };
 
-  const handleRegister = () => {
-    navigate("/register");
-  };
-  const handleLogin = () => {
-    navigate("login");
-  };
-
   return (
     <div className="flex w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
       <div className="flex gap-[48px]">
@@ -91,7 +84,7 @@ export default function Header() {
           </NavLink>
         </div>
       </div>
-      <div className="flex w-[88px] h-[20px] gap-[10px] mr-[80px] justify-center items-center text-center">
+      <div className="flex w-[88px] h-[20px] gap-[10px] mr-[110px] justify-center items-center ">
         <img
           className="w-[20px] h-[20px]"
           src="../src/assets/images/VN.png"
@@ -105,7 +98,17 @@ export default function Header() {
         </select>
         <p className="text-gray-300">|</p>
         {userData ? (
-          <>Profile</>
+          <div className="flex items-center gap-4">
+            {/* Hiển thị avatar và tên */}
+            <img
+              className="w-[40px] h-[40px] rounded-full"
+              src={userData.avatar || "/assets/images/default-avatar.png"}
+              alt="Avatar"
+            />
+            <p className="text-[14px] font-semibold">
+              {userData.userName || "Anonymous"}
+            </p>
+          </div>
         ) : (
           <>
             <div className="flex justify-center items-center text-center">
