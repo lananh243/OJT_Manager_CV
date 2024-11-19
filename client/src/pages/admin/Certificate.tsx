@@ -262,7 +262,7 @@ export default function Certificate() {
             </thead>
             <tbody>
               {currentCertificates.map((certificate: Certificate) => (
-                <tr key={certificate.id} className="hover:bg-gray-100">
+                <tr key={certificate.id} className=" border-t border-gray-200 hover:bg-gray-100">
                   <td className="px-4 py-2">{certificate.id}</td>
                   <td className="px-4 py-2">{certificate.type}</td>
                   <td className="px-4 py-2">{certificate.value}</td>
