@@ -665,5 +665,31 @@
       "status": false
     }
   ],
-  "profile-cv": []
+  "profile-cv": [
+    {
+      "id": 1,
+      "userId": 1731317223976,
+      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "status": "active",
+      "cvLanguageId": 1,
+      "isMainCV": true,
+      "createdAt": "23:26:28 12/11/2024",
+      "updateAt": "23:26:28 12/11/2024"
+    },
+    {
+      "id": 1,
+      "userId": 1731317223976,
+      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "status": "inactive",
+      "cvLanguageId": 1,
+      "isMainCV": false,
+      "createdAt": "23:26:28 12/11/2024",
+      "updateAt": "23:26:28 12/11/2024"
+    }
+  
+  ]
 }
