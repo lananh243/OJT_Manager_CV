@@ -1,11 +1,24 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import MenuBusiness from "../../components/MenuBusiness";
 import { Link } from "react-router-dom";
+import {
+  addDataCompanies,
+  getAllCompanies,
+} from "@/services/companies.service";
+import { addEnterprise, getEnterprise } from "@/services/enterprise.service";
 
 export default function HomepageBusiness() {
+  const dispatch = useDispatch();
+  const [company, setCompany] = useState<string>("");
+  const getCompanies = useSelector((state: any) => state.companies.companies);
+  const getEnterprises = useSelector(
+    (state: any) => state.enterprised.enterprise
+  );
+  console.log(getCompanies);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [companyName, setCompanyName] = useState("");
 
@@ -18,6 +31,36 @@ export default function HomepageBusiness() {
   const handleCompanyNameChange = (e: any) => {
     setCompanyName(e.target.value);
   };
+  // add
+  const handleClickCompany = async () => {
+    const newCompany = {
+      email: "",
+      enterpriseId: findCompany.id,
+      address: [],
+      phone: "",
+      verifyCompany: "",
+      taxCode: "",
+      size: 1,
+      img: "",
+      name: company,
+      status: "Pending",
+    };
+    await dispatch(addDataCompanies(newCompany));
+    //close
+    toggleModal();
+  };
+
+  const getAccount = JSON.parse(localStorage.getItem("user") || "{}");
+  //find enterprise
+  const findCompany = getEnterprises.find(
+    (item: any) => item.userId === getAccount.id
+  );
+  console.log(findCompany);
+
+  useEffect(() => {
+    dispatch(getAllCompanies());
+    dispatch(getEnterprise());
+  }, [dispatch]);
 
   return (
     <>
@@ -69,48 +112,32 @@ export default function HomepageBusiness() {
               </thead>
               <tbody className="bg-white">
                 {/* <!-- Sample Row --> */}
-                <tr className="hover:bg-gray-100">
-                  <td className=" px-4 py-2">1</td>
-                  <td className=" px-4 py-2 text-[16px]">
-                    Công ty TNHH Rikkei Education
-                  </td>
-                  <td className=" px-4 py-2">
-                    <span className="inline-block px-3 py-1 text-sm font-semibold text-black bg-gray-300 rounded-full">
-                      Chờ xác nhận
-                    </span>
-                  </td>
-                  <td className="px-4 py-2">
-                    <Link to="/recruitmentNew">
-                      {" "}
-                      {/* Update to correct route */}
-                      <div className="flex items-center gap-[8px] text-black">
-                        Xem chi tiết
-                        <span className="ml-1 material-icons">
-                          <img src="../src/assets/icons/icon7.png" alt="Icon" />
-                        </span>
-                      </div>
-                    </Link>
-                  </td>
-                </tr>
-                <tr className="hover:bg-gray-100">
-                  <td className=" px-4 py-2">2</td>
-                  <td className=" px-4 py-2 text-[16px]">
-                    Công ty Cổ phần Rikkeisoft
-                  </td>
-                  <td className="px-4 py-2">
-                    <span className="inline-block px-3 py-1 text-sm font-semibold text-green-700 bg-green-300 rounded-full">
-                      Đã xác nhận
-                    </span>
-                  </td>
-                  <td className="px-4 py-2">
-                    <div className="flex items-center gap-[8px] text-black">
-                      Xem chi tiết{" "}
-                      <span className="ml-1 material-icons">
-                        <img src="../src/assets/icons/icon7.png" alt="" />
+                {getCompanies.map((item: any, index: any) => (
+                  <tr className="hover:bg-gray-100">
+                    <td className=" px-4 py-2">{index + 1}</td>
+                    <td className=" px-4 py-2 text-[16px]">{item.name}</td>
+                    <td className=" px-4 py-2">
+                      <span className="inline-block px-3 py-1 text-sm font-semibold text-black bg-gray-300 rounded-full">
+                        Chờ xác nhận
                       </span>
-                    </div>
-                  </td>
-                </tr>
+                    </td>
+                    <td className="px-4 py-2">
+                      <Link to="/recruitmentNew">
+                        {" "}
+                        {/* Update to correct route */}
+                        <div className="flex items-center gap-[8px] text-black">
+                          Xem chi tiết
+                          <span className="ml-1 material-icons">
+                            <img
+                              src="../src/assets/icons/icon7.png"
+                              alt="Icon"
+                            />
+                          </span>
+                        </div>
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -127,8 +154,7 @@ export default function HomepageBusiness() {
             </label>
             <input
               type="text"
-              value={companyName}
-              onChange={handleCompanyNameChange}
+              onChange={(e) => setCompany(e.target.value)}
               className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-red-500 mb-4"
               placeholder="Công ty Cổ phần Rikkeisoft"
             />
@@ -140,9 +166,7 @@ export default function HomepageBusiness() {
                 Hủy
               </button>
               <button
-                onClick={() => {
-                  /* Add submit logic here if needed */
-                }}
+                onClick={handleClickCompany}
                 className="bg-red-700 text-white px-4 py-2 rounded-md"
               >
                 <div className="flex gap-[6px]">

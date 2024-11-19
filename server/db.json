@@ -2,11 +2,11 @@
   "users": [
     {
       "id": 1,
-      "email": "quynh111@gmail.com",
-      "userName": "quynhthinguyen",
-      "password": "123456",
+      "email": "quynh123@gmail.com",
+      "userName": "quynhthiTran",
+      "password": "123456789",
       "role": "enterpise",
-      "createAt": "2024-11-11T09:24:43.839Z",
+      "createAt": "1998-02-23",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
       "status": "active",
@@ -161,6 +161,7 @@
   "enterprises": [
     {
       "id": 1,
+      "userId": 1,
       "name": "Công ty TNHH Rikkei Education",
       "deleteAt": "",
       "companySize": "200 - 600",
@@ -526,6 +527,14 @@
   "companies": [
     {
       "id": 1,
+      "enterpiseId": 1,
+      "email": "",
+      "address": [],
+      "phone": "",
+      "verifyCompany": "",
+      "taxCode": "",
+      "size": 1,
+      "img": "",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
     },
@@ -587,22 +596,91 @@
       "id": 2
     }
   ],
+  "job-saved": [],
   "interview-booking": [
     {
       "id": 1,
       "enterpiseId": 1,
       "userId": 1,
+      "companyId": 1,
       "status": "pending",
       "createAt": "2024-04-02T10:00:00Z",
       "note": "",
       "type": "online",
-      "meetingLink": "",
+      "meetingLink": "test.com",
       "meetingStartTime": "",
       "meetingEndTime": "",
       "doneAt": "",
       "cancelAt": "",
       "cancelReson": "",
       "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "id": 2,
+      "date": "06/11/2024",
+      "time": "04:04",
+      "location": "Ha Noi"
+    },
+    {
+      "id": 3,
+      "enterpiseId": 1,
+      "userId": 1,
+      "status": "pending",
+      "createAt": "2024-04-02T10:00:00Z",
+      "note": "",
+      "type": "online",
+      "meetingLink": "test12.com",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "location": "",
+      "awaitUntilInterviewDatAt": ""
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "14/11/2024",
+      "time": "02:03",
+      "location": "ha noi",
+      "id": 4
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "",
+      "time": "",
+      "location": "",
+      "id": 5
+    },
+    {
+      "title": "",
+      "cv": "test123456.com",
+      "date": "06/11/2024",
+      "time": "12:06",
+      "location": "",
+      "id": 6
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "08/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "ha noi",
+      "time": "07:02",
+      "id": 7
+    },
+    {
+      "title": "",
+      "cv": "",
+      "date": "05/11/2024",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "location": "Ha Noi",
+      "time": "05:00",
+      "id": 8
     }
   ],
   "cv-languages": [
