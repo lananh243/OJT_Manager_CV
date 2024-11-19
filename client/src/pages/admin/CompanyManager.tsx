@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import MenuAdmin from "../../components/MenuAdmin";
 import {
   Input,
@@ -14,6 +14,8 @@ import { Select } from "antd";
 import { Search } from "lucide-react";
 import type { Enterprises } from "../../interface/enterprises/enterprises";
 import apiInstance from "../../api/instance";
+import { storage } from "../../config/firebase";
+import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
 export default function CompanyManager() {
   const [enterprises, setEnterprises] = useState<Enterprises[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -114,7 +116,6 @@ export default function CompanyManager() {
       },
     });
   };
-  
 
   const handleCancel = () => {
     setIsModalOpen(false);
@@ -137,7 +138,47 @@ export default function CompanyManager() {
       }
     },
   };
+  const [file, setFile] = useState<File | null>(null);
+  const [uploadProcess, setUploadProcess] = useState<number>(0);
+  const [filePrev, setFilePrev] = useState<string>("");
 
+  const handleChangeFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setFilePrev(URL.createObjectURL(selectedFile));
+    }
+  };
+  const handleUpLoad = () => {
+    if (!file) {
+      return;
+    }
+    const storageRef = ref(storage, `enterprises/${file.name}`);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+
+    uploadTask.on(
+      "state_changed",
+      (snapshot) => {
+        const progress =
+          (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setUploadProcess(progress);
+      },
+      (error) => {
+        console.error("Upload error: ", error);
+        message.error("Upload failed.");
+      },
+      async () => {
+        try {
+          const url = await getDownloadURL(uploadTask.snapshot.ref);
+          handleModalChange("bannerUrl", url);
+          message.success("Image uploaded successfully!");
+          setFile(null); // Clear file after successful upload
+        } catch (error) {
+          console.error("Failed to get download URL:", error);
+        }
+      }
+    );
+  };
   return (
     <div className="flex">
       {/* Sidebar */}
@@ -321,15 +362,33 @@ export default function CompanyManager() {
               {/* Image */}
               <label>Hình ảnh</label>
               <div className="mb-4">
-                {/* <Avatar
-                  size={90}
-                  src="https://dwvfu7v8wlua7.cloudfront.net/58eda692-4646-4fe0-bcb2-bff985cfc223_Logo_Color3x.png"
-                />{" "} */}
-                <Upload {...props}>
-                  <Button className="mt-[35px]" icon={<UploadOutlined />}>
-                    Click to Upload
-                  </Button>
-                </Upload>
+                {filePrev || editingEnterprise?.bannerUrl ? (
+                  <Avatar
+                    size={90}
+                    src={filePrev || editingEnterprise?.bannerUrl}
+                    className="mb-2"
+                  />
+                ) : (
+                  <Avatar size={90} src="https://via.placeholder.com/90" />
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleChangeFile}
+                  className="mt-2 file:hidden bg-white text-black cursor-pointer"
+                />
+
+                <Button
+                  className="mt-2"
+                  onClick={handleUpLoad}
+                  disabled={!file}
+                  type="primary"
+                >
+                  Upload Image
+                </Button>
+                {uploadProcess > 0 && (
+                  <p>Upload Progress: {Math.round(uploadProcess)}%</p>
+                )}
               </div>
 
               {/* Name */}
