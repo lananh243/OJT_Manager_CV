@@ -25,8 +25,8 @@ import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
 import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import ClientLayout from "@/layouts/ClientLayout";
-import CVManager from "@/pages/admin/CVmanager";
 import BusinessLayout from "@/layouts/BusinessLayout";
+import CVManager from "@/pages/admin/CvManager";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";

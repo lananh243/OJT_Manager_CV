@@ -3,15 +3,15 @@
     {
       "id": 1,
       "email": "quynh123@gmail.com",
-      "userName": "quynhthiTran",
+      "userName": "Quynh",
       "password": "123456789",
       "role": "enterpise",
       "createAt": "1998-02-23",
-      "updateAt": "2024-11-13T10:10:51.005Z",
+      "updateAt": "2024-11-19T09:30:24.139Z",
       "avatar": "../src/assets/images/candidate-3-B5CFKX2m.png",
       "status": "active",
-      "firstName": "Nguyễn Thị",
-      "lastName": "Việt An",
+      "firstName": "Nguyễn ",
+      "lastName": "Quỳnh 🐟",
       "address": "Hà Nội",
       "phone": "0973782789",
       "deleteAt": "25/9/2028",
@@ -20,7 +20,9 @@
       "skill": "Full-stack Developer",
       "level": "Senior",
       "experience": "4 - 7 năm",
-      "foreignLanguage": "IELTS 7.5"
+      "foreignLanguage": "IELTS 7.5",
+      "position": "Project Manager",
+      "age": "18"
     },
     {
       "id": 2,
@@ -116,7 +118,7 @@
       "websiteUrl": "",
       "facebookUrl": "",
       "address": "Hà Nội",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2Fimage%2044.png?alt=media&token=b7e73c27-1ff4-448e-a6ec-1afe627bb9ae",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2Fimage%2041.png?alt=media&token=3492c7fe-7e05-4ebe-a84f-155a45fa475e",
       "avatarUrl": "",
       "zaloUrl": "",
       "taxCode": "Mã số thuế",
@@ -144,7 +146,7 @@
       "email": "enterprise02@gmail.com",
       "businessLicense": "Giấy phép kinh doanh",
       "enterpriseAddressId": 2,
-      "status": "inactive"
+      "status": "pending"
     },
     {
       "id": 3,
@@ -632,7 +634,6 @@
       "id": 5
     }
   ],
-  "job-saved": [],
   "interview-booking": [
     {
       "id": 1,
@@ -724,13 +725,13 @@
       "id": 1,
       "code": "en",
       "name": "Tiếng Anh",
-      "status": "active"
+      "status": true
     },
     {
       "id": 2,
       "code": "vi",
       "name": "Tiếng Việt",
-      "status": "active"
+      "status": true
     },
     {
       "id": 3,
@@ -748,7 +749,7 @@
       "id": 5,
       "code": "fr",
       "name": "Tiếng Pháp",
-      "status": true
+      "status": false
     },
     {
       "id": 6,
@@ -778,7 +779,7 @@
       "id": 10,
       "code": "zh",
       "name": "Tiếng Trung Quốc",
-      "status": false
+      "status": true
     },
     {
       "id": 11,
@@ -796,28 +797,39 @@
   "profile-cv": [
     {
       "id": 1,
-      "userId": 1731317223976,
-      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "user": 1731317223976,
+      "title": "[CV] Front-End Developer -Nguyễn Văn A. PDF",
       "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
       "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
       "status": "active",
-      "cvLanguageId": 1,
+      "cvLanguage": "jp",
       "isMainCV": true,
       "createdAt": "23:26:28 12/11/2024",
       "updateAt": "23:26:28 12/11/2024"
     },
     {
-      "id": 1,
-      "userId": 1731317223976,
+      "id": 2,
+      "user": 1731317223976,
       "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
       "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
       "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
       "status": "inactive",
-      "cvLanguageId": 1,
+      "cvLanguage": "de",
+      "isMainCV": false,
+      "createdAt": "23:26:28 12/11/2024",
+      "updateAt": "23:26:28 12/11/2024"
+    },
+    {
+      "id": 3,
+      "user": 1731317223976,
+      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
+      "status": "inactive",
+      "cvLanguage": "vi",
       "isMainCV": false,
       "createdAt": "23:26:28 12/11/2024",
       "updateAt": "23:26:28 12/11/2024"
     }
-  
   ]
 }
