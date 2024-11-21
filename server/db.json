@@ -99,27 +99,18 @@
       "email": "trang@gmail.com",
       "password": "44444",
       "status": "active",
-      "firstName": "",
-      "lastName": "",
+      "firstName": "Hồ",
+      "lastName": "Huy Anh",
       "userName": "",
-      "gender": "",
-      "createAt": "2024-11-16T17:22:14.317Z",
-      "updateAt": "2024-11-16T17:22:14.317Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "",
-      "phone": "",
-      "role": "user",
+      "gender": "male",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
-      "status": "active",
-      "firstName": "Hồ",
-      "lastName": "Huy Anh",
       "address": "Tây Hồ, Hà Nội",
       "phone": "0654345612",
+      "role": "user",
       "deleteAt": "",
       "dateOfBirth": "22/01/2003",
-      "gender": "male",
       "skill": "Tester",
       "level": "Middle",
       "experience": "3 - 5 năm",
@@ -316,7 +307,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "pending"
     },
     {
       "id": 3,
@@ -407,34 +398,6 @@
       "status": "active"
     },
     {
-      "id": 6,
-      "enterpised": 5,
-      "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": [
-        "Senior"
-      ],
-      "description": "Develop and maintain software applications",
-      "address": "Mỹ",
-      "gender": "Không yêu cầu",
-      "totalCandidate": 3,
-      "type": "Toàn thời gian ",
-      "rank": "Nhân viên",
-      "salaryFrom": 200,
-      "salaryTo": 600,
-      "companyUrl": "https://www.xyzcorp.com",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "flagImage": "../src/assets/images/US.svg",
-      "experion": "2 - 4 năm",
-      "profession": "Kỹ sư mạng",
-      "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-      "interest": "Được nghỉ thứ 7 và chủ nhật",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-11-17T13:00:00.000Z",
-      "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
-    },
-    {
       "id": 7,
       "enterpised": 4,
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
@@ -492,48 +455,20 @@
       "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
       "status": "active"
-    },
-    {
-      "id": 9,
-      "enterpised": 4,
-      "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": [
-        "Fresher",
-        "Junior",
-        "Middle"
-      ],
-      "description": "Develop and maintain software applications",
-      "address": "Việt Nam",
-      "gender": "Không yêu cầu",
-      "totalCandidate": 3,
-      "type": "Toàn thời gian ",
-      "rank": "Nhân viên",
-      "salaryFrom": 300,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "flagImage": "../src/assets/images/VN.svg",
-      "experion": "2 - 4 năm",
-      "profession": "Quản trị hệ thống",
-      "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-      "interest": "Được nghỉ thứ 7 và chủ nhật",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-11-20T12:00:00.000Z",
-      "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
     }
   ],
   "companies": [
     {
       "id": 1,
       "enterpiseId": 1,
-      "email": "",
-      "address": [],
-      "phone": "",
+      "email": "pphuonganh@gmail.com",
+      "address": [
+        "hai phong"
+      ],
+      "phone": "09876567899",
       "verifyCompany": "",
-      "taxCode": "",
-      "size": 1,
+      "taxCode": "123",
+      "size": "1200",
       "img": "",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
@@ -557,43 +492,6 @@
       "id": 5,
       "name": "Công ty Cổ phần Rikkeisoft",
       "status": "Approved"
-    }
-  ],
-  "job-saved": [
-    {
-      "idUser": 1,
-      "jobs": {
-        "id": 5,
-        "enterpised": 5,
-        "title": "  Business Analyst (Global Market)",
-        "positionEmployee": [
-          "Fresher",
-          "Junior",
-          "Middle",
-          "+1"
-        ],
-        "description": "Develop and maintain software applications",
-        "address": "Nhật Bản",
-        "gender": "Không yêu cầu",
-        "totalCandidate": 1,
-        "type": "Toàn thời gian ",
-        "rank": "Nhân viên",
-        "salaryFrom": 200,
-        "salaryTo": 600,
-        "companyUrl": "https://www.xyzcorp.com",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "experion": "2 - 4 năm",
-        "profession": "Quản trị hệ thống",
-        "workingTime": "Từ thứ 2 đến thứ 6",
-        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-        "interest": "Được nghỉ thứ 7 và chủ nhật",
-        "createAt": "2024-05-02T10:00:00Z",
-        "updateAt": "2024-11-15T13:15:00.000Z",
-        "expireAt": "2024-10-01T15:00:00Z",
-        "status": "active"
-      },
-      "id": 2
     }
   ],
   "job-saved": [],
@@ -661,26 +559,6 @@
       "time": "12:06",
       "location": "",
       "id": 6
-    },
-    {
-      "title": "",
-      "cv": "",
-      "date": "08/11/2024",
-      "meetingStartTime": "",
-      "meetingEndTime": "",
-      "location": "ha noi",
-      "time": "07:02",
-      "id": 7
-    },
-    {
-      "title": "",
-      "cv": "",
-      "date": "05/11/2024",
-      "meetingStartTime": "",
-      "meetingEndTime": "",
-      "location": "Ha Noi",
-      "time": "05:00",
-      "id": 8
     }
   ],
   "cv-languages": [
@@ -757,31 +635,5 @@
       "status": false
     }
   ],
-  "profile-cv": [
-    {
-      "id": 1,
-      "userId": 1731317223976,
-      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "status": "active",
-      "cvLanguageId": 1,
-      "isMainCV": true,
-      "createdAt": "23:26:28 12/11/2024",
-      "updateAt": "23:26:28 12/11/2024"
-    },
-    {
-      "id": 1,
-      "userId": 1731317223976,
-      "title": "[CV] Front-End Developer - Đỗ Phú Quý. PDF",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "pdfUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/images%2Fimages.jpg?alt=media&token=fac2eb1d-5801-4bfc-b561-251b08e6185b",
-      "status": "inactive",
-      "cvLanguageId": 1,
-      "isMainCV": false,
-      "createdAt": "23:26:28 12/11/2024",
-      "updateAt": "23:26:28 12/11/2024"
-    }
-  
-  ]
+  "profile-cv": []
 }

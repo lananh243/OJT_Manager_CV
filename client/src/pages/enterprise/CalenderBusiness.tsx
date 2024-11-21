@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { Form, Input, Modal, DatePicker, TimePicker, Select } from "antd";
+import type { PopconfirmProps } from 'antd';
+import { Button, message, Popconfirm } from 'antd';
 import dayjs from "dayjs";
 // Import img
 import LogoCompany from "../../assets/images/IMG.png";
@@ -49,7 +51,7 @@ export default function CalenderBusiness() {
     cv: "",
     date: "",
     meetingStartTime: "",
-    meetingEndTime:"",
+    meetingEndTime: "",
     location: "",
   });
 
@@ -78,7 +80,7 @@ export default function CalenderBusiness() {
         cv: "",
         date: "",
         meetingStartTime: "",
-        meetingEndTime:"",
+        meetingEndTime: "",
         location: "",
       });
       form.resetFields();
@@ -97,14 +99,13 @@ export default function CalenderBusiness() {
       cv: calendar.cv,
       date: calendar.date,
       meetingStartTime: calendar.meetingStartTime,
-      meetingEndTime:calendar.meetingEndTime,
+      meetingEndTime: calendar.meetingEndTime,
       location: calendar.location,
     });
     setIsModalOpen(true);
   };
 
-  const handleUpdate = async () => {
-    console.log(editCalendar);
+  const handleUpdate = async () => {console.log(editCalendar);
 
     if (editCalendar) {
       const bodyPayload = {
@@ -113,7 +114,7 @@ export default function CalenderBusiness() {
         cv: formData.cv,
         date: formData.date,
         meetingStartTime: formData.meetingStartTime,
-        meetingEndTime:formData.meetingEndTime,
+        meetingEndTime: formData.meetingEndTime,
         location: formData.location,
       };
 
@@ -126,8 +127,8 @@ export default function CalenderBusiness() {
           title: "",
           cv: "",
           date: "",
-          meetingStartTime:"",
-          meetingEndTime:"",
+          meetingStartTime: "",
+          meetingEndTime: "",
           location: "",
         });
         form.resetFields();
@@ -141,12 +142,26 @@ export default function CalenderBusiness() {
   // xoa
 
   const handleDelete = async (id: number) => {
-    const confirmDelete = confirm("Bạn có muốn xóa lich này không?");
-    if (confirmDelete) {
-      await dispatch(deleteCalendar(id));
-      await dispatch(getDataCalendar());
-    }
+    const confirmDelete = async () => {
+      try {
+        await dispatch(deleteCalendar(id));
+        await dispatch(getDataCalendar());
+        message.success("Lịch đã được xóa thành công!");
+      } catch (error) {
+        message.error("Xóa lịch thất bại!");
+        console.error(error);
+      }
+    };
+  
+    Modal.confirm({
+      title: "Xác nhận xóa lịch",
+      content: "Bạn có chắc chắn muốn xóa lịch này không?",
+      okText: "Xóa",
+      cancelText: "Hủy",
+      onOk: confirmDelete,
+    });
   };
+  
 
   // Ham phan trang
   const totalInterviews = calendarDetail.length;
@@ -170,6 +185,7 @@ export default function CalenderBusiness() {
   const handleSelectPage = (page: number) => {
     setCurrentPage(page);
   };
+  
 
   return (
     <>
@@ -201,109 +217,10 @@ export default function CalenderBusiness() {
               {calendarDetail &&
                 calendarDetail.length > 0 &&
                 currentInterviews.map((calendar: any, index: Number) => (
-                  // <div
-                  //   className="bg-white p-6 rounded-lg shadow-sm border border-gray-200"
-                  //   key={calendar.id}
-                  // >
-                  //   <div className="flex items-start gap-4 mb-4">
-                  //     <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                  //       <span>
-                  //         <img
-                  //           src={"../src/assets/images/IMG.png"}
-                  //           alt="icon"
-                  //         />
-                  //       </span>
-                  //     </div>
-                  //     <div>
-                  //       <h3 className="font-semibold">{calendar.title}</h3>
-                  //       <p className="text-gray-600 text-sm">
-                  //         {calendar.company}
-                  //       </p>
-                  //     </div>
-                  //   </div>
-
-                  //   <div className="space-y-3">
-                  //     <div className="flex gap-2">
-                  //       <span>
-                  //         <img src={Profile} alt="icon" />
-                  //       </span>
-                  //       <span className="text-black ">Tên ứng viên:</span>
-                  //       <span className="text-gray-600">Đỗ Phú Quý</span>
-                  //     </div>
-                  //     <div className="flex gap-2">
-                  //       <span>
-                  //         <img className="" src={Profile} alt="icon" />
-                  //       </span>
-                  //       <span className="text-black w-24">CV:</span>
-                  //       <a
-                  //         href="#"
-                  //         className="text-blue-600 truncate hover:underline"
-                  //       >
-                  //         {calendar.cv}
-                  //       </a>
-                  //     </div>
-
-                  //     <div className="flex gap-2">
-                  //       <span>
-                  //         <img
-                  //           className="pt-1 "
-                  //           src="../src/assets/icons/calendar-2.png"
-                  //           alt=""
-                  //         />
-                  //       </span>
-                  //       <span className="text-black w-24">Ngày:</span>
-                  //       <span className="text-gray-600">{calendar.date}</span>
-                  //     </div>
-                  //     <div className="flex gap-2">
-                  //       <span>
-                  //         <img
-                  //           className="pt-1 "
-                  //           src="../src/assets/icons/clock.png"
-                  //           alt=""
-                  //         />
-                  //       </span>
-                  //       <span className="text-black w-24">Thời gian:</span>
-                  //       <span className="text-gray-600">{calendar.time}</span>
-                  //     </div>
-                  //     <div className="flex gap-2">
-                  //       <span>
-                  //         <img
-                  //           className="pt-1 w-8"
-                  //           src="../src/assets/icons/location.png"
-                  //           alt=""
-                  //         />
-                  //       </span>
-                  //       <span className="text-black ">Địa điểm:</span>
-                  //       <a
-                  //         href="#"
-                  //         className="text-blue-600 truncate hover:underline"
-                  //       >
-                  //         {calendar.location}
-                  //       </a>
-                  //     </div>
-                  //   </div>
-
-                  //   <div className="flex gap-4 mt-6">
-                  //     <button
-                  //       className="flex-1 bg-red-700 text-white py-2 px-4 w-[162px] rounded hover:bg-red-800"
-                  //       onClick={() => handleIsUpdate(calendar)}
-                  //     >
-                  //       Chỉnh sửa
-                  //     </button>
-                  //     <button
-                  //       onClick={() => handleDelete(calendar.id)}
-                  //       className="flex-1 bg-gray-100 text-gray-700 py-2 px-4 rounded hover:bg-gray-200"
-                  //     >
-                  //       Xóa
-                  //     </button>
-                  //   </div>
-                  // </div>
-
                   <div
                     key={calendar.id}
                     className="bg-[#FFFFFF] w-[282px] rounded-lg p-5"
-                  >
-                    {/* Phan dau */}
+                  > {/* Phan dau */}
                     <div
                       className="flex items-start gap-3 h-[68px]"
                       style={{ borderBottom: "1px solid #DDDDDD" }}
@@ -363,7 +280,7 @@ export default function CalenderBusiness() {
                           {calendar.meetingLink}
                         </div>
                       </div>
-                      
+
                       {/* Date */}
                       <div className="flex items-center">
                         <div className="w-4 h-4">
@@ -373,8 +290,7 @@ export default function CalenderBusiness() {
                             className="w-full h-full object-cover"
                           />
                         </div>
-
-                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+            <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
                           Ngày:
                         </div>
                         <div className="text-[#3D3D3D] font-normal text-sm ml-3">
@@ -442,8 +358,7 @@ export default function CalenderBusiness() {
           <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[600px] ">
             <div className="flex items-center space-x-2">
               {[...Array(totalPages)].map((_, index) => (
-                <button
-                  className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
+                <button className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
                   onClick={() => handleSelectPage(index + 1)}
                 >
                   {index + 1}
@@ -494,7 +409,7 @@ export default function CalenderBusiness() {
               // ]}
             >
               {/* Ten cong ty */}
-             
+
               <div className="flex flex-col gap-[6px]">
                 <label>Ngày phỏng vấn</label>
                 <DatePicker
@@ -512,7 +427,7 @@ export default function CalenderBusiness() {
                 />
               </div>
             </Form.Item>
-{/*  */}
+            {/*  */}
             <Form.Item
               name="meetingStartTime"
               // rules={[{ required: true, message: "Vui lòng chọn thời gian!" }]}
@@ -521,16 +436,22 @@ export default function CalenderBusiness() {
                 <label>Thời gian bắt đầu</label>
                 <TimePicker
                   className="h-11"
-                  value={formData.meetingStartTime ? dayjs(formData.meetingStartTime, "HH:mm") : null}
+                  value={
+                    formData.meetingStartTime
+                      ? dayjs(formData.meetingStartTime, "HH:mm")
+                      : null
+                  }
                   format="HH:mm"
                   onChange={(meetingStartTime) =>
-                    handleChangeInput("time", meetingStartTime ? meetingStartTime.format("HH:mm") : "")
+                    handleChangeInput( "meetingStartTime",
+                      meetingStartTime ? meetingStartTime.format("HH:mm") : ""
+                    )
                   }
                 />
               </div>
             </Form.Item>
-{/*  */}
-<Form.Item
+            {/*  */}
+            <Form.Item
               name="meetingEndTime"
               // rules={[{ required: true, message: "Vui lòng chọn thời gian!" }]}
             >
@@ -538,10 +459,17 @@ export default function CalenderBusiness() {
                 <label>Thời gian kết thúc</label>
                 <TimePicker
                   className="h-11"
-                  value={formData.meetingEndTime ? dayjs(formData.meetingEndTime, "HH:mm") : null}
+                  value={
+                    formData.meetingEndTime
+                      ? dayjs(formData.meetingEndTime, "HH:mm")
+                      : null
+                  }
                   format="HH:mm"
                   onChange={(meetingEndTime) =>
-                    handleChangeInput("time", meetingEndTime ? meetingEndTime.format("HH:mm") : "")
+                    handleChangeInput(
+                      "meetingEndTime",
+                      meetingEndTime ? meetingEndTime.format("HH:mm") : ""
+                    )
                   }
                 />
               </div>
@@ -598,8 +526,7 @@ export default function CalenderBusiness() {
               </Form.Item>
             )}
           </div>
-
-          <div className="flex items-center justify-between w-full gap-4 mt-6">
+/-strong/-heart:>:o:-((:-h <div className="flex items-center justify-between w-full gap-4 mt-6">
             <button
               className="border h-11 bg-[#F4F4F4] rounded-lg w-[248px] font-semibold text-base"
               style={{ border: "1px solid #F4F4F4" }}

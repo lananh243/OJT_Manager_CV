@@ -1,6 +1,10 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { getAllCompanies } from "@/services/companies.service";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { NavLink, useParams } from "react-router-dom";
 export default function MenuEnterprise() {
+  const { id } = useParams();
+  
   return (
     <>
       <div className="w-[402px] border border-#F4F4F4-50 pt-[24px] px-[32px]">
@@ -15,38 +19,53 @@ export default function MenuEnterprise() {
           <br></br>
           <hr />
           <div className="border-none w-[338px] h-[392px] pt-[24px]">
-            <div className="flex gap-[12px]">
-              <Link to="/infor-business " className="flex gap-[12px] items-center ">
+            <div
+              id="menu-enterprise"
+              className="flex flex-col gap-2 border-none w-[338px]"
+            >
+              <NavLink
+                to={`/infor-business/${id}`}
+                className="flex gap-[12px] items-center p-3 rounded-md transition-all hover:bg-red-50"
+              >
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon1.png"
                   alt="Icon 1"
                 />
                 <h1 className="text-gray-900 font-semibold text-[16px]">
-                Thông tin doanh nghiệp
+                  Thông tin doanh nghiệp
                 </h1>
-              </Link>
+              </NavLink>
             </div>
             <br></br>
             <br />
-            <div className="flex gap-[12px]">
-              <Link to="/recruitmentNew" className="flex gap-[12px] items-center ">
+            <div
+              id="menu-enterprise"
+              className="flex flex-col gap-2 border-none w-[338px]"
+            >
+              <NavLink
+                to={`/recruitmentNew/${id}`}
+                className="flex gap-[12px] items-center p-3 rounded-md transition-all hover:bg-red-50"
+              >
                 <img
                   className="w-[20px] h-[20px]"
                   src="../src/assets/icons/icon2.png"
                   alt="Icon 1"
                 />
                 <h1 className="text-gray-900 font-semibold text-[16px]">
-                Tin tuyển dụng
+                  Tin tuyển dụng
                 </h1>
-              </Link>
+              </NavLink>
             </div>
             <br></br>
             <br />
-            <div className="flex gap-[12px]">
-              <Link
+            <div
+              id="menu-enterprise"
+              className="flex flex-col gap-2 border-none w-[338px]"
+            >
+              <NavLink
                 to="/calendarBusiness"
-                className="flex gap-[12px] items-center "
+                className="flex gap-[12px] items-center p-3 rounded-md transition-all hover:bg-red-50"
               >
                 <img
                   className="w-[20px] h-[20px]"
@@ -54,12 +73,10 @@ export default function MenuEnterprise() {
                   alt="Icon 1"
                 />
                 <h1 className="text-gray-900 font-semibold text-[16px]">
-                Lịch phỏng vấn
+                  Lịch phỏng vấn
                 </h1>
-              </Link>
+              </NavLink>
             </div>
-          
-            
           </div>
         </div>
       </div>

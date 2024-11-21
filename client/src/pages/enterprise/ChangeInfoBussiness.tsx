@@ -67,7 +67,7 @@ export default function ChangeInfoBussiness() {
   };
 
   const handlePersonalInfoClick = () => {
-    navigate("/changeinfo");
+    navigate("/changeInfo-Business");
   };
 
   return (

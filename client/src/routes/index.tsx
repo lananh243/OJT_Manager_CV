@@ -15,7 +15,6 @@ import Home from "../pages/user/Home";
 import User from "../pages/admin/User";
 import HomepageBusiness from "../pages/enterprise/HomepageBusiness";
 import CalenderBusiness from "../pages/enterprise/CalenderBusiness";
-import RecruitmentNews from "../pages/enterprise/RecruitmentNews";
 import CompanyManager from "../pages/admin/CompanyManager";
 import CandidateDetail from "../pages/user/CandidateDetail";
 import InfoBusiness from "../pages/enterprise/InfoBusiness";
@@ -27,6 +26,11 @@ import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandida
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import CVManager from "../pages/admin/CvManager";
 import ClientLayout from "@/layouts/ClientLayout";
+import ChangeInfoBussiness from "@/pages/enterprise/ChangeInfoBussiness";
+import RecruitmentNews from "@/pages/enterprise/RecruitmentNews";
+import EditRecruitment from "@/pages/enterprise/EditRecruitment";
+import EditInfoBusiness from "@/pages/enterprise/EditInfoBusiness";
+import IntroduceProfile from "@/pages/enterprise/IntroduceProfile";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
@@ -43,7 +47,7 @@ export const routes = createBrowserRouter([
   },
   { path: "/list-job", element: <JobList /> },
   { path: "/changeinfo", element: <ChangeInfoCandidate /> },
-  { path: "/infor-business", element: <InfoBusiness /> },
+  { path: "/infor-business/:id", element: <InfoBusiness /> },
   { path: "/apply-job", element: <ApplyJobs /> },
   { path: "/job-detail/:id", element: <JobDetail /> },
   { path: "/aboutUs", element: <AboutUs /> },
@@ -69,8 +73,17 @@ export const routes = createBrowserRouter([
   { path: "/admin", element: <AdminHome /> },
   { path: "/admin/user", element: <User /> },
   { path: "/homepageBusiness", element: <HomepageBusiness /> },
+  { path: "/changeInfo-Business", element: <ChangeInfoBussiness /> },
+  { path: "/editinfo-business/:id", element: <EditInfoBusiness /> },
+  { path: "/introduceProfile/:id", element: <IntroduceProfile /> },
+
+
   { path: "/calendarBusiness", element: <CalenderBusiness /> },
-  { path: "/recruitmentNew", element: <RecruitmentNews /> },
+  { path: "/recruitmentNew/:id", element: <RecruitmentNews /> },
+  { path: "/edit-editRecruitment/:id", element: <EditRecruitment /> },
+
+
+  
   {
     path: "/admin/company-manager",
     element: <CompanyManager />,
