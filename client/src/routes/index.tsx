@@ -102,6 +102,8 @@ export const routes = createBrowserRouter([
   { path: "/admin/cv-manager", element: <CVManager /> },
   { path: "/admin/cvLanguage", element: <CvLanguage /> },
   { path: "/admin/certificates", element: <Certificate /> },
+  { path: "/admin/jobs", element: <Jobs /> },
+
 
   {
     path: "/changePassBusiness",

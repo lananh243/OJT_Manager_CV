@@ -169,15 +169,25 @@
   "certificates": [
     {
       "type": "Tiếng Nhật",
-      "grade": "N2",
+      "value": "N2",
       "receivedDate": "2024-10-28",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
       "id": 1
     },
     {
-      "type": "Kĩ sư CNTT",
-      "grade": "Junior",
+      "type": "Tiếng Anh",
+      "value": "Toeic",
       "receivedDate": "2024-10-28",
-      "id": 2
+      "level": [
+        {
+          "number": "10-50"
+        }
+      ],
+      "id": 1
     },
     {
       "type": "Thạc sĩ Khoa học máy tính",
@@ -231,7 +241,7 @@
       "totalCandidate": 2,
       "type": "Toàn thời gian ",
       "rank": "Nhân viên",
-      "salaryFrom": 400,
+      "salaryFrom": 200,
       "salaryTo": 600,
       "companyUrl": "https://www.xyzcorp.com",
       "thumbnail": "../src/assets/images/Group1-IMG.jpg",
@@ -334,7 +344,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-16T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "inactive"
     },
     {
       "id": 4,
@@ -424,7 +434,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T13:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "pending"
     },
     {
       "id": 6,
@@ -559,7 +569,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "pending"
     },
     {
       "id": 9,
