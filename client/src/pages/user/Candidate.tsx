@@ -339,8 +339,11 @@ export default function Candidate() {
                     {user.firstName} {user.lastName}
                   </p>
                   <p className="text-[#676767] text-base font-normal">
-                    {new Date().getFullYear() -
-                      parseInt(user.dateOfBirth.split("/")[2], 10)}{" "}
+                    {user.dateOfBirth
+                      ? new Date().getFullYear() -
+                        parseInt(user.dateOfBirth.split("/")[2], 10)
+                      : "N/A"}
+                    {}
                     tuổi
                   </p>
                 </div>

@@ -234,12 +234,13 @@ export default function Certificate() {
               onChange={handleLevelFilterChange}
             >
               <option value="">Tất cả cấp độ</option>
-              {Array.from(new Set(certificates.flatMap(certificate => certificate.level.map(level => level.number))))
+              {Array.from(new Set(certificates.flatMap(certificate => Array.isArray(certificate.level) ? certificate.level.map(level => level.number) : [])))
                 .map(levelNumber => (
                   <option key={levelNumber} value={levelNumber}>
                     {levelNumber}
                   </option>
                 ))}
+
             </select>
             <button
               className="bg-red-600 text-white font-semibold p-[7px] rounded h-[40px]"

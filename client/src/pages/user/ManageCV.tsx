@@ -1,11 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
 import { useEffect, useState } from "react";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { storage } from "../../config/firebase";
 import { useDispatch, useSelector } from "react-redux";
 import { addNewCv, getAllCandidateCv } from "../../services/cv.service";
+import MenuCandidate from "@/components/MenuCandidate";
 
 export default function ManageCV() {
   const dispatch = useDispatch();
@@ -13,8 +12,6 @@ export default function ManageCV() {
   const profileCandidateCv = useSelector(
     (state: any) => state.profileCv.profileCvs
   );
-
-  const navigate = useNavigate();
   const [fileName, setFileName] = useState("");
 
   useEffect(() => {
@@ -39,7 +36,7 @@ export default function ManageCV() {
           createdAt: `${new Date().toLocaleDateString(
             "vi-VN"
           )} ${new Date().toLocaleTimeString("vi-VN")}`,
-          cvLanguageId: 2,
+          cvLanguage: "",
           status: "pending",
           updateAt: `${new Date().toLocaleDateString(
             "vi-VN"
@@ -53,72 +50,17 @@ export default function ManageCV() {
       }
     }
   };
-
-  const handleManageCVClick = () => {
-    navigate("/manage-cv");
-  };
-
-  const handlePersonalInfoClick = () => {
-    navigate("/changeinfo");
-  };
-
-  const handleManageCertificateCandid = () => {
-    navigate("/manageCandidate-certificate");
-  };
   return (
     <>
       <div className="flex">
-        <div className="w-full lg:w-[402px] border-b lg:border-r bg-[#FFFFFF] p-4 lg:p-8">
-          <div className="flex items-center gap-4 mb-8">
-            <img src="../src/assets/images/Dropdown.png" alt="Profile" />
-            <div>
-              <h1 className="font-bold text-lg">
-                {userData.firstName} {userData.lastName}
-              </h1>
-              <p className="text-gray-500">{userData.email}</p>
-            </div>
-          </div>
-          <hr />
-          <div className="flex flex-col gap-6 mt-7">
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon1.png" alt="Info" />
-              <h1
-                className="text-gray-900 font-semibold cursor-pointer"
-                onClick={handlePersonalInfoClick}
-              >
-                Thông tin cá nhân
-              </h1>
-            </div>
-            <div
-              className="flex items-center gap-3 cursor-pointer"
-              onClick={handleManageCVClick}
-            >
-              <img src="../src/assets/icons/note-2.png" alt="CV" />
-              <h1 className="text-gray-900 font-semibold">Quản lý CV</h1>
-            </div>
-            <div
-              onClick={handleManageCertificateCandid}
-              className="flex items-center gap-3"
-            >
-              <img src="../src/assets/icons/award.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Quản lý chứng chỉ</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon3.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Lịch phỏng vấn</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon4.png" alt="Password" />
-              <h1 className="text-gray-900 font-semibold">Đổi mật khẩu</h1>
-            </div>
-          </div>
-        </div>
-
+        <MenuCandidate />
         {/* Div hiển thị CVs */}
-        <div className="bg-gray-100 flex flex-col w-full h-auto">
+        <div className="bg-gray-100 flex flex-col w-full h-screen">
           <div className="flex pt-[32px] px-[24px]">
             <div>
-              <h1 className="font-bold">CV đã tải lên</h1>
+              <h1 className="font-bold text-lg text-[#2D2C2C]">
+                CV đã tải lên
+              </h1>
               <p className="text-gray-500 pt-2">
                 Hãy xem và cập nhật CV mới nhất của bạn.
               </p>

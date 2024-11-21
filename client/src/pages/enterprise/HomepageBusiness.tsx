@@ -64,7 +64,6 @@ export default function HomepageBusiness() {
 
   return (
     <>
-      <Header />
       <div className="flex">
         <MenuBusiness />
 
@@ -178,7 +177,6 @@ export default function HomepageBusiness() {
           </div>
         </div>
       )}
-      <Footer />
     </>
   );
 }

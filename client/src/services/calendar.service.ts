@@ -1,6 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import apiInstance from "../api/instance";
-import axios from "axios";
 
 export const getDataCalendar: any = createAsyncThunk(
   "interview-booking/getDataCalendar",

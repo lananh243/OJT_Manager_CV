@@ -65,7 +65,6 @@ export default function RecruitmentNews() {
 
   return (
     <>
-      <Header />
       <div className="flex">
         <MenuEnterprise />
         <div className="bg-gray-100 w-full">
@@ -363,8 +362,6 @@ export default function RecruitmentNews() {
         </div>
         {/* modal */}
       </div>
-
-      <Footer />
     </>
   );
 }
