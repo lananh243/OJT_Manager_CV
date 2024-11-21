@@ -1,5 +1,4 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 export default function MenuBusiness() {
   return (
     <>
@@ -12,56 +11,51 @@ export default function MenuBusiness() {
               <p className="text-gray-400">phuquy1232@gmail.com</p>
             </div>
           </div>
-          <br></br>
-          <hr />
-          <div className="border-none w-[338px] h-[392px] pt-[24px]">
-            <div className="flex gap-[12px]">
-              <Link to="/changeInfo-Business" className="flex gap-[12px] items-center ">
-                <img
-                  className="w-[20px] h-[20px]"
-                  src="../src/assets/icons/icon1.png"
-                  alt="Icon 1"
-                />
-                <h1 className="text-gray-900 font-semibold text-[16px]">
-                  Thông tin cá nhân
-                </h1>
-              </Link>
-            </div>
-            <br></br>
-            <br />
-            <div className="flex gap-[12px]">
-              <Link
-                to="/homepageBusiness"
-                className="flex gap-[12px] items-center "
-              >
-                <img
-                  className="w-[20px] h-[20px]"
-                  src="../src/assets/icons/icon2.png"
-                  alt="Icon 1"
-                />
-                <h1 className="text-gray-900 font-semibold text-[16px]">
-                  Quản lý doanh nghiệp
-                </h1>
-              </Link>
-            </div>
-            <br />
-            <br />
+          <div className="border-b my-4" />
+          <div
+            id="menu-business"
+            className="border-none w-[338px] flex flex-col gap-2"
+          >
+            <NavLink
+              to="/introduceProfile/:id"
+              className="flex gap-[12px] items-center p-3 rounded-md transition-all hover:bg-red-50"
+            >
+              <img
+                className="w-[20px] h-[20px]"
+                src="../src/assets/icons/icon1.png"
+                alt="Icon 1"
+              />
+              <h1 className="text-gray-900 font-semibold text-[16px]">
+                Thông tin cá nhân
+              </h1>
+            </NavLink>
+            <NavLink
+              to="/homepageBusiness"
+              className="flex gap-[12px] items-center px-3 py-2 rounded-md"
+            >
+              <img
+                className="w-[20px] h-[20px]"
+                src="../src/assets/icons/icon2.png"
+                alt="Icon 1"
+              />
+              <h1 className="text-gray-900 font-semibold text-[16px]">
+                Quản lý doanh nghiệp
+              </h1>
+            </NavLink>
 
-            <div className="flex gap-[12px]">
-              <Link
-                to="/changepassbusiness"
-                className="flex gap-[12px] items-center "
-              >
-                <img
-                  className="w-[20px] h-[20px]"
-                  src="../src/assets/icons/icon5.png"
-                  alt="Icon 1"
-                />
-                <h1 className="text-gray-900 font-semibold text-[16px]">
-                  Đổi mật khẩu
-                </h1>
-              </Link>
-            </div>
+            <NavLink
+              to="/changepassbusiness"
+              className="flex gap-[12px] items-center px-3 py-2 rounded-md"
+            >
+              <img
+                className="w-[20px] h-[20px]"
+                src="../src/assets/icons/icon5.png"
+                alt="Icon 1"
+              />
+              <h1 className="text-gray-900 font-semibold text-[16px]">
+                Đổi mật khẩu
+              </h1>
+            </NavLink>
           </div>
         </div>
       </div>
