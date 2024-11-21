@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { Upload, message } from "antd";
 import { User } from "../../interface/user/user";
+import MenuCandidate from "@/components/MenuCandidate";
 
 export default function ChangeInfoCandidate() {
   const [user, setUser] = useState<User | null>(null);
@@ -65,67 +66,12 @@ export default function ChangeInfoCandidate() {
       setIsLoading(false);
     }
   };
-
-  const handleManageCVClick = () => {
-    navigate("/manage-cv");
-  };
-
-  const handlePersonalInfoClick = () => {
-    navigate("/changeinfo");
-  };
-
-  const handleManageCertificateCandidate = () => {
-    navigate("/manageCandidate-certificate");
-  };
   return (
     <>
       <div className="flex flex-col lg:flex-row">
-        {/* Sidebar */}
-        <div className="w-full lg:w-[320px] h-full border-b lg:border-r border-gray-200 p-4 lg:p-8">
-          <div className="flex items-center gap-4 mb-8">
-            <img src="../src/assets/images/Dropdown.png" alt="Profile" />
-            <div>
-              <h1 className="font-bold text-lg">{user?.userName}</h1>
-              <p className="text-gray-500">{user?.email}</p>
-            </div>
-          </div>
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon1.png" alt="Info" />
-              <h1
-                className="text-gray-900 font-semibold cursor-pointer"
-                onClick={handlePersonalInfoClick}
-              >
-                Thông tin cá nhân
-              </h1>
-            </div>
-            <div
-              className="flex items-center gap-3 cursor-pointer"
-              onClick={handleManageCVClick}
-            >
-              <img src="../src/assets/icons/note-2.png" alt="CV" />
-              <h1 className="text-gray-900 font-semibold">Quản lý CV</h1>
-            </div>
-            <div
-              onClick={handleManageCertificateCandidate}
-              className="flex items-center gap-3"
-            >
-              <img src="../src/assets/icons/award.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Quản lý chứng chỉ</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon3.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Lịch phỏng vấn</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon4.png" alt="Password" />
-              <h1 className="text-gray-900 font-semibold">Đổi mật khẩu</h1>
-            </div>
-          </div>
-        </div>
-
+        <MenuCandidate />
         {/* Form Section */}
-        <div className="flex-1 bg-gray-50 p-4 lg:p-8">
+        <div className="flex-1 bg-gray-50 p-4 lg:p-8 h-screen">
           <h1 className="text-xl font-bold mb-6">Cập nhật thông tin cá nhân</h1>
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-16">
             {/* Avatar Section */}

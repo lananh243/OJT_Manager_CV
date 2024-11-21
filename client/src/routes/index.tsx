@@ -22,11 +22,13 @@ import InfoBusiness from "../pages/enterprise/InfoBusiness";
 import Certificate from "../pages/admin/Certificate";
 import CvLanguage from "../pages/admin/CvLanguage";
 import ChangePassBusiness from "../pages/enterprise/ChangePassBusiness";
-import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandidate";
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import ClientLayout from "@/layouts/ClientLayout";
-import CVManager from "@/pages/admin/CVmanager";
 import BusinessLayout from "@/layouts/BusinessLayout";
+import NotFound from "@/pages/403_page/NotFound";
+import ManagerCertificateCandidate from "@/pages/user/CertificateCandidate";
+import CVManager from "@/pages/admin/CvManager";
+import InterviewCandidate from "@/pages/user/InterviewCandidate";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
@@ -55,7 +57,10 @@ export const routes = createBrowserRouter([
     path: "/manageCandidate-certificate",
     element: <ManagerCertificateCandidate />,
   },
-
+  {
+    path: "/manageCandidate-interview/:id",
+    element: <InterviewCandidate />,
+  },
   {
     path: "/private",
     element: <ClientLayout />,
@@ -101,5 +106,9 @@ export const routes = createBrowserRouter([
   {
     path: "/changePassBusiness",
     element: <ChangePassBusiness />,
+  },
+  {
+    path: "/403",
+    element: <NotFound />,
   },
 ]);
