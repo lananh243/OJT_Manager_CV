@@ -5,13 +5,19 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { useParams } from "react-router-dom";
 import { deleteJobSaved, getJobSavedById } from "@/services/jobSaved.service";
+import { message, Modal } from "antd";
+import { addToApply } from "@/services/interviewBooking.service";
 
 export default function JobSaved() {
   const [sortCreationDate, setSortCreationDate] = useState("");
   const { id } = useParams();
   const dispatch = useDispatch();
+
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const listJobSaveById = useSelector((state: any) => state.jobSaved.jobSaved);
-  console.log(listJobSaveById);
+  const interviewBookingJob = useSelector(
+    (state: any) => state.interviewBooking.interviewBooking
+  );
 
   useEffect(() => {
     if (id) {
@@ -20,10 +26,56 @@ export default function JobSaved() {
   }, [dispatch, id]);
 
   // Xóa job đã lưu
-  const deletejobSave = (id: number) => {
-    const confirm = window.confirm("Bạn có muốn xóa không?");
-    if (confirm) {
-      dispatch(deleteJobSaved(id)); // Dispatch action với id cần xóa
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null); // Lưu ID công việc được chọn
+
+  const showModal = (id: number) => {
+    setSelectedId(id); // Lưu ID công việc vào state
+    setIsModalOpen(true); // Mở modal
+  };
+
+  const handleOk = () => {
+    if (selectedId !== null) {
+      dispatch(deleteJobSaved(selectedId)); // Gửi action xóa công việc
+    }
+    setIsModalOpen(false); // Đóng modal sau khi xóa
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false); // Đóng modal khi nhấn "Hủy"
+    setSelectedId(null); // Xóa ID công việc đã chọn
+  };
+
+  // Ứng tuyển
+  const handleAddJobToApply = async (booking: any) => {
+    const exisJobAndBooking = interviewBookingJob.find(
+      (item: any) => item.job.id === booking.id
+    );
+    console.log(exisJobAndBooking);
+    if (!exisJobAndBooking) {
+      const newInterviewBooking = {
+        idUser: userData.id,
+        job: { ...booking },
+        status: "pending",
+        createAt: "",
+        note: "",
+        type: "",
+        meetingLink: "",
+        meetingStartTime: "",
+        meetingEndTime: "",
+        doneAt: "",
+        cancelAt: "",
+        cancelReson: "",
+        awaitUntilInterviewDatAt: "",
+      };
+      try {
+        await dispatch(addToApply(newInterviewBooking));
+        message.success("Ứng tuyển công việc thành công !!");
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      message.warning("Công việc đã tồn tại trong mục ứng tuyển !!");
     }
   };
 
@@ -32,7 +84,7 @@ export default function JobSaved() {
       <Header />
       <hr />
       <div className="flex justify-center gap-6 main-content flex-grow">
-        <div className="w-[847px] h-[160px] mt-[40px]">
+        <div className="w-[847px] mt-[40px]">
           <div className="flex justify-between items-center">
             <div>
               <h1 className="font-bold text-xl text-[#000000]">
@@ -186,11 +238,14 @@ export default function JobSaved() {
                       </span>
                       <div className="flex justify-between items-center">
                         <div className="flex mt-14 gap-[12px] ml-3">
-                          <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
+                          <button
+                            onClick={() => handleAddJobToApply(item)}
+                            className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md"
+                          >
                             Ứng tuyển
                           </button>
                           <button
-                            onClick={() => deletejobSave(item.id)}
+                            onClick={() => showModal(item.id)}
                             className="w-[95px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
                           >
                             <svg
@@ -244,16 +299,22 @@ export default function JobSaved() {
                       </div>
 
                       {/* Modal xóa công việc khỏi phần lưu */}
-                      {/* <Modal
+                      <Modal
                         title="Bỏ lưu"
                         open={isModalOpen}
                         onOk={handleOk}
                         onCancel={handleCancel}
                         okText="Đồng ý"
                         cancelText="Hủy"
+                        maskStyle={{
+                          backgroundColor: "rgba(0, 0, 0, 0.3)",
+                        }}
                       >
-                        <p>Bạn có chắc chắn muốn xóa không ??</p>
-                      </Modal> */}
+                        <p>
+                          Bạn có chắc chắn muốn xóa công việc khỏi phần lưu
+                          không?
+                        </p>
+                      </Modal>
                     </div>
                   </div>
                 </div>

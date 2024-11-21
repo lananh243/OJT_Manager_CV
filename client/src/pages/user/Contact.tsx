@@ -1,4 +1,3 @@
-import React from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
@@ -84,8 +83,10 @@ export default function Contact() {
                   />
                   <div className="flex-col">
                     <b>Trụ sở:</b> Tòa nhà Đàm Bảo An Toàn Hàng Hải phía Nam Số
-                    42 đường Tự Cường, <p>phường 4, Quận Tân Bình, thành phố Hồ Chí Minh, Việt
-                    Nam</p> 
+                    42 đường Tự Cường,{" "}
+                    <p>
+                      phường 4, Quận Tân Bình, thành phố Hồ Chí Minh, Việt Nam
+                    </p>
                   </div>
                 </p>
                 <p className="text-sm mb-2 flex items-center">

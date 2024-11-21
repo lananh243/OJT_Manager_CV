@@ -17,7 +17,6 @@ export default function ClientLayout() {
     <>
       <Header />
       {userLogin?.role !== "candidate" ? navigate("/login") : <Outlet />}
-
       <Footer />
     </>
   );

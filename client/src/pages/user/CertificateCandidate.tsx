@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
-import Header from "../../components/Header";
-import { useNavigate } from "react-router-dom";
-import Footer from "../../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addCertificateToCandidate,
   getAllCandidateCertificate,
 } from "../../services/certificate.service";
 import { Select } from "antd";
+import MenuCandidate from "@/components/MenuCandidate";
 
 export default function ManagerCertificateCandidate() {
-  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [type, setType] = useState("");
   const [grade, setGrade] = useState("");
@@ -77,81 +74,31 @@ export default function ManagerCertificateCandidate() {
     setError("");
     closeModal();
   };
-
-  const navigate = useNavigate();
-  const handleManageCVClick = () => navigate("/manage-cv");
-  const handlePersonalInfoClick = () => navigate("/changeinfo");
-  const handleManageCertificateCandid = () =>
-    navigate("/manageCandidate-certificate");
-
   return (
     <div>
-      <Header />
       <div className="flex">
-        <div className="w-full lg:w-[402px] border-b lg:border-r bg-[#FFFFFF] p-4 lg:p-8">
-          <div className="flex items-center gap-4 mb-8">
-            <img src="../src/assets/images/Dropdown.png" alt="Profile" />
+        <MenuCandidate />
+        <div className="bg-gray-100 flex flex-col w-full h-screen">
+          <div className="w-[999px] flex pt-[32px] justify-between px-[24px] ">
             <div>
-              <h1 className="font-bold text-lg">
-                {userData.firstName} {userData.lastName}
+              <h1 className="font-bold text-lg text-[#2D2C2C]">
+                Danh sách chứng chỉ
               </h1>
-              <p className="text-gray-500">{userData.email}</p>
-            </div>
-          </div>
-          <hr />
-          <div className="flex flex-col gap-6 mt-7">
-            <div
-              className="flex items-center gap-3"
-              onClick={handlePersonalInfoClick}
-            >
-              <img src="../src/assets/icons/icon1.png" alt="Info" />
-              <h1 className="text-gray-900 font-semibold cursor-pointer">
-                Thông tin cá nhân
-              </h1>
-            </div>
-            <div
-              className="flex items-center gap-3 cursor-pointer"
-              onClick={handleManageCVClick}
-            >
-              <img src="../src/assets/icons/note-2.png" alt="CV" />
-              <h1 className="text-gray-900 font-semibold">Quản lý CV</h1>
-            </div>
-            <div
-              onClick={handleManageCertificateCandid}
-              className="flex items-center gap-3"
-            >
-              <img src="../src/assets/icons/award.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Quản lý chứng chỉ</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon3.png" alt="Schedule" />
-              <h1 className="text-gray-900 font-semibold">Lịch phỏng vấn</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <img src="../src/assets/icons/icon4.png" alt="Password" />
-              <h1 className="text-gray-900 font-semibold">Đổi mật khẩu</h1>
-            </div>
-          </div>
-        </div>
-        <div className="bg-gray-100 flex flex-col w-full h-auto">
-          <div className="flex pt-[32px] px-[24px]">
-            <div>
-              <h1 className="font-bold">Danh sách chứng chỉ</h1>
               <p className="text-gray-500 pt-2">
                 Hãy xem và cập nhật chứng chỉ của bạn
               </p>
             </div>
-            <label
+            <div
               onClick={openModal}
-              className="ml-auto mr-24 flex items-center gap-2 bg-red-100 w-[186px] h-12 px-4 rounded-lg cursor-pointer"
+              className=" flex items-center gap-2 bg-red-100 w-[186px] h-12 justify-center rounded-lg cursor-pointer"
             >
               <img src="../src/assets/icons/add-circle.svg" alt="" />
               <p className="text-[#AB1F24] text-base font-bold">
                 Thêm chứng chỉ
               </p>
-            </label>
+            </div>
           </div>
-          <div className="mt-6 ml-6 w-[1020px]">
+          <div className="mt-6 ml-6 w-[950px]">
             <table className="w-full">
               <thead className="text-[#AB1F24] text-sm bg-[#FFF6F7]">
                 <tr>
@@ -241,10 +188,6 @@ export default function ManagerCertificateCandidate() {
           </div>
         </div>
       )}
-      <br />
-      <div className="mt-28">
-        <Footer />
-      </div>
     </div>
   );
 }
