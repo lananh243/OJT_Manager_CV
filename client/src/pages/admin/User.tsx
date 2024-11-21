@@ -193,19 +193,19 @@ export default function User() {
                   | Email
                 </td>
                 <td className="px-4 py-3 text-left font-semibold text-[#AB1F24] ">
-                  | Gender
+                  | Giới tính
                 </td>
                 <td className="px-4 py-3 text-left font-semibold text-[#AB1F24] ">
-                  | Phone
+                  | Điện thoại
                 </td>
                 <td className="px-4 py-3 text-left font-semibold text-[#AB1F24] ">
-                  | Address
+                  | Địa chỉ
                 </td>
                 <td className="px-4 py-3 text-left font-semibold text-[#AB1F24] ">
-                  | CreateAt
+                  | Ngày tạo
                 </td>
                 <td className="px-4 py-3 text-left font-semibold text-[#AB1F24] ">
-                  | Action
+                  | Hành động
                 </td>
               </tr>
             </thead>

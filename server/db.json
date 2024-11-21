@@ -99,27 +99,18 @@
       "email": "trang@gmail.com",
       "password": "44444",
       "status": "active",
-      "firstName": "",
-      "lastName": "",
+      "firstName": "Hồ",
+      "lastName": "Huy Anh",
       "userName": "",
-      "gender": "",
-      "createAt": "2024-11-16T17:22:14.317Z",
-      "updateAt": "2024-11-16T17:22:14.317Z",
-      "avatar": "../src/assets/images/default-avatar.png",
-      "address": "",
-      "phone": "",
-      "role": "user",
+      "gender": "male",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
       "avatar": "../src/assets/images/candidate-1-C3ohOFJI.png",
-      "status": "active",
-      "firstName": "Hồ",
-      "lastName": "Huy Anh",
       "address": "Tây Hồ, Hà Nội",
       "phone": "0654345612",
+      "role": "user",
       "deleteAt": "",
       "dateOfBirth": "22/01/2003",
-      "gender": "male",
       "skill": "Tester",
       "level": "Middle",
       "experience": "3 - 5 năm",
@@ -224,27 +215,58 @@
   "certificates": [
     {
       "type": "Tiếng Nhật",
-      "grade": "N2",
+      "value": "N2",
       "receivedDate": "2024-10-28",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
       "id": 1
     },
     {
-      "type": "Kĩ sư CNTT",
-      "grade": "Junior",
+      "type": "Tiếng Anh",
+      "value": "Toeic",
       "receivedDate": "2024-10-28",
-      "id": 2
+      "level": [
+        {
+          "number": "10-50"
+        }
+      ],
+      "id": 1
     },
     {
-      "type": "Thạc sĩ Khoa học máy tính",
-      "grade": "GPA 3.8",
-      "receivedDate": "2024-11-06",
-      "id": 3
+      "type": "Tiếng Anh",
+      "value": "IELS",
+      "receivedDate": "2024-10-28",
+      "level": [
+        {
+          "number": "80-120"
+        }
+      ],
+      "id": 1
     },
     {
-      "type": "Thạc sĩ Khoa học máy tính",
-      "grade": "GPA 3.8",
-      "receivedDate": "2024-11-05",
-      "id": 4
+      "type": "Tiếng Trung",
+      "value": "N2",
+      "receivedDate": "2024-10-28",
+      "level": [
+        {
+          "number": "19-20"
+        }
+      ],
+      "id": 1
+    },
+    {
+      "type": "Tiếng Hàn",
+      "value": "N1",
+      "receivedDate": "2024-10-28",
+      "level": [
+        {
+          "number": "10-20"
+        }
+      ],
+      "id": 1
     }
   ],
   "user-certificates": [
@@ -275,7 +297,7 @@
       "totalCandidate": 2,
       "type": "Toàn thời gian ",
       "rank": "Nhân viên",
-      "salaryFrom": 400,
+      "salaryFrom": 200,
       "salaryTo": 600,
       "companyUrl": "https://www.xyzcorp.com",
       "thumbnail": "../src/assets/images/Group1-IMG.jpg",
@@ -345,7 +367,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-16T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "inactive"
     },
     {
       "id": 4,
@@ -404,7 +426,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T13:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "pending"
     },
     {
       "id": 6,
@@ -491,7 +513,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "pending"
     },
     {
       "id": 9,
@@ -557,43 +579,6 @@
       "id": 5,
       "name": "Công ty Cổ phần Rikkeisoft",
       "status": "Approved"
-    }
-  ],
-  "job-saved": [
-    {
-      "idUser": 1,
-      "jobs": {
-        "id": 5,
-        "enterpised": 5,
-        "title": "  Business Analyst (Global Market)",
-        "positionEmployee": [
-          "Fresher",
-          "Junior",
-          "Middle",
-          "+1"
-        ],
-        "description": "Develop and maintain software applications",
-        "address": "Nhật Bản",
-        "gender": "Không yêu cầu",
-        "totalCandidate": 1,
-        "type": "Toàn thời gian ",
-        "rank": "Nhân viên",
-        "salaryFrom": 200,
-        "salaryTo": 600,
-        "companyUrl": "https://www.xyzcorp.com",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "experion": "2 - 4 năm",
-        "profession": "Quản trị hệ thống",
-        "workingTime": "Từ thứ 2 đến thứ 6",
-        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-        "interest": "Được nghỉ thứ 7 và chủ nhật",
-        "createAt": "2024-05-02T10:00:00Z",
-        "updateAt": "2024-11-15T13:15:00.000Z",
-        "expireAt": "2024-10-01T15:00:00Z",
-        "status": "active"
-      },
-      "id": 2
     }
   ],
   "job-saved": [],
@@ -782,6 +767,5 @@
       "createdAt": "23:26:28 12/11/2024",
       "updateAt": "23:26:28 12/11/2024"
     }
-  
   ]
 }

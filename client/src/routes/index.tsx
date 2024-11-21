@@ -27,6 +27,7 @@ import ManagerCertificateCandidate from "../pages/user/ManagerCertificateCandida
 import ChangeInfoCandidate from "../pages/user/ChangeInfoCandidate";
 import CVManager from "../pages/admin/CvManager";
 import ClientLayout from "@/layouts/ClientLayout";
+import Jobs from "@/pages/admin/Jobs";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
@@ -78,6 +79,8 @@ export const routes = createBrowserRouter([
   { path: "/admin/cv-manager", element: <CVManager /> },
   { path: "/admin/cvLanguage", element: <CvLanguage /> },
   { path: "/admin/certificates", element: <Certificate /> },
+  { path: "/admin/jobs", element: <Jobs /> },
+
 
   {
     path: "/changePassBusiness",
