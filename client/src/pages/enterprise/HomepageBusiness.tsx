@@ -121,7 +121,7 @@ export default function HomepageBusiness() {
                       </span>
                     </td>
                     <td className="px-4 py-2">
-                      <Link to="/recruitmentNew">
+                      <Link to={`/recruitmentNew/${item.id}`} >
                         {" "}
                         {/* Update to correct route */}
                         <div className="flex items-center gap-[8px] text-black">

@@ -153,9 +153,20 @@ export default function Header() {
                 </div>
                 <hr className="border-t border-gray-300" />
                 <div className="py-2">
-                  <p className="px-4 py-2 text-left font-medium cursor-pointer hover:bg-gray-100">
-                    Thông tin cá nhân
-                  </p>
+                  <div className="px-4 py-2 text-left font-medium cursor-pointer hover:bg-gray-100">
+                    <Link
+                      to={`${
+                        userData.role === "candidate"
+                          ? "/user"
+                          : userData.role === "enterprise"
+                          ? "/enterprice"
+                          : "/403"
+                      }`}
+                    >
+                      Thông tin cá nhân
+                    </Link>
+                  </div>
+
                   <p className="px-4 py-2 text-left font-medium cursor-pointer hover:bg-gray-100">
                     Cài đặt
                   </p>

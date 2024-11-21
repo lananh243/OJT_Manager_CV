@@ -15,3 +15,11 @@ export const addDataCompanies:any = createAsyncThunk(
       return response.data;
     }
   );
+// api cap nhat 
+export const updateCompany :any =createAsyncThunk(
+  "companies/updateCompany",
+  async(data:any)=>{
+      const response= await apiInstance.put(`companies/${data.id}`,data);
+      return response.data
+  }
+)

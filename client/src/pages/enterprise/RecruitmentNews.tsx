@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
+import { Button, message, Modal, Popconfirm } from "antd";
 import {
   deleteRecruiment,
   getAllRecruiments,
@@ -9,6 +10,7 @@ import {
 } from "../../services/recruitment.service";
 import MenuEnterprise from "../../components/MenuEnterprise";
 import { useNavigate, useParams } from "react-router-dom";
+import useDebounce from "@/hooks/useDebounce";
 
 export default function RecruitmentNews() {
   const { id } = useParams();
@@ -17,8 +19,10 @@ export default function RecruitmentNews() {
   const [search, setSearch] = useState<string>("");
   const handleSearch = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
-    await dispatch(searchRecruitment(e.target.value));
+    // await dispatch(searchRecruitment(e.target.value));
   };
+
+  const debounceSearch = useDebounce(search, 500);
 
   const recruimentState = useSelector((state: any) => state.jobs.jobsState);
   console.log(recruimentState);
@@ -29,17 +33,36 @@ export default function RecruitmentNews() {
   //   }
   // },[dispatch,id])
   useEffect(() => {
-    dispatch(getAllRecruiments());
-  }, [dispatch]);
+    // dispatch(getAllRecruiments());
+    dispatch(searchRecruitment(debounceSearch));
+  }, [dispatch, debounceSearch]);
 
-  const handleDelete = (id: number) => {
-    dispatch(deleteRecruiment(id));
+  // xoa va modal xoa
+  const handleDelete = async (id: number) => {
+    const confirmDelete = async () => {
+      try {
+        await dispatch(deleteRecruiment(id));
+        await dispatch(getAllRecruiments());
+        message.success("Tin tuyển dụng đã được xóa thành công!");
+      } catch (error) {
+        message.error("Xóa tin tuyển dụng thất bại!");
+        console.error(error);
+      }
+    };
+
+    Modal.confirm({
+      title: "Xác nhận xóa tin tuyển dụng",
+      content: "Bạn có chắc chắn muốn xóa tin tuyển dụng này không?",
+      okText: "Xóa",
+      cancelText: "Hủy",
+      onOk: confirmDelete,
+    });
   };
-  //
 
   const handleClick = (id: number) => {
     navigate(`/edit-editRecruitment/${id}`);
   };
+
   return (
     <>
       <div className="flex">
@@ -85,7 +108,7 @@ export default function RecruitmentNews() {
               <div className="pt-10 px-10">
                 <input
                   value={search}
-                  onInput={handleSearch}
+                  onChange={handleSearch}
                   type="text"
                   placeholder="Tìm kiếm tin tuyển dụng theo tiêu đề hoặc mã tin"
                   className="w-[454px] h-11 max-w-xl pl-10 pr-4 py-2 border rounded-md"
@@ -125,7 +148,7 @@ export default function RecruitmentNews() {
                         <td className="px-4 py-4 ">
                           <img
                             onClick={() => handleClick(item.id)}
-                            className="pt-6 px-4 w-16 cursor-pointer"
+                            className="pt-6 px-4 w-14 cursor-pointer"
                             src="../src/assets/icons/edit-2.png"
                             alt="Edit"
                           />
@@ -159,7 +182,7 @@ export default function RecruitmentNews() {
                             <div className="text-sm text-gray-500">
                               {item.description}
                             </div>
-                            <div className=" py-4">
+                            {/* <div className=" py-4">
                               <div className="flex items-center space-x-2">
                                 <img
                                   src={item.flagImage}
@@ -185,8 +208,8 @@ export default function RecruitmentNews() {
                               >
                                 Xem công ty
                               </a>
-                            </div>
-                            <div className=" py-4 ">
+                            </div> */}
+                            {/* <div className=" py-4 ">
                               <div className="flex items-center space-x-2">
                                 <img
                                   src={item.thumbnail}
@@ -204,15 +227,15 @@ export default function RecruitmentNews() {
                               <div className="text-sm font-bold ">
                                 - Thời gian làm việc: {item.workingTime}
                               </div>
-                            </div>
-                            <div className="py-4">
+                            </div> */}
+                            {/* <div className="py-4">
                               <div className="text-sm font-bold">
                                 - Yêu cầu: {item.requirement}
                               </div>
                               <div className="text-sm font-bold">
                                 - Quyền lợi: {item.interest}
                               </div>
-                            </div>
+                            </div> */}
                             <button className="bg-red-100 rounded-md w-[110px] h-[30px] text-red-800">
                               Xem CV (20)
                             </button>
@@ -227,7 +250,7 @@ export default function RecruitmentNews() {
                               />
                             </div>
                             <div className="text-sm font-bold pt-2">
-                              - Tổng số ứng viên: {item.totalCadidate}
+                              - Lượt ứng tuyển: {item.totalCandidate}
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -243,16 +266,16 @@ export default function RecruitmentNews() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div>
+                            {/* <div>
                               <img
                                 src="../src/assets/icons/calendar-2.png"
                                 alt=""
                               />
-                            </div>
-                            <div className="text-sm font-bold pt-2">
+                            </div> */}
+                            {/* <div className="text-sm font-bold pt-2">
                               - Hết hạn:{" "}
                               {new Date(item.expireAt).toLocaleDateString()}
-                            </div>
+                            </div> */}
                           </div>
                         </td>
                         <td>
@@ -264,7 +287,7 @@ export default function RecruitmentNews() {
                               />
                             </div>
                             <div className="text-sm font-bold pt-2">
-                              - Tổng số ứng viên: {item.totalCadidate}
+                              - Tổng số ứng viên: {item.totalCandidate}
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -280,16 +303,16 @@ export default function RecruitmentNews() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div>
+                            {/* <div>
                               <img
                                 src="../src/assets/icons/calendar-2.png"
                                 alt=""
                               />
-                            </div>
-                            <div className="text-sm font-bold pt-2">
+                            </div> */}
+                            {/* <div className="text-sm font-bold pt-2">
                               - Hết hạn:{" "}
                               {new Date(item.expireAt).toLocaleDateString()}
-                            </div>
+                            </div> */}
                           </div>
                         </td>
                       </tr>
@@ -297,7 +320,7 @@ export default function RecruitmentNews() {
                   </tbody>
                 </table>
                 {/* phan trang */}
-                <div className="flex justify-end">
+                <div className="flex justify-end mb-5">
                   <div className="flex items-center space-x-2">
                     {/* <!-- Page number 1 (active) --> */}
                     <div className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold">
@@ -324,12 +347,12 @@ export default function RecruitmentNews() {
 
                     {/* <!-- Previous arrow button --> */}
                     <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                      &lt;
+                      <img src="../src/assets/icons/arrow-left.png" alt="" />
                     </div>
 
                     {/* <!-- Next arrow button --> */}
                     <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                      &gt;
+                      <img src="../src/assets/icons/arrow-right.png" alt="" />
                     </div>
                   </div>
                 </div>
