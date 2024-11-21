@@ -10,6 +10,7 @@ import {
 import { Input, message, Select } from "antd";
 import { Job } from "src/interface/job/job";
 import { functionOfJob } from "@/api/jobApi";
+import { addToApply } from "@/services/interviewBooking.service";
 
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
@@ -21,8 +22,11 @@ export default function JobSearch() {
   const dispatch = useDispatch();
   let userData = JSON.parse(localStorage.getItem("user") || "{}");
   const jobSaved = useSelector((state: any) => state.jobSaved.jobSaved);
-  console.log("jobSaved: ", jobSaved);
+  console.log(jobSaved);
 
+  const interviewBookingJob = useSelector(
+    (state: any) => state.interviewBooking.interviewBooking
+  );
   useEffect(() => {
     if (userData.id) {
       dispatch(getJobSavedById(userData.id));
@@ -47,6 +51,38 @@ export default function JobSearch() {
       }
     } else {
       message.warning("Công việc đã tồn tại trong mục lưu !!");
+    }
+  };
+
+  const handleAddJobToApply = async (booking: any) => {
+    const exisJobAndBooking = interviewBookingJob.find(
+      (item: any) => item.job.id === booking.id
+    );
+    console.log(exisJobAndBooking);
+    if (!exisJobAndBooking) {
+      const newInterviewBooking = {
+        idUser: userData.id,
+        job: { ...booking },
+        status: "pending",
+        createAt: "",
+        note: "",
+        type: "",
+        meetingLink: "",
+        meetingStartTime: "",
+        meetingEndTime: "",
+        doneAt: "",
+        cancelAt: "",
+        cancelReson: "",
+        awaitUntilInterviewDatAt: "",
+      };
+      try {
+        await dispatch(addToApply(newInterviewBooking));
+        message.success("Ứng tuyển công việc thành công !!");
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      message.warning("Công việc đã tồn tại trong mục ứng tuyển !!");
     }
   };
 
@@ -84,7 +120,12 @@ export default function JobSearch() {
   };
 
   const [viewMode, setViewMode] = useState("listView");
+  // lấy những địa điểm không trùng nhau ra
+  const uniqueAddress = [...new Set(allJob.map((job: any) => job.address))];
 
+  const uniqueProfession = [
+    ...new Set(allJob.map((job: any) => job.profession)),
+  ];
   return (
     <div className="min-h-screen">
       <Header />
@@ -124,7 +165,8 @@ export default function JobSearch() {
                       </div>
                     ),
                   },
-                  {
+                  ...uniqueProfession.map((profession) => ({
+                    value: profession,
                     label: (
                       <div className="flex items-center">
                         <img
@@ -132,76 +174,10 @@ export default function JobSearch() {
                           alt="icon"
                           className=" w-[20px] h-[20px] mr-3"
                         />
-                        Lập trình viên
+                        {profession}
                       </div>
                     ),
-                    value: "Lập trình viên",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/briefcase.svg"
-                          alt="icon"
-                          className=" w-[20px] h-[20px] mr-3"
-                        />
-                        Quản trị hệ thống
-                      </div>
-                    ),
-                    value: "Quản trị hệ thống",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/briefcase.svg"
-                          alt="icon"
-                          className=" w-[20px] h-[20px] mr-3"
-                        />
-                        Quản trị cơ sở dữ liệu
-                      </div>
-                    ),
-                    value: "Quản trị cơ sở dữ liệu",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/briefcase.svg"
-                          alt="icon"
-                          className=" w-[20px] h-[20px] mr-3"
-                        />
-                        Kỹ sư mạng
-                      </div>
-                    ),
-                    value: "Kỹ sư mạng",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/briefcase.svg"
-                          alt="icon"
-                          className=" w-[20px] h-[20px] mr-3"
-                        />
-                        Kỹ sư kiểm thử phần mềm
-                      </div>
-                    ),
-                    value: "Kỹ sư kiểm thử phần mềm",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/briefcase.svg"
-                          alt="icon"
-                          className=" w-[20px] h-[20px] mr-3"
-                        />
-                        Chuyên viên thực tế ảo
-                      </div>
-                    ),
-                    value: "Chuyên viên thực tế ảo",
-                  },
+                  })),
                 ]}
               />
             </div>
@@ -224,7 +200,8 @@ export default function JobSearch() {
                       </div>
                     ),
                   },
-                  {
+                  ...uniqueAddress.map((address) => ({
+                    value: address,
                     label: (
                       <div className="flex items-center">
                         <img
@@ -232,37 +209,10 @@ export default function JobSearch() {
                           alt="icon"
                           className="mr-3 w-[20px] h-[20px]"
                         />
-                        Việt Nam
+                        {address}
                       </div>
                     ),
-                    value: "Việt Nam",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/location.svg"
-                          alt="icon"
-                          className="mr-3 w-[20px] h-[20px]"
-                        />
-                        Nhật Bản
-                      </div>
-                    ),
-                    value: "Nhật Bản",
-                  },
-                  {
-                    label: (
-                      <div className="flex items-center">
-                        <img
-                          src="../src/assets/images/location.svg"
-                          alt="icon"
-                          className="mr-3 w-[20px] h-[20px]"
-                        />
-                        Mỹ
-                      </div>
-                    ),
-                    value: "Mỹ",
-                  },
+                  })),
                 ]}
               />
             </div>
@@ -424,7 +374,10 @@ export default function JobSearch() {
                   </span>
                   <div className="flex justify-between items-center">
                     <div className="flex mt-14 gap-[12px] ml-3">
-                      <button className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md">
+                      <button
+                        onClick={() => handleAddJobToApply(job)}
+                        className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md"
+                      >
                         Ứng tuyển
                       </button>
                       <button

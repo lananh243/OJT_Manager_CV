@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, useLocation, NavLink, Link } from "react-router-dom";
 
 export default function Header() {
