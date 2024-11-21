@@ -16,6 +16,7 @@ import type { Enterprises } from "../../interface/enterprises/enterprises";
 import apiInstance from "../../api/instance";
 import { storage } from "../../config/firebase";
 import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
+import useDebounce from "@/hooks/useDebounce";
 export default function CompanyManager() {
   const [enterprises, setEnterprises] = useState<Enterprises[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -27,6 +28,7 @@ export default function CompanyManager() {
   const [editingEnterprise, setEditingEnterprise] =
     useState<Enterprises | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const debounceSearch = useDebounce(searchTerm, 500);
 
   // Chuyển tới trang tiếp theo
   const handleNextPage = () => {
@@ -48,27 +50,27 @@ export default function CompanyManager() {
     try {
       const response = await apiInstance.get(`enterprises`, {
         params: {
-          name_like: searchTerm,
+          name_like: debounceSearch,
           status: selectedStatus || undefined,
           _page: currentPage,
           _limit: pageSize,
         },
       });
       setEnterprises(response.data);
-      setTotalPages(Math.ceil(response.headers["x-total-count"] / pageSize));
+      const totalRecords = parseInt(
+        response.headers["x-total-count"] || "0",
+        10
+      );
+      setTotalRecord(totalRecords);
+      setTotalPages(Math.ceil(totalRecords / pageSize));
     } catch (error) {
       console.error(error);
     }
   };
   useEffect(() => {
     fetchEnterprises();
-  }, [searchTerm, currentPage, selectedStatus]);
+  }, [searchTerm, currentPage, selectedStatus, debounceSearch]);
 
-  // Search handler
-  const handleSearch = () => {
-    setCurrentPage(1);
-    fetchEnterprises();
-  };
   // handle edit
   const handleEdit = (enterprise: Enterprises) => {
     setEditingEnterprise(enterprise);
@@ -121,23 +123,6 @@ export default function CompanyManager() {
     setIsModalOpen(false);
   };
 
-  const props: UploadProps = {
-    name: "file",
-    action: "https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload",
-    headers: {
-      authorization: "authorization-text",
-    },
-    onChange(info) {
-      if (info.file.status !== "uploading") {
-        console.log(info.file, info.fileList);
-      }
-      if (info.file.status === "done") {
-        message.success(`${info.file.name} file uploaded successfully`);
-      } else if (info.file.status === "error") {
-        message.error(`${info.file.name} file upload failed.`);
-      }
-    },
-  };
   const [file, setFile] = useState<File | null>(null);
   const [uploadProcess, setUploadProcess] = useState<number>(0);
   const [filePrev, setFilePrev] = useState<string>("");
@@ -209,13 +194,6 @@ export default function CompanyManager() {
               { value: "pending", label: "Pending" },
             ]}
           />
-
-          <Button
-            onClick={handleSearch}
-            className="h-10 flex items-center gap-2"
-          >
-            <Search className="w-4 h-5" /> Tìm kiếm
-          </Button>
         </div>
 
         {/* Table displaying enterprise users */}
@@ -253,70 +231,87 @@ export default function CompanyManager() {
               </tr>
             </thead>
             <tbody>
-              {enterprises.map((enterprise, index) => (
-                <tr key={enterprise.id} className="border-t border-gray-200">
-                  <td className="px-4 py-4 text-gray-900">{index + 1}</td>
-                  <td className="px-4 py-4 text-gray-900">
-                    <Avatar
-                      size={60}
-                      src={
-                        enterprise.bannerUrl || "https://via.placeholder.com/60"
-                      }
-                    />
-                  </td>
-                  <td className="px-4 py-4 text-gray-900">{enterprise.name}</td>
-                  <td className="px-4 py-4">Nguyen Van A</td>
-                  <td className="px-4 py-4 font-semibold">
-                    {enterprise.companySize}
-                  </td>
-                  <td className="px-4 py-4 text-gray-900">
-                    {enterprise.industry}
-                  </td>
-                  <td className="px-4 py-4 text-gray-900">
-                    {enterprise.address}
-                  </td>
-                  <td className="px-4 py-4 text-gray-900">
-                    <Select
-                      value={enterprise.status}
-                      placeholder="Trạng thái"
-                      style={{ width: 150 }}
-                      className="h-10"
-                      options={[
-                        { value: "pending", label: "Pending" },
-                        { value: "active", label: "Active" },
-                        { value: "inactive", label: "Inactive" },
-                      ]}
-                      onChange={async (value) => {
-                        try {
-                          await apiInstance.put(
-                            `enterprises/${enterprise.id}`,
-                            {
-                              ...enterprise,
-                              status: value,
-                            }
-                          );
-                          message.success(
-                            `Trạng thái của "${enterprise.name}" đã được cập nhật!`
-                          );
-                          fetchEnterprises(); // Làm mới danh sách
-                        } catch (error) {
-                          console.error(error);
-                          message.error("Cập nhật trạng thái thất bại!");
+              {enterprises.length > 0 ? (
+                enterprises.map((enterprise, index) => (
+                  <tr key={enterprise.id} className="border-t border-gray-200">
+                    <td className="px-4 py-4 text-gray-900">{index + 1}</td>
+                    <td className="px-4 py-4 text-gray-900">
+                      <Avatar
+                        size={60}
+                        src={
+                          enterprise.bannerUrl ||
+                          "https://via.placeholder.com/60"
                         }
-                      }}
-                    />
-                  </td>
-                  <td className="px-4 py-4 text-gray-900">
-                    <Button onClick={() => handleEdit(enterprise)}>Sửa</Button>
-                    <Button
-                      type="dashed"
-                      onClick={() => showModal(enterprise.id)}
-                    >
-                      Xóa
-                    </Button>
+                      />
+                    </td>
+                    <td className="px-4 py-4 text-gray-900">
+                      {enterprise.name}
+                    </td>
+                    <td className="px-4 py-4">Nguyen Van A</td>
+                    <td className="px-4 py-4 font-semibold">
+                      {enterprise.companySize}
+                    </td>
+                    <td className="px-4 py-4 text-gray-900">
+                      {enterprise.industry}
+                    </td>
+                    <td className="px-4 py-4 text-gray-900">
+                      {enterprise.address}
+                    </td>
+                    <td className="px-4 py-4 text-gray-900">
+                      <Select
+                        value={enterprise.status}
+                        placeholder="Trạng thái"
+                        style={{ width: 150 }}
+                        className="h-10"
+                        options={[
+                          { value: "pending", label: "Pending" },
+                          { value: "active", label: "Active" },
+                          { value: "inactive", label: "Inactive" },
+                        ]}
+                        onChange={async (value) => {
+                          try {
+                            await apiInstance.put(
+                              `enterprises/${enterprise.id}`,
+                              {
+                                ...enterprise,
+                                status: value,
+                              }
+                            );
+                            message.success(
+                              `Trạng thái của "${enterprise.name}" đã được cập nhật!`
+                            );
+                            fetchEnterprises(); // Làm mới danh sách
+                          } catch (error) {
+                            console.error(error);
+                            message.error("Cập nhật trạng thái thất bại!");
+                          }
+                        }}
+                      />
+                    </td>
+                    <td className="px-4 py-4 space-x-2">
+                      <Button onClick={() => handleEdit(enterprise)}>
+                        Sửa
+                      </Button>
+                      <Button
+                        type="dashed"
+                        danger
+                        onClick={() => showModal(enterprise.id)}
+                      >
+                        Xóa
+                      </Button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan={10}
+                    className="px-4 py-4 text-gray-900 text-center"
+                  >
+                    Không có doanh nghiệp nào.
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
           <div className="mt-12 float-end flex">
