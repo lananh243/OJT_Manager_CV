@@ -170,7 +170,10 @@ export default function AboutUs() {
               </div>
             </div>
           </div>
-
+          <br />
+          <br />
+          <br />
+          <br />
           <div className="flex flex-col items-center justify-center h-screen">
             {/* Tiêu đề */}
             <div className="text-center mb-4">
@@ -284,7 +287,7 @@ export default function AboutUs() {
               alt=""
             />
           </div>
-      <Footer></Footer>
+          <Footer></Footer>
         </div>
       </div>
     </div>

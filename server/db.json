@@ -70,7 +70,7 @@
       "dateOfBirth": "22/01/2002",
       "level": "12/12",
       "foreignLanguage": "IELTS 6.0",
-      "experience": "9 year",
+      "experience": "9 năm",
       "idCertificate": 0
     },
     {
@@ -170,32 +170,172 @@
   ],
   "certificates": [
     {
-      "type": "Tiếng Nhật",
-      "value": "N2",
-      "receivedDate": "2024-10-28",
-      "level": [
-        {
-          "number": "10-20"
-        }
-      ],
-      "id": 1
-    },
-    {
-      "type": "Tiếng Anh",
+      "type": "TOIEC",
       "value": "Toeic",
       "receivedDate": "2024-10-28",
       "level": [
         {
-          "number": "10-50"
+          "number": "350-550"
+        },
+        {
+          "number": "550-750"
+        },
+        {
+          "number": "750-900"
+        },
+        {
+          "number": "900-955"
+        },
+        {
+          "number": "955-990"
         }
       ],
       "id": 1
     },
     {
-      "type": "Thạc sĩ Khoa học máy tính",
-      "grade": "GPA 3.8",
-      "receivedDate": "2024-11-06",
+      "type": "IELTS",
+      "value": "Ielts",
+      "level": [
+        {
+          "number": "4.0 - 5.0"
+        },
+        {
+          "number": "5.0 - 6.5"
+        },
+        {
+          "number": "6.5 - 7.5"
+        },
+        {
+          "number": "8.0"
+        }
+      ],
+      "id": 2
+    },
+    {
+      "type": "Tiếng Nhật",
+      "value": "JLPT",
+      "level": [
+        {
+          "number": "N1"
+        },
+        {
+          "number": "N2"
+        },
+        {
+          "number": "N3"
+        },
+        {
+          "number": "N4"
+        },
+        {
+          "number": "N5"
+        }
+      ],
       "id": 3
+    },
+    {
+      "type": "Tiếng Trung",
+      "value": "HSK",
+      "level": [
+        {
+          "number": "HSK 1"
+        },
+        {
+          "number": "HSK 2"
+        },
+        {
+          "number": "HSK 3"
+        },
+        {
+          "number": "HSK 4"
+        },
+        {
+          "number": "HSK 5"
+        },
+        {
+          "number": "HSK 6"
+        }
+      ],
+      "id": 4
+    },
+    {
+      "type": "Tiếng Hàn",
+      "value": "TOPIK",
+      "level": [
+        {
+          "number": "TOPIK I"
+        },
+        {
+          "number": "TOPIK II"
+        }
+      ],
+      "id": 5
+    },
+    {
+      "type": "Tiếng Mỹ",
+      "value": "CEFR",
+      "level": [
+        {
+          "number": "A1"
+        },
+        {
+          "number": "A2"
+        },
+        {
+          "number": "B1"
+        },
+        {
+          "number": "B2"
+        },
+        {
+          "number": "C1"
+        },
+        {
+          "number": "C2"
+        }
+      ],
+      "id": 6
+    },
+    {
+      "type": "Tiếng Đài Loan",
+      "value": "TOCFL",
+      "level": [
+        {
+          "number": "Band A"
+        },
+        {
+          "number": "Band B"
+        },
+        {
+          "number": "Band C"
+        }
+      ],
+      "id": 7
+    },
+    {
+      "type": "Tiếng Nga",
+      "value": " TORFL",
+      "level": [
+        {
+          "number": "Elementary"
+        },
+        {
+          "number": "Basic"
+        },
+        {
+          "number": "First Level Certificate"
+        },
+        {
+          "number": "Second Level Certificate"
+        },
+        {
+          "number": "Third Level Certificate"
+        },
+        {
+          "number": "Fourth Level Certificate"
+        }
+      ],
+      "id": 8
     }
   ],
   "user-certificates": [
@@ -233,7 +373,7 @@
         "email": "enterprise02@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
         "enterpriseAddressId": 2,
-        "status": "inactive"
+        "status": "active"
       },
       "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
       "positionEmployee": ["Fresher"],
@@ -256,7 +396,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T12:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "id": 2,
@@ -278,7 +418,7 @@
         "email": "enterprise01@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
         "enterpriseAddressId": 1,
-        "status": "active"
+        "status": "pending"
       },
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
       "positionEmployee": ["Junior"],
@@ -346,7 +486,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-16T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "inactive"
+      "status": "approved"
     },
     {
       "id": 4,
@@ -368,7 +508,7 @@
         "email": "enterprise02@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
         "enterpriseAddressId": 2,
-        "status": "inactive"
+        "status": "pending"
       },
       "title": " Marketing Excutive (Korea)",
       "positionEmployee": ["Junior"],
@@ -391,7 +531,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-12-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "approved"
     },
     {
       "id": 5,
@@ -413,7 +553,7 @@
         "email": "enterprise02@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
         "enterpriseAddressId": 2,
-        "status": "inactive"
+        "status": "pending"
       },
       "title": "  Business Analyst (Global Market)",
       "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
@@ -458,7 +598,7 @@
         "email": "enterprise02@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
         "enterpriseAddressId": 2,
-        "status": "inactive"
+        "status": "active"
       },
       "title": " Senior Java and zOS SW Engineers",
       "positionEmployee": ["Senior"],
@@ -481,7 +621,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-17T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "approved"
     },
     {
       "id": 7,
@@ -526,7 +666,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2025-02-15T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "approved"
     },
     {
       "id": 8,
@@ -571,7 +711,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T14:15:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "pending"
+      "status": "approved"
     },
     {
       "id": 9,
@@ -616,7 +756,7 @@
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-20T12:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "active"
+      "status": "approved"
     }
   ],
   "companies": [
@@ -646,10 +786,11 @@
       "status": "Approved"
     }
   ],
-  "job-saved": [
+  "job-saved": [],
+  "interview-booking": [
     {
       "idUser": 2,
-      "jobs": {
+      "job": {
         "id": 2,
         "enterpise": {
           "id": 1,
@@ -693,106 +834,6 @@
         "updateAt": "2024-11-15T13:00:00.000Z",
         "expireAt": "2024-10-01T15:00:00Z",
         "status": "active"
-      },
-      "id": 2
-    },
-    {
-      "idUser": 2,
-      "jobs": {
-        "id": 5,
-        "enterpise": {
-          "id": 2,
-          "name": "Công ty TNHH Rikkei Soft",
-          "deleteAt": "",
-          "companySize": "300 - 200",
-          "industry": "Giáo dục",
-          "introduction": "Là một học viện đào tạo CNTT",
-          "websiteUrl": "",
-          "facebookUrl": "",
-          "address": "Hà Nội",
-          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
-          "avatarUrl": "",
-          "zaloUrl": "",
-          "taxCode": "Mã số thuế",
-          "phone": "04567897",
-          "email": "enterprise02@gmail.com",
-          "businessLicense": "Giấy phép kinh doanh",
-          "enterpriseAddressId": 2,
-          "status": "inactive"
-        },
-        "title": "  Business Analyst (Global Market)",
-        "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
-        "description": "Develop and maintain software applications",
-        "address": "Nhật Bản",
-        "gender": "Không yêu cầu",
-        "totalCandidate": 1,
-        "type": "Toàn thời gian ",
-        "rank": "Nhân viên",
-        "salaryFrom": 200,
-        "salaryTo": 600,
-        "companyUrl": "https://www.xyzcorp.com",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "experion": "2 - 4 năm",
-        "profession": "Quản trị hệ thống",
-        "workingTime": "Từ thứ 2 đến thứ 6",
-        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-        "interest": "Được nghỉ thứ 7 và chủ nhật",
-        "createAt": "2024-05-02T10:00:00Z",
-        "updateAt": "2024-11-15T13:15:00.000Z",
-        "expireAt": "2024-10-01T15:00:00Z",
-        "status": "active"
-      },
-      "id": 3
-    }
-  ],
-  "interview-booking": [
-    {
-      "idUser": 2,
-      "job": {
-        "id": 1,
-        "enterpise": {
-          "id": 2,
-          "name": "Công ty TNHH Rikkei Soft",
-          "deleteAt": "",
-          "companySize": "300 - 200",
-          "industry": "Giáo dục",
-          "introduction": "Là một học viện đào tạo CNTT",
-          "websiteUrl": "",
-          "facebookUrl": "",
-          "address": "Hà Nội",
-          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
-          "avatarUrl": "",
-          "zaloUrl": "",
-          "taxCode": "Mã số thuế",
-          "phone": "04567897",
-          "email": "enterprise02@gmail.com",
-          "businessLicense": "Giấy phép kinh doanh",
-          "enterpriseAddressId": 2,
-          "status": "inactive"
-        },
-        "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-        "positionEmployee": ["Fresher"],
-        "description": "Develop and maintain software applications",
-        "address": "Nhật Bản",
-        "gender": "Không yêu cầu",
-        "totalCandidate": 2,
-        "type": "Toàn thời gian ",
-        "rank": "Nhân viên",
-        "salaryFrom": 400,
-        "salaryTo": 600,
-        "companyUrl": "https://www.xyzcorp.com",
-        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-        "flagImage": "../src/assets/images/JP.jpg",
-        "experion": "1-3 năm",
-        "profession": "Lập trình viên",
-        "workingTime": "Từ thứ 2 đến thứ 6",
-        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
-        "interest": "Được nghỉ thứ 7 và chủ nhật",
-        "createAt": "2024-05-02T10:00:00Z",
-        "updateAt": "2024-11-15T12:15:00.000Z",
-        "expireAt": "2024-10-01T15:00:00Z",
-        "status": "pending"
       },
       "status": "pending",
       "createAt": "",
@@ -852,7 +893,7 @@
         "createAt": "2024-05-02T10:00:00Z",
         "updateAt": "2024-11-15T13:00:00.000Z",
         "expireAt": "2024-10-01T15:00:00Z",
-        "status": "active"
+        "status": "pending"
       },
       "status": "pending",
       "createAt": "",
@@ -866,6 +907,126 @@
       "cancelReson": "",
       "awaitUntilInterviewDatAt": "",
       "id": 2
+    },
+    {
+      "idUser": 2,
+      "job": {
+        "id": 6,
+        "enterpise": {
+          "id": 2,
+          "name": "Công ty TNHH Rikkei Soft",
+          "deleteAt": "",
+          "companySize": "300 - 200",
+          "industry": "Giáo dục",
+          "introduction": "Là một học viện đào tạo CNTT",
+          "websiteUrl": "",
+          "facebookUrl": "",
+          "address": "Hà Nội",
+          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
+          "avatarUrl": "",
+          "zaloUrl": "",
+          "taxCode": "Mã số thuế",
+          "phone": "04567897",
+          "email": "enterprise02@gmail.com",
+          "businessLicense": "Giấy phép kinh doanh",
+          "enterpriseAddressId": 2,
+          "status": "active"
+        },
+        "title": " Senior Java and zOS SW Engineers",
+        "positionEmployee": ["Senior"],
+        "description": "Develop and maintain software applications",
+        "address": "Mỹ",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 3,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 200,
+        "salaryTo": 600,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Goup2-IMG.png",
+        "flagImage": "../src/assets/images/US.svg",
+        "experion": "2 - 4 năm",
+        "profession": "Kỹ sư mạng",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-11-17T13:00:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "approved"
+      },
+      "status": "pending",
+      "createAt": "",
+      "note": "",
+      "type": "",
+      "meetingLink": "",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "awaitUntilInterviewDatAt": "",
+      "id": 3
+    },
+    {
+      "idUser": 2,
+      "job": {
+        "id": 7,
+        "enterpise": {
+          "id": 3,
+          "name": "Công ty TNHH Rikkei Education",
+          "deleteAt": "",
+          "companySize": "100 - 200",
+          "industry": "Giáo dục",
+          "introduction": "Là một học viện đào tạo CNTT",
+          "websiteUrl": "",
+          "facebookUrl": "",
+          "address": "Mỹ",
+          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
+          "avatarUrl": "",
+          "zaloUrl": "",
+          "taxCode": "Mã số thuế",
+          "phone": "0899675651",
+          "email": "enterprise01@gmail.com",
+          "businessLicense": "Giấy phép kinh doanh",
+          "enterpriseAddressId": 1,
+          "status": "active"
+        },
+        "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
+        "positionEmployee": ["Fresher", "Junior", "+1"],
+        "description": "Develop and maintain software applications",
+        "address": "Mỹ",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 3,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 700,
+        "salaryTo": 900,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Group3-IMG.png",
+        "flagImage": "../src/assets/images/US.svg",
+        "experion": "2 - 4 năm",
+        "profession": "Kỹ sư kiểm thử phần mềm",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2025-02-15T12:00:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "approved"
+      },
+      "status": "pending",
+      "createAt": "",
+      "note": "",
+      "type": "",
+      "meetingLink": "",
+      "meetingStartTime": "",
+      "meetingEndTime": "",
+      "doneAt": "",
+      "cancelAt": "",
+      "cancelReson": "",
+      "awaitUntilInterviewDatAt": "",
+      "id": 4
     }
   ],
   "cv-languages": [
@@ -944,65 +1105,26 @@
   ],
   "profile-cv": [
     {
-      "id": 1,
-      "idUser": 1,
-      "cv": {
-        "id": 61833,
-        "title": "cv-xin-viec-don-gian-21",
-        "imgCV": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=95e93bcd-6f03-4eaf-91ff-d0e64fca98c3",
-        "updateDate": "17/11/2024 21:56:17",
-        "confirmAd": false,
-        "status": "Pending",
-        "cvLanguage": {
-          "id": 11,
-          "code": "ru",
-          "name": "Tiếng Nga",
-          "status": true
-        }
-      }
-    },
-    {
       "idUser": 2,
-      "title": "cv-xin-viec-don-gian-21",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fcv-xin-viec-don-gian-21.jpg?alt=media&token=5db70728-0b6a-4d32-8acc-bbb742805ed6",
-      "createdAt": "19/11/2024 15:18:11",
-      "cvLanguage": {
-        "id": 11,
-        "code": "ru",
-        "name": "Tiếng Nga",
-        "status": true
-      },
+      "title": "Ứng tuyển vào vị trí Developer",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages%20(1).jpg?alt=media&token=bc4ca776-cfc5-4840-a578-b99683e2e503",
+      "createdAt": "2024-11-23T17:35:59.218Z",
+      "cvLanguage": 4,
       "status": "pending",
-      "updateAt": "19/11/2024 15:18:11",
+      "updateAt": "2024-11-23T17:35:59.218Z",
       "isMainCV": true,
       "id": 2
     },
     {
       "idUser": 2,
-      "title": "images (1)",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages%20(1).jpg?alt=media&token=3c7f850d-ca38-4c80-9739-346e9e6ff538",
-      "createdAt": "20/11/2024 01:15:38",
-      "cvLanguage": {
-        "id": 4,
-        "code": "tl",
-        "name": "Tiếng Thái Lan",
-        "status": true
-      },
-      "status": "pending",
-      "updateAt": "20/11/2024 01:15:38",
+      "title": "CV ứng tuyển Rikkei",
+      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages%20(2).jpg?alt=media&token=27a1e733-60f6-4dc4-86f9-b302585cbc42",
+      "createdAt": "2024-11-23T17:44:11.186Z",
+      "cvLanguage": "Tiếng Đức",
+      "status": "approved",
+      "updateAt": "2024-11-23T17:44:11.186Z",
       "isMainCV": true,
       "id": 3
-    },
-    {
-      "idUser": 2,
-      "title": "images (2)",
-      "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/upload-image%2Fimages%20(2).jpg?alt=media&token=6aa0f305-932a-41fe-83eb-5a1f73842b1f",
-      "createdAt": "20/11/2024 01:36:07",
-      "cvLanguage": "",
-      "status": "pending",
-      "updateAt": "20/11/2024 01:36:07",
-      "isMainCV": true,
-      "id": 4
     }
   ]
 }

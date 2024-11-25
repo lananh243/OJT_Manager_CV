@@ -51,7 +51,9 @@ export default function JobSaved() {
     const exisJobAndBooking = interviewBookingJob.find(
       (item: any) => item.job.id === booking.id
     );
-    console.log(exisJobAndBooking);
+
+    console.log("booking job saved: ", booking);
+
     if (!exisJobAndBooking) {
       const newInterviewBooking = {
         idUser: userData.id,
@@ -239,7 +241,7 @@ export default function JobSaved() {
                       <div className="flex justify-between items-center">
                         <div className="flex mt-14 gap-[12px] ml-3">
                           <button
-                            onClick={() => handleAddJobToApply(item)}
+                            onClick={() => handleAddJobToApply(item.jobs)}
                             className="bg-[#AB1F24] font-semibold w-[120px] h-[40px] text-[#ffffff] rounded-md"
                           >
                             Ứng tuyển

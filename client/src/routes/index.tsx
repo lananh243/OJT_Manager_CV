@@ -28,6 +28,12 @@ import NotFound from "@/pages/403_page/NotFound";
 import ManagerCertificateCandidate from "@/pages/user/CertificateCandidate";
 import CVManager from "@/pages/admin/CvManager";
 import InterviewCandidate from "@/pages/user/InterviewCandidate";
+import RecruitmentNews from "@/pages/enterprise/RecruitmentNews";
+import ChangeInfoBussiness from "@/pages/enterprise/ChangeInfoBussiness";
+import EditInfoBusiness from "@/pages/enterprise/EditInfoBusiness";
+import IntroduceProfile from "@/pages/enterprise/IntroduceProfile";
+import EditRecruitment from "@/pages/enterprise/EditRecruitment";
+import Jobs from "@/pages/admin/Jobs";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
@@ -43,7 +49,6 @@ export const routes = createBrowserRouter([
     element: <CandidateDetail />,
   },
   { path: "/list-job", element: <JobList /> },
-  { path: "/changeinfo", element: <ChangeInfoCandidate /> },
   { path: "/infor-business/:id", element: <InfoBusiness /> },
   { path: "/apply-job", element: <ApplyJobs /> },
   { path: "/job-detail/:id", element: <JobDetail /> },
@@ -96,13 +101,10 @@ export const routes = createBrowserRouter([
   { path: "/editinfo-business/:id", element: <EditInfoBusiness /> },
   { path: "/introduceProfile/:id", element: <IntroduceProfile /> },
 
-
   { path: "/calendarBusiness", element: <CalenderBusiness /> },
   { path: "/recruitmentNew/:id", element: <RecruitmentNews /> },
   { path: "/edit-editRecruitment/:id", element: <EditRecruitment /> },
 
-
-  
   {
     path: "/admin/company-manager",
     element: <CompanyManager />,
@@ -111,7 +113,6 @@ export const routes = createBrowserRouter([
   { path: "/admin/cvLanguage", element: <CvLanguage /> },
   { path: "/admin/certificates", element: <Certificate /> },
   { path: "/admin/jobs", element: <Jobs /> },
-
 
   {
     path: "/changePassBusiness",

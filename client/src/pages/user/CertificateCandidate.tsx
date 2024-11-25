@@ -3,77 +3,104 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   addCertificateToCandidate,
   getAllCandidateCertificate,
+  updateCertificateToCandidate,
 } from "../../services/certificate.service";
 import { Select } from "antd";
 import MenuCandidate from "@/components/MenuCandidate";
 
 export default function ManagerCertificateCandidate() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [type, setType] = useState("");
-  const [grade, setGrade] = useState("");
+  const [editingCertificateId, setEditingCertificateId] = useState(null);
+  const [type, setType] = useState<string | null>("");
+  const [grade, setGrade] = useState<string | null>("");
   const [receivedDate, setReceivedDate] = useState("");
+  const [expirationDate, setExpirationDate] = useState("");
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const [error, setError] = useState("");
   const dispatch = useDispatch();
+
   const certificateCandidate = useSelector(
     (state: any) => state.certificateCandidate.certificates
   );
 
+  // Tạo options cho Select type
+  const typeOptions = [
+    { value: "", label: "Chọn chứng chỉ" },
+    ...[
+      ...new Set(
+        certificateCandidate.map((certificate: any) => certificate.type)
+      ),
+    ].map((type) => ({ value: type, label: type })),
+  ];
+
   const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const resetForm = () => {
+    setType("");
+    setGrade("");
+    setReceivedDate("");
+    setExpirationDate("");
+    setError("");
+  };
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingCertificateId(null);
+    resetForm();
+  };
 
   useEffect(() => {
     dispatch(getAllCandidateCertificate());
   }, [dispatch]);
 
-  const gradeOptions: any = {
-    "Tiếng Nhật": [
-      { value: "N1", label: "N1" },
-      { value: "N2", label: "N2" },
-      { value: "N3", label: "N3" },
-    ],
-    TOEIC: [
-      { value: "600+", label: "600+" },
-      { value: "750+", label: "750+" },
-      { value: "900+", label: "900+" },
-    ],
-    "Kĩ sư CNTT": [
-      { value: "Fresher", label: "Fresher" },
-      { value: "Junior", label: "Junior" },
-      { value: "Senior", label: "Senior" },
-    ],
-    IELTS: [
-      { value: "6.5", label: "6.5" },
-      { value: "7.5", label: "7.5" },
-      { value: "8.0", label: "8.0" },
-    ],
-    "Thạc sĩ Khoa học máy tính": [
-      { value: "GPA 3.5", label: "GPA 3.5" },
-      { value: "GPA 3.8", label: "GPA 3.8" },
-      { value: "GPA 4.0", label: "GPA 4.0" },
-    ],
-  };
-  const addCertificate = async () => {
-    if (!type || !grade || !receivedDate) {
-      setError(
-        "Vui lòng chọn đầy đủ thông tin chứng chỉ, xếp loại và ngày cấp."
-      );
+  const addCertificate = async (certificates: any) => {
+    if (!type || !grade || !receivedDate || !expirationDate) {
+      setError("Vui lòng chọn đầy đủ thông tin chứng chỉ .");
+      return;
+    }
+
+    // Kiểm tra ngày cấp không lớn hơn ngày hết hạn
+    if (new Date(receivedDate) > new Date(expirationDate)) {
+      setError("Ngày cấp không được lớn hơn ngày hết hạn.");
       return;
     }
 
     const newCertificate = {
+      idUser: userData.id,
+      certificate: { ...certificates },
+      id: editingCertificateId,
       type,
       grade,
       receivedDate,
+      expirationDate,
     };
 
-    await dispatch(addCertificateToCandidate(newCertificate));
-
-    setType("");
-    setGrade("");
-    setReceivedDate("");
-    setError("");
+    if (editingCertificateId !== null) {
+      await dispatch(
+        updateCertificateToCandidate(editingCertificateId, newCertificate)
+      );
+    } else {
+      await dispatch(addCertificateToCandidate(newCertificate));
+    }
     closeModal();
   };
+
+  const handleEditCertificate = (cert: any) => {
+    setEditingCertificateId(cert.id);
+    setType(cert.type);
+    setGrade(cert.grade);
+    setReceivedDate(cert.receivedDate);
+    setExpirationDate(cert.expirationDate);
+    openModal();
+  };
+
+  // Lọc cấp độ theo loại chứng chỉ đã chọn
+  const gradeOptions =
+    certificateCandidate
+      .find((certificate: any) => certificate.type === type)
+      ?.level.map((level: any) => ({
+        value: level.number,
+        label: level.number,
+      })) || [];
+
   return (
     <div>
       <div className="flex">
@@ -105,7 +132,9 @@ export default function ManagerCertificateCandidate() {
                   <th className="h-[50px]">STT</th>
                   <th>| Loại chứng chỉ</th>
                   <th>| Xếp loại</th>
-                  <th>| Thời gian / Ngày cấp</th>
+                  <th>| Ngày cấp</th>
+                  <th>| Thời Hạn </th>
+                  <th>| Hành động</th>
                 </tr>
               </thead>
               <tbody className="bg-[#fffdfd] text-center">
@@ -115,6 +144,20 @@ export default function ManagerCertificateCandidate() {
                     <td>{cert.type}</td>
                     <td>{cert.grade}</td>
                     <td>{cert.receivedDate}</td>
+                    <td>{cert.expirationDate}</td>
+                    <td>
+                      <div className="flex gap-4 justify-center">
+                        <button
+                          onClick={() => handleEditCertificate(cert)}
+                          className="bg-orange-400 w-12 text-white h-7 rounded-md"
+                        >
+                          Sửa
+                        </button>
+                        <button className="bg-red-400 w-12 text-white h-7 rounded-md">
+                          Xóa
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -124,48 +167,45 @@ export default function ManagerCertificateCandidate() {
       </div>
       {isModalOpen && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-          <div className="bg-white rounded-lg p-8 w-[540px] h-[500px]">
-            <h2 className="text-xl font-bold mb-4">Thêm Chứng Chỉ</h2>
+          <div className="bg-white rounded-lg p-8 w-[540px] ">
+            <h2 className="text-xl font-bold mb-4">
+              {editingCertificateId ? "Sửa Chứng Chỉ" : "Thêm Chứng Chỉ"}
+            </h2>
             <hr className="mb-4" />
             <label className="block mb-2">Chứng chỉ/Bằng cấp</label>
             <Select
               value={type}
-              onChange={(value) => {
-                setType(value);
+              onChange={(option) => {
+                setType(option);
                 setGrade("");
               }}
               className="border rounded w-full h-11"
-              options={[
-                { value: "Chọn chứng chỉ" },
-                { value: "Tiếng Nhật", label: "Tiếng Nhật" },
-                { value: "TOEIC", label: "TOEIC" },
-                { value: "Kĩ sư CNTT", label: "Kĩ sư CNTT" },
-                { value: "IELTS", label: "IELTS" },
-                {
-                  value: "Thạc sĩ Khoa học máy tính",
-                  label: "Thạc sĩ Khoa học máy tính",
-                },
-              ]}
+              options={typeOptions}
             />
-            <br />
             <br />
 
             <label className="block mb-2">Xếp loại</label>
             <Select
               value={grade}
-              onChange={(value) => setGrade(value)}
+              onChange={(option) => setGrade(option)}
               className="border rounded w-full h-11"
-              options={gradeOptions[type]}
+              options={gradeOptions}
               placeholder="Chọn cấp độ"
             />
-
             <br />
-            <br />
-            <label className="block mb-2">Thời hạn/ Ngày cấp</label>
+            <label className="block mb-2">Ngày cấp</label>
             <input
               type="date"
               value={receivedDate}
               onChange={(e) => setReceivedDate(e.target.value)}
+              className="w-full p-2 border border-gray-300 h-11 rounded mb-4"
+            />
+            <br />
+            <label className="block mb-2">Thời hạn</label>
+            <input
+              type="date"
+              value={expirationDate}
+              onChange={(e) => setExpirationDate(e.target.value)}
               className="w-full p-2 border border-gray-300 h-11 rounded mb-4"
             />
             <br />
@@ -182,7 +222,8 @@ export default function ManagerCertificateCandidate() {
                 onClick={addCertificate}
                 className="bg-red-500 text-white px-4 py-2 rounded flex items-center gap-2"
               >
-                <span>+</span> Thêm Chứng chỉ
+                <span>+</span>{" "}
+                {editingCertificateId ? "Cập Nhật Chứng Chỉ" : "Thêm Chứng Chỉ"}
               </button>
             </div>
           </div>
