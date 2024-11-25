@@ -176,7 +176,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredJobs.map((job) => (
+              {filteredJobs.map((job: Job) => (
                 <div key={job.id} className="bg-white rounded-md border p-5">
                   <div className="flex gap-5">
                     <div className="w-36">
@@ -186,9 +186,8 @@ export default function Home() {
                       <h2 className="font-semibold text-lg mb-2">
                         {job.title}
                       </h2>
-                      {job.positionEmployee.map((position, index) => (
+                      {job.positionEmployee.map((position) => (
                         <button
-                          key={index}
                           className={`mt-3 h-[26px] rounded-2xl font-medium ${
                             position === "Senior"
                               ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"

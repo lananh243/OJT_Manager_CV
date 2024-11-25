@@ -36,7 +36,7 @@ export default function EditInfoBusiness() {
     if (findCompany) {
       setEdit({
         ...findCompany,
-        address: findCompany.address.join(", "), // Chuyển mảng thành chuỗi để hiển thị
+        address: findCompany.address
       });
     }
   }, [id, getList]);
@@ -45,7 +45,7 @@ export default function EditInfoBusiness() {
   const handleClick = async () => {
     const updateData = {
       ...edit,
-      address: edit.address.split(",").map((item) => item.trim()), // Chuyển chuỗi thành mảng trước khi gửi
+      address: edit.address // Chuyển chuỗi thành mảng trước khi gửi
     };
     await dispatch(updateCompany(updateData));
     alert("Cap nhat thanh cong");

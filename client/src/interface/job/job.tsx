@@ -1,13 +1,16 @@
 export interface Job {
   id: number;
-  enterpiseId: number;
+  companyId:number,
+  enterpise: Object;
   title: string;
   positionEmployee: string[];
   description: string;
   address: string;
   gender: string;
   type: string;
+  currency:string;
   rank: string;
+  numberPeople:number,
   salaryFrom: number;
   salaryTo: number;
   companyUrl: string;

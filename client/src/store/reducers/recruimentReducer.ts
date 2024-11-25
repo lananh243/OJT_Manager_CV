@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { deleteRecruiment, getAllRecruiments, searchRecruitment, updateRecruitment } from "../../services/recruitment.service";
 import { Job } from "../../interface/user/user";
+import { addDataRecruitment } from "@/services/job.service";
 
 const listJob: Job[] = []
 
@@ -25,6 +26,9 @@ const relatedReducer = createSlice({
     .addCase(updateRecruitment.fulfilled, (state,action)=>{
       state.jobsState = state.jobsState.map((items:any) => items.id === action.payload.id ? action.payload : items)
        
+    })
+    .addCase(addDataRecruitment.fulfilled, (state, action) => {
+      state.jobsState.push(action.payload);
     })
   },
   

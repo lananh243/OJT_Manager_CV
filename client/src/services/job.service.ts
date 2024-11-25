@@ -8,7 +8,6 @@ export const getAllJob: any = createAsyncThunk(
         return response.data
     }
 )
-
 export const getDetailJob: any = createAsyncThunk(
     "jobs/getDetailJob",
     async (id: number) => {
@@ -16,3 +15,10 @@ export const getDetailJob: any = createAsyncThunk(
         return response.data
     }
 )
+export const addDataRecruitment:any = createAsyncThunk(
+    "jobs/addDataRecruitment",
+    async (newRecruitment: any) => {
+      const response = await apiInstance.post("jobs", newRecruitment);
+      return response.data;
+    }
+  );

@@ -1,9 +1,9 @@
 export interface Calendar {
     id: number;
     title: string;
-    date:string;
+    createAt:string;
     format:string;
-    cv:string;
+    meetingLink:string;
     meetingEndTime:string,
     meetingStartTime:string,
     location:string;

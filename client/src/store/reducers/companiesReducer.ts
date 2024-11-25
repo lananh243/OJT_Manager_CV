@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { addDataCompanies, getAllCompanies, updateCompany } from "../../services/companies.service";
-import { Company } from "../../interface/company/Conpany";
+import { Company } from "../../interface/company/Company";
 
 const companiesState: Company[] = [];
 
