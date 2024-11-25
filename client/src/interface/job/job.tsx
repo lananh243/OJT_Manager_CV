@@ -1,7 +1,25 @@
 export interface Job {
   id: number;
-  companyId:number,
-  enterpise: Object;
+  enterpise: {
+    id: number;
+    name: string;
+    deleteAt: string;
+    companySize: string;
+    industry: string;
+    introduction: string;
+    websiteUrl: string;
+    facebookUrl: string;
+    address: string;
+    bannerUrl: string;
+    avatarUrl: string;
+    zaloUrl: string;
+    taxCode: string;
+    phone: number;
+    email: string;
+    businessLicense: string;
+    enterpriseAddressId: number;
+    status: string;
+  };
   title: string;
   positionEmployee: string[];
   description: string;

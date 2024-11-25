@@ -6,3 +6,4 @@ export const registerApi = async (user: User) => {
 
   return response.data;
 };
+

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { addNewCv, getAllCandidateCv } from '../../services/cv.service';
+import { addNewCv, deleteCv, getAllCandidateCv } from '../../services/cv.service';
 const candidateCVReducer = createSlice({
     name: "profile-cv",
     initialState: {
@@ -13,6 +13,9 @@ const candidateCVReducer = createSlice({
             })
             .addCase(addNewCv.fulfilled, (state: any, action) => {
                 state.profileCvs.push(action.payload)
+            })
+            .addCase(deleteCv.fulfilled, (state, action) => {
+                state.profileCvs = state.profileCvs.filter((cv: any) => cv.id != action.payload)
             })
     },
 })

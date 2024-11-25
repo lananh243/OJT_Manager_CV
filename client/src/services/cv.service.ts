@@ -22,3 +22,10 @@ export const addNewCv: any = createAsyncThunk("profile-cv/addNewCv",
         return response.data
     }
 )
+
+export const deleteCv: any = createAsyncThunk("profile-cv/deleteCv",
+    async (id: number) => {
+        await apiInstance.delete(`profile-cv/${id}`)
+        return id
+    }
+)

@@ -527,8 +527,7 @@ export default function CalenderBusiness() {
                 </div>
               </Form.Item>
             )}
-          </div>
-          <div className="flex items-center justify-between w-full gap-4 mt-6">
+          </div><div className="flex items-center justify-between w-full gap-4 mt-6">
             <button
               className="border h-11 bg-[#F4F4F4] rounded-lg w-[248px] font-semibold text-base"
               style={{ border: "1px solid #F4F4F4" }}

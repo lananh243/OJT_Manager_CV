@@ -1,19 +1,19 @@
 import { Modal } from "antd";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, useLocation, NavLink, Link } from "react-router-dom";
 
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false); // For mobile menu toggle
 
   const userLocal = localStorage.getItem("user");
-
   const userData = userLocal ? JSON.parse(userLocal) : null;
 
   const handleClick = (path: any) => {
     navigate(path);
-    setIsDropdownOpen(false); // Close dropdown after navigation
+    setIsDropdownOpen(false);
   };
 
   const toggleDropdown = () => {
@@ -29,7 +29,6 @@ export default function Header() {
   };
 
   const [isOpen, setIsOpen] = useState(false);
-  // Đăng xuất
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const showModal = () => {
@@ -37,24 +36,27 @@ export default function Header() {
   };
 
   const handleOk = () => {
-    localStorage.removeItem("user"); // Xóa thông tin user khỏi localStorage
+    localStorage.removeItem("user");
     setIsModalOpen(false);
-    navigate("/login"); // Điều hướng tới trang đăng nhập
+    navigate("/login");
   };
 
   const handleCancel = () => {
-    setIsModalOpen(false); // Đóng modal khi nhấn "Hủy"
+    setIsModalOpen(false);
   };
+
   return (
-    <div className="flex w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
-      <div className="flex gap-[48px]">
-        <img
-          className="w-[138px] h-[32px]"
-          src="../src/assets/images/Logo.png"
-          alt=""
-        />
-        <div className="flex gap-[24px] relative">
-          {/* "Việc làm" with dropdown toggle */}
+    <div className="flex flex-wrap w-full sticky top-0 justify-between pt-[20px] pb-[20px] pr-[32px] pl-[32px] z-20 bg-white">
+      <div className="flex gap-[48px] items-center">
+        <Link to="/">
+          <img
+            className="w-[138px] h-[32px]"
+            src="../src/assets/images/Logo.png"
+            alt="Logo"
+          />
+        </Link>
+
+        <div className=" gap-[24px] relative items-center hidden md:flex">
           <p
             className={`text-[16px] font-semibold cursor-pointer relative ${isActive(
               "/job-options"
@@ -63,7 +65,6 @@ export default function Header() {
           >
             Việc làm
           </p>
-          {/* Dropdown menu directly below "Việc làm" */}
           {isDropdownOpen && (
             <div className="absolute z-40 left-0 top-full mt-2 bg-white border shadow-md rounded-md w-[200px]">
               <p
@@ -102,11 +103,44 @@ export default function Header() {
           </NavLink>
         </div>
       </div>
-      <div className="flex w-[88px] h-[20px] gap-[10px] mr-[80px] justify-center items-center text-center">
+
+      {/* Mobile Menu Toggle */}
+      <button
+        className="md:hidden p-2 text-xl"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      >
+        ☰
+      </button>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="absolute top-[80px] left-0 w-full bg-white shadow-md md:hidden">
+          <NavLink
+            className={`block p-4 text-center ${isActive("/candidate")}`}
+            to="/candidate"
+          >
+            Hồ sơ & CV
+          </NavLink>
+          <NavLink
+            className={`block p-4 text-center ${isActive("/aboutUs")}`}
+            to="/aboutUs"
+          >
+            Về chúng tôi
+          </NavLink>
+          <NavLink
+            className={`block p-4 text-center ${isActive("/contact")}`}
+            to="/contact"
+          >
+            Liên hệ
+          </NavLink>
+        </div>
+      )}
+
+      <div className="flex items-center gap-4 ml-auto">
         <img
           className="w-[20px] h-[20px]"
           src="../src/assets/images/VN.png"
-          alt=""
+          alt="VN Flag"
         />
         <select name="" id="" className="border border-white">
           <option value="VN">VN</option>
@@ -114,12 +148,11 @@ export default function Header() {
           <option value="US">US</option>
           <option value="TQ">TQ</option>
         </select>
-        <p className="text-gray-300">|</p>
+
         {userData ? (
           <div className="flex items-center gap-4">
-            {/* Hiển thị avatar và tên */}
             <img
-              className="w-[40px] h-[40px] rounded-full  cursor-pointer"
+              className="w-[40px] h-[40px] rounded-full cursor-pointer"
               src={userData.avatar || "/assets/images/default-avatar.png"}
               onMouseEnter={() => setIsOpen(true)}
               onMouseLeave={() => setIsOpen(false)}
@@ -157,7 +190,7 @@ export default function Header() {
                     <Link
                       to={`${
                         userData.role === "candidate"
-                          ? "/user"
+                          ? "/private"
                           : userData.role === "enterprise"
                           ? "/enterprice"
                           : "/403"
@@ -166,7 +199,6 @@ export default function Header() {
                       Thông tin cá nhân
                     </Link>
                   </div>
-
                   <p className="px-4 py-2 text-left font-medium cursor-pointer hover:bg-gray-100">
                     Cài đặt
                   </p>
@@ -183,62 +215,60 @@ export default function Header() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <path
-                      d="M11.627 9.74668L13.3336 8.04001L11.627 6.33334"
-                      stroke="#BC2228"
-                      stroke-width="1.5"
-                      stroke-miterlimit="10"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M6.50586 8.04001H13.2859"
-                      stroke="#BC2228"
-                      stroke-width="1.5"
-                      stroke-miterlimit="10"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M7.83919 13.3333C4.89253 13.3333 2.50586 11.3333 2.50586 7.99999C2.50586 4.66666 4.89253 2.66666 7.83919 2.66666"
-                      stroke="#BC2228"
-                      stroke-width="1.5"
-                      stroke-miterlimit="10"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
+                    <g id="vuesax/linear/logout">
+                      <g id="logout">
+                        <path
+                          id="Vector"
+                          d="M11.627 9.74668L13.3336 8.04001L11.627 6.33334"
+                          stroke="#BC2228"
+                          stroke-width="1.5"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          id="Vector_2"
+                          d="M6.50586 8.04001H13.2859"
+                          stroke="#BC2228"
+                          stroke-width="1.5"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          id="Vector_3"
+                          d="M7.83919 13.3333C4.89253 13.3333 2.50586 11.3333 2.50586 7.99999C2.50586 4.66666 4.89253 2.66666 7.83919 2.66666"
+                          stroke="#BC2228"
+                          stroke-width="1.5"
+                          stroke-miterlimit="10"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                    </g>
                   </svg>
 
-                  <p>Đăng xuất</p>
+                  <span>Đăng xuất</span>
                 </div>
               </div>
             )}
           </div>
         ) : (
-          <>
-            <div className="flex justify-center items-center text-center">
-              <Link to="/register">
-                <button className="w-[80px] text-[14px] h-[40px] text-[#848484]">
-                  Đăng ký
-                </button>
-              </Link>
-              <Link to="/login">
-                <button className="bg-[#AB1F24] text-[14px] text-white w-[100px] h-[40px] rounded-[8px]">
-                  Đăng nhập
-                </button>
-              </Link>
-            </div>
-          </>
+          <div className="flex items-center gap-2">
+            <Link to={"/login"}>
+              <button className="bg-blue-500 text-white p-2 rounded">
+                Login
+              </button>
+            </Link>
+          </div>
         )}
       </div>
 
       <Modal
-        title="Đăng xuất"
+        title="Xác nhận"
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
-        okText="Đồng ý"
-        cancelText="Hủy"
       >
         <p>Bạn có chắc chắn muốn đăng xuất không?</p>
       </Modal>
