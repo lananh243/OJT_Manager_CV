@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { Form, Input, Modal, DatePicker, TimePicker, Select } from "antd";
-import type { PopconfirmProps } from 'antd';
-import { Button, message, Popconfirm } from 'antd';
+import type { PopconfirmProps } from "antd";
+import { Button, message, Popconfirm } from "antd";
 import dayjs from "dayjs";
 // Import img
 import LogoCompany from "../../assets/images/IMG.png";
@@ -28,7 +28,7 @@ export default function CalenderBusiness() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editCalendar, setEditCalendar] = useState<Calendar | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [recordsPerPage, setRecordPerPage] = useState(3);
+  const [recordsPerPage, setRecordPerPage] = useState(6);
   const showModal = () => {
     setIsModalOpen(true);
   };
@@ -48,8 +48,8 @@ export default function CalenderBusiness() {
   // State data input
   const [formData, setFormData] = useState({
     title: "",
-    cv: "",
-    date: "",
+    meetingLink: "",
+    createAt: "",
     meetingStartTime: "",
     meetingEndTime: "",
     location: "",
@@ -69,6 +69,8 @@ export default function CalenderBusiness() {
   }, [dispatch]);
 
   const calendarDetail = useSelector((state: any) => state.calendar.calendar);
+  console.log(1234,calendarDetail);
+  
 
   // Thêm Lịch
   const handleSubmit = async () => {
@@ -77,8 +79,8 @@ export default function CalenderBusiness() {
       setIsModalOpen(false);
       setFormData({
         title: "",
-        cv: "",
-        date: "",
+        meetingLink: "",
+        createAt: "",
         meetingStartTime: "",
         meetingEndTime: "",
         location: "",
@@ -96,8 +98,8 @@ export default function CalenderBusiness() {
     setEditCalendar(calendar);
     setFormData({
       title: calendar.title,
-      cv: calendar.cv,
-      date: calendar.date,
+      meetingLink: calendar.meetingLink,
+      createAt: calendar.createAt,
       meetingStartTime: calendar.meetingStartTime,
       meetingEndTime: calendar.meetingEndTime,
       location: calendar.location,
@@ -105,14 +107,15 @@ export default function CalenderBusiness() {
     setIsModalOpen(true);
   };
 
-  const handleUpdate = async () => {console.log(editCalendar);
+  const handleUpdate = async () => {
+    console.log(editCalendar);
 
     if (editCalendar) {
       const bodyPayload = {
         id: editCalendar.id,
         title: formData.title,
-        cv: formData.cv,
-        date: formData.date,
+        meetingLink: formData.meetingLink,
+        createAt: formData.createAt,
         meetingStartTime: formData.meetingStartTime,
         meetingEndTime: formData.meetingEndTime,
         location: formData.location,
@@ -125,8 +128,8 @@ export default function CalenderBusiness() {
         setEditCalendar(null);
         setFormData({
           title: "",
-          cv: "",
-          date: "",
+          meetingLink: "",
+          createAt: "",
           meetingStartTime: "",
           meetingEndTime: "",
           location: "",
@@ -152,7 +155,7 @@ export default function CalenderBusiness() {
         console.error(error);
       }
     };
-  
+
     Modal.confirm({
       title: "Xác nhận xóa lịch",
       content: "Bạn có chắc chắn muốn xóa lịch này không?",
@@ -161,7 +164,6 @@ export default function CalenderBusiness() {
       onOk: confirmDelete,
     });
   };
-  
 
   // Ham phan trang
   const totalInterviews = calendarDetail.length;
@@ -185,10 +187,10 @@ export default function CalenderBusiness() {
   const handleSelectPage = (page: number) => {
     setCurrentPage(page);
   };
-  
 
   return (
     <>
+    <Header/>
       <div className="flex">
         <MenuEnterprise />
 
@@ -219,7 +221,9 @@ export default function CalenderBusiness() {
                   <div
                     key={calendar.id}
                     className="bg-[#FFFFFF] w-[282px] rounded-lg p-5"
-                  > {/* Phan dau */}
+                  >
+                    {" "}
+                    {/* Phan dau */}
                     <div
                       className="flex items-start gap-3 h-[68px]"
                       style={{ borderBottom: "1px solid #DDDDDD" }}
@@ -241,7 +245,6 @@ export default function CalenderBusiness() {
                         </p>
                       </div>
                     </div>
-
                     {/* Phan body */}
                     <div className="mt-4 flex flex-col gap-2 items-start">
                       {/* Ten ung vien */}
@@ -273,7 +276,7 @@ export default function CalenderBusiness() {
                         </div>
 
                         <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
-                          CV:
+                        meetingLink:
                         </div>
                         <div className="text-[#3D3D3D] font-normal text-sm ml-3 truncate overflow-hidden whitespace-nowrap w-44">
                           {calendar.meetingLink}
@@ -289,11 +292,11 @@ export default function CalenderBusiness() {
                             className="w-full h-full object-cover"
                           />
                         </div>
-            <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
+                        <div className="text-[#2D2C2C] font-semibold text-sm ml-[2px]">
                           Ngày:
                         </div>
                         <div className="text-[#3D3D3D] font-normal text-sm ml-3">
-                          {calendar.date}
+                          {calendar.createAt}
                         </div>
                       </div>
 
@@ -333,7 +336,6 @@ export default function CalenderBusiness() {
                         </div>
                       </div>
                     </div>
-
                     {/* Footer */}
                     <div className="flex gap-4 mt-6">
                       <button
@@ -357,7 +359,8 @@ export default function CalenderBusiness() {
           <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[600px] ">
             <div className="flex items-center space-x-2">
               {[...Array(totalPages)].map((_, index) => (
-                <button className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
+                <button
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
                   onClick={() => handleSelectPage(index + 1)}
                 >
                   {index + 1}
@@ -413,13 +416,13 @@ export default function CalenderBusiness() {
                 <DatePicker
                   className="h-11"
                   value={
-                    formData.date ? dayjs(formData.date, "DD/MM/YYYY") : null
+                    formData.createAt ? dayjs(formData.createAt, "DD/MM/YYYY") : null
                   }
                   format="DD/MM/YYYY"
-                  onChange={(date) =>
+                  onChange={(createAt) =>
                     handleChangeInput(
-                      "date",
-                      date ? date.format("DD/MM/YYYY") : ""
+                      "createAt",
+                      createAt ? createAt.format("DD/MM/YYYY") : ""
                     )
                   }
                 />
@@ -441,7 +444,8 @@ export default function CalenderBusiness() {
                   }
                   format="HH:mm"
                   onChange={(meetingStartTime) =>
-                    handleChangeInput( "meetingStartTime",
+                    handleChangeInput(
+                      "meetingStartTime",
                       meetingStartTime ? meetingStartTime.format("HH:mm") : ""
                     )
                   }
@@ -541,6 +545,7 @@ export default function CalenderBusiness() {
           </div>
         </Form>
       </Modal>
+      <Footer/>
     </>
   );
 }

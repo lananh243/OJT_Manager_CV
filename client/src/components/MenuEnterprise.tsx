@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { NavLink, useParams } from "react-router-dom";
 export default function MenuEnterprise() {
   const { id } = useParams();
+  console.log(id);
   
   return (
     <>
@@ -64,7 +65,7 @@ export default function MenuEnterprise() {
               className="flex flex-col gap-2 border-none w-[338px]"
             >
               <NavLink
-                to="/calendarBusiness"
+                to={`/calendarBusiness/${id}`}
                 className="flex gap-[12px] items-center p-3 rounded-md transition-all hover:bg-red-50"
               >
                 <img

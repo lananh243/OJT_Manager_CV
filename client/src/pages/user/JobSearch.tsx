@@ -28,8 +28,6 @@ export default function JobSearch() {
     (state: any) => state.profileCv.profileCvs
   );
 
-  console.log("111111111111", allJob);
-
   useEffect(() => {
     dispatch(getAllCandidateCv());
   }, [dispatch]);

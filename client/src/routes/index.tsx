@@ -34,6 +34,7 @@ import EditInfoBusiness from "@/pages/enterprise/EditInfoBusiness";
 import IntroduceProfile from "@/pages/enterprise/IntroduceProfile";
 import EditRecruitment from "@/pages/enterprise/EditRecruitment";
 import Jobs from "@/pages/admin/Jobs";
+import AddRecruitment from "@/pages/enterprise/AddRecruitment";
 
 // import CVManager from "../pages/admin/CVmanager";
 // import ChangeInfoCandidate from "../pages/user/ChangeInfocandidate";
@@ -85,6 +86,7 @@ export const routes = createBrowserRouter([
     children: [
       { index: true, element: <InfoBusiness /> },
       { path: "homepageBusiness", element: <HomepageBusiness /> },
+
       { path: "calendarBusiness", element: <CalenderBusiness /> },
       { path: "recruitmentNew", element: <RecruitmentNews /> },
       {
@@ -104,6 +106,8 @@ export const routes = createBrowserRouter([
   { path: "/calendarBusiness", element: <CalenderBusiness /> },
   { path: "/recruitmentNew/:id", element: <RecruitmentNews /> },
   { path: "/edit-editRecruitment/:id", element: <EditRecruitment /> },
+  { path: "/addRecruitment/:id", element: <AddRecruitment /> },
+
 
   {
     path: "/admin/company-manager",

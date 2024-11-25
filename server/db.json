@@ -4,7 +4,7 @@
       "id": 1,
       "email": "quynh111@gmail.com",
       "userName": "quynhthinguyen",
-      "password": "123456",
+      "password": "phanh@12345",
       "role": "enterpise",
       "createAt": "2024-11-11T09:24:43.839Z",
       "updateAt": "2024-11-13T10:10:51.005Z",
@@ -156,7 +156,7 @@
       "introduction": "Là một học viện đào tạo CNTT",
       "websiteUrl": "",
       "facebookUrl": "",
-      "address": "Mỹ",
+      "address": "Hà Nội",
       "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
       "avatarUrl": "",
       "zaloUrl": "",
@@ -355,6 +355,7 @@
   "jobs": [
     {
       "id": 1,
+      "companyId": 1,
       "enterpise": {
         "id": 2,
         "name": "Công ty TNHH Rikkei Soft",
@@ -376,7 +377,9 @@
         "status": "active"
       },
       "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": ["Fresher"],
+      "positionEmployee": [
+        "Fresher"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
       "gender": "Không yêu cầu",
@@ -385,13 +388,15 @@
       "rank": "Nhân viên",
       "salaryFrom": 200,
       "salaryTo": 600,
+      "numberPeople": 10,
       "companyUrl": "https://www.xyzcorp.com",
       "thumbnail": "../src/assets/images/Group1-IMG.jpg",
       "flagImage": "../src/assets/images/JP.jpg",
       "experion": "1-3 năm",
+      "currency": "us",
       "profession": "Lập trình viên",
       "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
+      "requirement": "- Có kinh nghiệm làm việc với Java tối thiểu 3 năm\n- zxcv",
       "interest": "Được nghỉ thứ 7 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T12:15:00.000Z",
@@ -400,6 +405,7 @@
     },
     {
       "id": 2,
+      "companyId": 1,
       "enterpise": {
         "id": 1,
         "name": "Công ty TNHH Rikkei Education",
@@ -414,6 +420,7 @@
         "avatarUrl": "",
         "zaloUrl": "",
         "taxCode": "Mã số thuế",
+        "currency": "us",
         "phone": "0899675651",
         "email": "enterprise01@gmail.com",
         "businessLicense": "Giấy phép kinh doanh",
@@ -421,7 +428,9 @@
         "status": "pending"
       },
       "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
       "gender": "Không yêu cầu",
@@ -435,16 +444,20 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "experion": "1-3 năm",
       "profession": "Quản trị hệ thống",
+      "currency": "us",
+      "numberPeople": 10,
       "workingTime": "Từ thứ 3 đến thứ 7",
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
       "createAt": "2024-05-02T10:00:00Z",
       "updateAt": "2024-11-15T13:00:00.000Z",
       "expireAt": "2024-10-01T15:00:00Z",
-      "status": "pending"
+      "img": "",
+      "status": "active"
     },
     {
       "id": 3,
+      "companyId": 1,
       "enterpise": {
         "id": 1,
         "name": "Công ty TNHH Rikkei Education",
@@ -466,7 +479,10 @@
         "status": "active"
       },
       "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
-      "positionEmployee": ["Fresher", "Junior"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
       "gender": "Không yêu cầu",
@@ -480,6 +496,7 @@
       "flagImage": "../src/assets/images/JP.jpg",
       "experion": "2 - 4 năm",
       "profession": "Quản trị cơ sở dữ liệu",
+      "numberPeople": 10,
       "workingTime": "Từ thứ 3 đến thứ 7",
       "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
       "interest": "Được nghỉ thứ 2 và chủ nhật",
@@ -490,6 +507,7 @@
     },
     {
       "id": 4,
+      "companyId": 2,
       "enterpise": {
         "id": 2,
         "name": "Công ty TNHH Rikkei Soft",
@@ -511,7 +529,9 @@
         "status": "pending"
       },
       "title": " Marketing Excutive (Korea)",
-      "positionEmployee": ["Junior"],
+      "positionEmployee": [
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
       "gender": "Không yêu cầu",
@@ -535,6 +555,7 @@
     },
     {
       "id": 5,
+      "companyId": 2,
       "enterpise": {
         "id": 2,
         "name": "Công ty TNHH Rikkei Soft",
@@ -556,7 +577,11 @@
         "status": "pending"
       },
       "title": "  Business Analyst (Global Market)",
-      "positionEmployee": ["Fresher", "Junior", "Middle", "+1"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior",
+        "Middle"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Nhật Bản",
       "gender": "Không yêu cầu",
@@ -580,6 +605,7 @@
     },
     {
       "id": 6,
+      "companyId": 2,
       "enterpise": {
         "id": 2,
         "name": "Công ty TNHH Rikkei Soft",
@@ -601,7 +627,9 @@
         "status": "active"
       },
       "title": " Senior Java and zOS SW Engineers",
-      "positionEmployee": ["Senior"],
+      "positionEmployee": [
+        "Senior"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Mỹ",
       "gender": "Không yêu cầu",
@@ -625,6 +653,7 @@
     },
     {
       "id": 7,
+      "companyId": 7,
       "enterpise": {
         "id": 3,
         "name": "Công ty TNHH Rikkei Education",
@@ -646,7 +675,10 @@
         "status": "active"
       },
       "title": "Tuyển dụng kỹ sư CAD làm việc tại Tokyo",
-      "positionEmployee": ["Fresher", "Junior", "+1"],
+      "positionEmployee": [
+        "Fresher",
+        "Junior"
+      ],
       "description": "Develop and maintain software applications",
       "address": "Mỹ",
       "gender": "Không yêu cầu",
@@ -669,121 +701,313 @@
       "status": "approved"
     },
     {
-      "id": 8,
       "enterpise": {
-        "id": 3,
-        "name": "Công ty TNHH Rikkei Education",
-        "deleteAt": "",
-        "companySize": "100 - 200",
-        "industry": "Giáo dục",
-        "introduction": "Là một học viện đào tạo CNTT",
-        "websiteUrl": "",
-        "facebookUrl": "",
-        "address": "Mỹ",
-        "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
-        "avatarUrl": "",
-        "zaloUrl": "",
-        "taxCode": "Mã số thuế",
-        "phone": "0899675651",
-        "email": "enterprise01@gmail.com",
-        "businessLicense": "Giấy phép kinh doanh",
-        "enterpriseAddressId": 1,
-        "status": "active"
+        "id": 2,
+        "email": "pphuonganh22@gmail.com",
+        "enterpriseId": 1,
+        "address": "Quang Ninh",
+        "phone": "09876567999",
+        "verifyCompany": "0",
+        "taxCode": "2222",
+        "size": "134567999",
+        "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
+        "name": "Công ty TNHH Rikkei Hoang",
+        "status": "Approved"
       },
-      "title": "Junior/Middle VueJS",
-      "positionEmployee": ["Fresher", "Junior"],
-      "description": "Develop and maintain software applications",
-      "address": "Việt Nam",
-      "gender": "Không yêu cầu",
-      "totalCandidate": 3,
-      "type": "Toàn thời gian ",
+      "companyId": 2,
+      "title": "lananh",
+      "positionEmployee": [
+        "Fresher",
+        "Junior"
+      ],
+      "description": "ffgssg",
+      "address": "ha noi",
+      "gender": "Nam",
+      "type": "Hợp đồng",
+      "currency": "Man",
       "rank": "Nhân viên",
-      "salaryFrom": 300,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "thumbnail": "../src/assets/images/Goup2-IMG.png",
-      "flagImage": "../src/assets/images/VN.svg",
-      "experion": "2 - 4 năm",
-      "profession": "Chuyên viên thực tế ảo",
-      "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-      "interest": "Được nghỉ thứ 7 và chủ nhật",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-11-15T14:15:00.000Z",
-      "expireAt": "2024-10-01T15:00:00Z",
-      "status": "approved"
+      "numberPeople": "12",
+      "salaryFrom": "12000",
+      "salaryTo": "34000",
+      "companyUrl": "",
+      "thumbnail": "Avatar.png",
+      "flagImage": "",
+      "profession": "",
+      "workingTime": "Từ thứ 3 đến thứ 7",
+      "requirement": "456u7ijyhtgrfds",
+      "interest": "dfertrg",
+      "createAt": "2024-11-23T16:06:56.597Z",
+      "updateAt": "",
+      "expireAt": "2025-01-23",
+      "status": "pending",
+      "id": 15
     },
     {
-      "id": 9,
       "enterpise": {
-        "id": 3,
-        "name": "Công ty TNHH Rikkei Education",
-        "deleteAt": "",
-        "companySize": "100 - 200",
-        "industry": "Giáo dục",
-        "introduction": "Là một học viện đào tạo CNTT",
-        "websiteUrl": "",
-        "facebookUrl": "",
-        "address": "Mỹ",
-        "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FDTA.png?alt=media&token=958a86de-e935-42d6-9141-e075af2b787c",
-        "avatarUrl": "",
-        "zaloUrl": "",
-        "taxCode": "Mã số thuế",
-        "phone": "0899675651",
-        "email": "enterprise01@gmail.com",
-        "businessLicense": "Giấy phép kinh doanh",
-        "enterpriseAddressId": 1,
-        "status": "active"
+        "id": 2,
+        "email": "pphuonganh22@gmail.com",
+        "enterpriseId": 1,
+        "address": "Quang Ninh",
+        "phone": "09876567999",
+        "verifyCompany": "0",
+        "taxCode": "2222",
+        "size": "134567999",
+        "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
+        "name": "Công ty TNHH Rikkei Hoang",
+        "status": "Approved"
       },
-      "title": "Senior .NET Developer (Rikkei Huế)",
-      "positionEmployee": ["Fresher", "Junior", "Middle"],
-      "description": "Develop and maintain software applications",
-      "address": "Việt Nam",
-      "gender": "Không yêu cầu",
-      "totalCandidate": 3,
-      "type": "Toàn thời gian ",
+      "companyId": 2,
+      "title": "company new",
+      "positionEmployee": [
+        "Fresher",
+        "Senior"
+      ],
+      "description": "ertryrtyy",
+      "address": "American",
+      "gender": "Nữ",
+      "type": "Tạm thời",
+      "currency": "Man",
       "rank": "Nhân viên",
-      "salaryFrom": 300,
-      "salaryTo": 500,
-      "companyUrl": "https://www.xyzcorp.com",
-      "thumbnail": "../src/assets/images/Group1-IMG.jpg",
-      "flagImage": "../src/assets/images/VN.svg",
-      "experion": "2 - 4 năm",
-      "profession": "Quản trị hệ thống",
+      "numberPeople": "90",
+      "salaryFrom": "12000",
+      "salaryTo": "20000",
+      "companyUrl": "",
+      "thumbnail": "IMG@2x.png",
+      "flagImage": "",
+      "profession": "",
+      "workingTime": "Từ thứ 3 đến thứ 6",
+      "requirement": "456u7ijyhtgrfds",
+      "interest": "luong cao",
+      "createAt": "2024-11-23T16:39:50.154Z",
+      "updateAt": "",
+      "expireAt": "2025-02-27",
+      "status": "pending",
+      "id": 16
+    },
+    {
+      "enterpise": {
+        "id": 2,
+        "email": "pphuonganh22@gmail.com",
+        "enterpriseId": 1,
+        "address": "Quang Ninh",
+        "phone": "09876567999",
+        "verifyCompany": "0",
+        "taxCode": "2222",
+        "size": "134567999",
+        "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
+        "name": "Công ty TNHH Rikkei Hoang",
+        "status": "Approved"
+      },
+      "companyId": 2,
+      "title": "company phanh",
+      "positionEmployee": [
+        "Fresher",
+        "Junior"
+      ],
+      "description": "jhhhhd",
+      "address": "Nhật Bản",
+      "gender": "Nữ",
+      "type": "Bán thời gian",
+      "currency": "USD",
+      "rank": "Nhân viên",
+      "numberPeople": "12",
+      "salaryFrom": "2000",
+      "salaryTo": "4000",
+      "companyUrl": "",
+      "thumbnail": "IMG@2x.png",
+      "flagImage": "",
+      "profession": "",
+      "workingTime": "Từ thứ 3 đến thứ 6",
+      "requirement": "ijlijjl",
+      "interest": "hkhhkku",
+      "createAt": "2024-11-23T16:41:29.228Z",
+      "updateAt": "",
+      "expireAt": "2024-11-28",
+      "status": "pending",
+      "id": 17
+    },
+    {
+      "enterpise": {
+        "id": 1,
+        "email": "pphuonganh@gmail.com",
+        "enterpriseId": 1,
+        "address": [
+          "nghe an"
+        ],
+        "phone": "09876567",
+        "verifyCompany": "0",
+        "taxCode": "122345",
+        "size": 134567,
+        "img": "",
+        "name": "Công ty TNHH Rikkei Phanh",
+        "status": "Approved"
+      },
+      "companyId": 1,
+      "title": "CMC Global",
+      "positionEmployee": [
+        "Junior",
+        "Fresher"
+      ],
+      "description": "wertyuiojkhgfdtrs",
+      "address": "ha noi",
+      "gender": "",
+      "type": "Hợp đồng",
+      "currency": "Man",
+      "rank": "Nhân viên",
+      "numberPeople": "300",
+      "salaryFrom": "11000",
+      "salaryTo": "33000",
+      "companyUrl": "",
+      "thumbnail": "",
+      "flagImage": "",
+      "profession": "",
+      "workingTime": "Full tuần",
+      "requirement": "456u7ijyhtgrfds",
+      "interest": "dfertrg",
+      "createAt": "2024-11-24T10:27:24.060Z",
+      "updateAt": "",
+      "expireAt": "2024-11-20",
+      "status": "pending",
+      "id": 18
+    },
+    {
+      "enterpise": {
+        "id": 1,
+        "email": "pphuonganh@gmail.com",
+        "enterpriseId": 1,
+        "address": [
+          "nghe an"
+        ],
+        "phone": "09876567",
+        "verifyCompany": "0",
+        "taxCode": "122345",
+        "size": 134567,
+        "img": "",
+        "name": "Công ty TNHH Rikkei Phanh",
+        "status": "Approved"
+      },
+      "companyId": 1,
+      "title": "company lananh",
+      "positionEmployee": [
+        "Junior"
+      ],
+      "description": "wertyuiojkhgfdtrs",
+      "address": "Nhật Bản",
+      "gender": "Nữ",
+      "type": "Bán thời gian",
+      "currency": "VND",
+      "rank": "Nhân viên",
+      "numberPeople": "123",
+      "salaryFrom": "1200000",
+      "salaryTo": "3300000",
+      "companyUrl": "",
+      "thumbnail": "",
+      "flagImage": "",
+      "profession": "",
       "workingTime": "Từ thứ 2 đến thứ 6",
-      "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
-      "interest": "Được nghỉ thứ 7 và chủ nhật",
-      "createAt": "2024-05-02T10:00:00Z",
-      "updateAt": "2024-11-20T12:00:00.000Z",
-      "expireAt": "2024-10-01T15:00:00Z",
-      "status": "approved"
+      "requirement": "ijlijjl",
+      "interest": "luong cao",
+      "createAt": "2024-11-25T00:59:05.529Z",
+      "updateAt": "",
+      "expireAt": "2024-11-21",
+      "status": "pending",
+      "id": 19
     }
   ],
   "companies": [
     {
       "id": 1,
-      "name": "Công ty TNHH Rikkei Education",
-      "status": "Pending"
+      "email": "pphuonganh@gmail.com",
+      "enterpriseId": 1,
+      "address": [
+        "nghe an"
+      ],
+      "phone": "09876567",
+      "verifyCompany": "0",
+      "taxCode": "122345",
+      "size": 134567,
+      "img": "",
+      "name": "Công ty TNHH Rikkei Phanh",
+      "status": "Approved"
     },
     {
       "id": 2,
-      "name": "Công ty Cổ phần Rikkeisoft",
+      "email": "pphuonganh22@gmail.com",
+      "enterpriseId": 1,
+      "address": "Quang Ninh",
+      "phone": "09876567999",
+      "verifyCompany": "0",
+      "taxCode": "2222",
+      "size": "134567999",
+      "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
+      "name": "Công ty TNHH Rikkei Hoang",
       "status": "Approved"
     },
     {
       "id": 3,
+      "email": "pphuonganh@gmail.com",
+      "enterpriseId": 1,
+      "address": [
+        "nghe an"
+      ],
+      "phone": "09876567",
+      "verifyCompany": "0",
+      "taxCode": "122345",
+      "size": 134567,
+      "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
       "name": "Công ty TNHH Rikkei Education",
       "status": "Pending"
     },
     {
       "id": 4,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
+      "email": "pphuonganh@gmail.com",
+      "enterpriseId": 1,
+      "address": [
+        "nghe an"
+      ],
+      "phone": "09876567",
+      "verifyCompany": "0",
+      "taxCode": "122345",
+      "size": 134567,
+      "img": "https://yt3.googleusercontent.com/Lf0Ibg41b4ygnXSChUtHkDf2PqBrfIWa-n6tmumVWP4rn9FSFlffxAlwrWuhtJiuiC7pXG9t=s900-c-k-c0x00ffffff-no-rj",
+      "name": "Công ty TNHH Rikkei Education",
+      "status": "Pending"
     },
     {
-      "id": 5,
-      "name": "Công ty Cổ phần Rikkeisoft",
-      "status": "Approved"
+      "name": "",
+      "email": "",
+      "address": "",
+      "phone": "",
+      "taxCode": "",
+      "size": "",
+      "img": null,
+      "verifyCompany": "",
+      "status": "Pending",
+      "id": 5
+    },
+    {
+      "name": "",
+      "email": "",
+      "address": "",
+      "phone": "",
+      "taxCode": "",
+      "size": "",
+      "img": null,
+      "verifyCompany": "",
+      "status": "Pending",
+      "id": 6
+    },
+    {
+      "name": "",
+      "email": "",
+      "address": "",
+      "phone": "",
+      "taxCode": "",
+      "size": "",
+      "img": null,
+      "verifyCompany": "",
+      "status": "Pending",
+      "id": 7
     }
   ],
   "job-saved": [],
@@ -813,7 +1037,9 @@
           "status": "active"
         },
         "title": "SE/BrSE (Outsystem) làm việc tại Tokyo/Nagoya",
-        "positionEmployee": ["Junior"],
+        "positionEmployee": [
+          "Junior"
+        ],
         "description": "Develop and maintain software applications",
         "address": "Nhật Bản",
         "gender": "Không yêu cầu",
@@ -835,6 +1061,134 @@
         "expireAt": "2024-10-01T15:00:00Z",
         "status": "active"
       },
+      "id": 2
+    },
+    {
+      "idUser": 2,
+      "jobs": {
+        "id": 5,
+        "enterpise": {
+          "id": 2,
+          "name": "Công ty TNHH Rikkei Soft",
+          "deleteAt": "",
+          "companySize": "300 - 200",
+          "industry": "Giáo dục",
+          "introduction": "Là một học viện đào tạo CNTT",
+          "websiteUrl": "",
+          "facebookUrl": "",
+          "address": "Hà Nội",
+          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
+          "avatarUrl": "",
+          "zaloUrl": "",
+          "taxCode": "Mã số thuế",
+          "phone": "04567897",
+          "email": "enterprise02@gmail.com",
+          "businessLicense": "Giấy phép kinh doanh",
+          "enterpriseAddressId": 2,
+          "status": "inactive"
+        },
+        "title": "  Business Analyst (Global Market)",
+        "positionEmployee": [
+          "Fresher",
+          "Junior",
+          "Middle",
+          "+1"
+        ],
+        "description": "Develop and maintain software applications",
+        "address": "Nhật Bản",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 1,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 200,
+        "salaryTo": 600,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "experion": "2 - 4 năm",
+        "profession": "Quản trị hệ thống",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 4 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-11-15T13:15:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "active"
+      },
+      "id": 3
+    }
+  ],
+  "interview-booking": [
+    {
+      "id": 2,
+      "meetingLink": "phanh.com",
+      "createAt": "06/11/2024",
+      "meetingStartTime": "03:00",
+      "meetingEndTime": "06:00"
+    },
+    {
+      "id": 3,
+      "meetingLink": "phanh.com",
+      "createAt": "06/11/2024",
+      "meetingStartTime": "03:00",
+      "meetingEndTime": "06:00"
+    },
+    {
+      "id": 4,
+      "meetingLink": "phanh.com",
+      "createAt": "06/11/2024",
+      "meetingStartTime": "03:00",
+      "meetingEndTime": "06:00"
+    },
+    {
+      "idUser": 1,
+      "job": {
+        "id": 1,
+        "enterpise": {
+          "id": 2,
+          "name": "Công ty TNHH Rikkei Soft",
+          "deleteAt": "",
+          "companySize": "300 - 200",
+          "industry": "Giáo dục",
+          "introduction": "Là một học viện đào tạo CNTT",
+          "websiteUrl": "",
+          "facebookUrl": "",
+          "address": "Hà Nội",
+          "bannerUrl": "https://firebasestorage.googleapis.com/v0/b/m26-project-24752.appspot.com/o/enterprises%2FLink2.png?alt=media&token=08d7fd04-7f34-4d73-918e-fe659c0fd860",
+          "avatarUrl": "",
+          "zaloUrl": "",
+          "taxCode": "Mã số thuế",
+          "phone": "04567897",
+          "email": "enterprise02@gmail.com",
+          "businessLicense": "Giấy phép kinh doanh",
+          "enterpriseAddressId": 2,
+          "status": "inactive"
+        },
+        "title": "Sales IT làm việc tại Tokyo - Nagoya - Osaka",
+        "positionEmployee": [
+          "Fresher"
+        ],
+        "description": "Develop and maintain software applications",
+        "address": "Nhật Bản",
+        "gender": "Không yêu cầu",
+        "totalCandidate": 2,
+        "type": "Toàn thời gian ",
+        "rank": "Nhân viên",
+        "salaryFrom": 200,
+        "salaryTo": 600,
+        "companyUrl": "https://www.xyzcorp.com",
+        "thumbnail": "../src/assets/images/Group1-IMG.jpg",
+        "flagImage": "../src/assets/images/JP.jpg",
+        "experion": "1-3 năm",
+        "profession": "Lập trình viên",
+        "workingTime": "Từ thứ 2 đến thứ 6",
+        "requirement": "Có kinh nghiệm làm việc với Java tối thiểu 3 năm",
+        "interest": "Được nghỉ thứ 7 và chủ nhật",
+        "createAt": "2024-05-02T10:00:00Z",
+        "updateAt": "2024-11-15T12:15:00.000Z",
+        "expireAt": "2024-10-01T15:00:00Z",
+        "status": "pending"
+      },
       "status": "pending",
       "createAt": "",
       "note": "",
@@ -846,7 +1200,7 @@
       "cancelAt": "",
       "cancelReson": "",
       "awaitUntilInterviewDatAt": "",
-      "id": 1
+      "id": 5
     },
     {
       "idUser": 2,

@@ -11,12 +11,32 @@ import {
 import MenuEnterprise from "../../components/MenuEnterprise";
 import { useNavigate, useParams } from "react-router-dom";
 import useDebounce from "@/hooks/useDebounce";
+import { getAllJob } from "@/services/job.service";
+import { Job } from "@/interface/job/job";
 
 export default function RecruitmentNews() {
   const { id } = useParams();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [recordsPerPage, setRecordPerPage] = useState(3);
+  const [search, setSearch] = useState<string>("");
+  const [filterJobs, setFilterJobs] = useState<string>("");
+  const listJob = useSelector((state: any) => state.job.jobs);
+  console.log(listJob);
+  // loc
+  const filterJob = listJob.filter((item: Job) => {
+    const isCompanyMatch = item.companyId === Number(id);
+    const isSearchMatch = item.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+    if (filterJobs === "all") {
+      return isCompanyMatch && isSearchMatch;
+    }
+    return isCompanyMatch&&isSearchMatch&&item.status===filterJobs
+  });
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [search, setSearch] = useState<string>("");
+
   const handleSearch = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
     // await dispatch(searchRecruitment(e.target.value));
@@ -37,6 +57,9 @@ export default function RecruitmentNews() {
     dispatch(searchRecruitment(debounceSearch));
   }, [dispatch, debounceSearch]);
 
+  useEffect(() => {
+    dispatch(getAllJob());
+  }, [dispatch]);
   // xoa va modal xoa
   const handleDelete = async (id: number) => {
     const confirmDelete = async () => {
@@ -63,8 +86,42 @@ export default function RecruitmentNews() {
     navigate(`/edit-editRecruitment/${id}`);
   };
 
+  //addRecruitment
+  const handleAdd = () => {
+    navigate(`/addRecruitment/${id}`);
+  };
+  // loc
+  const handleFilter = (status: string) => {
+    setFilterJobs(status);
+    
+  };
+
+  // Ham phan trang
+  const totalInterviews = filterJob.length;
+  const totalPages = Math.ceil(totalInterviews / recordsPerPage);
+  const startIndex = (currentPage - 1) * recordsPerPage;
+  const endIndex = startIndex + recordsPerPage;
+  const currentInterviews = filterJob.slice(startIndex, endIndex);
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handleSelectPage = (page: number) => {
+    setCurrentPage(page);
+  };
+
   return (
     <>
+    <Header/>
       <div className="flex">
         <MenuEnterprise />
         <div className="bg-gray-100 w-full">
@@ -72,40 +129,37 @@ export default function RecruitmentNews() {
             <h1 className="text-2xl font-semibold">Quản lý tin tuyển dụng</h1>
 
             <div className="flex space-x-4 ">
-              <button className="px-4 py-2 text-black font-bold rounded-md">
+              <button
+                onClick={() => handleFilter("all")}
+                className="px-4 py-2 text-black font-bold rounded-md"
+              >
                 Tất cả{" "}
                 <span className="ml-1 bg-red-700 px-2 h-[22px] text-white w-[39px] rounded-full text-sm">
                   99+
                 </span>
               </button>
-              <button className="px-4 py-2 font-bold text-black-700 rounded-md">
+              <button
+                onClick={() => handleFilter("active")}
+                className="px-4 py-2 font-bold text-black-700 rounded-md"
+              >
                 Đang hiển thị{" "}
                 <span className="ml-2 bg-red-700  text-white px-2 rounded-full text-sm">
                   99+
                 </span>
               </button>
-              <button className="px-4 py-2 font-bold  text-gray-700 rounded-md">
+              <button
+                onClick={() => handleFilter("pending")}
+                className="px-4 py-2 font-bold  text-gray-700 rounded-md"
+              >
                 Đang xét duyệt{" "}
                 <span className="ml-2 bg-red-700 text-white px-2 rounded-full text-sm">
                   99+
                 </span>
               </button>
-              <button className="px-4 py-2 font-bold  text-black rounded-md">
-                Bị từ chối{" "}
-                <span className="ml-2 bg-red-700 px-2 rounded-full text-white text-sm">
-                  99+
-                </span>
-              </button>
-              <button className="px-4 py-2 font-bold text-black rounded-md">
-                Không công khai{" "}
-                <span className="ml-2 bg-red-700 px-2 rounded-full text-white text-sm">
-                  99+
-                </span>
-              </button>
             </div>
             <hr />
-            <div className="relative bg-white w-[982px] ">
-              <div className="pt-10 px-10">
+            <div className="relative  bg-white w-[982px] ">
+              <div className=" flex gap-72 pt-10 px-10">
                 <input
                   value={search}
                   onChange={handleSearch}
@@ -118,6 +172,12 @@ export default function RecruitmentNews() {
                   src="../src/assets/icons/search-normal.png"
                   alt=""
                 />
+                <button
+                  onClick={handleAdd}
+                  className="bg-red-500 w-52 rounded-lg h-10 text-white"
+                >
+                  Thêm tin tuyển dụng
+                </button>
               </div>
 
               <div className="bg-white pt-7 px-10  rounded-lg overflow-hidden">
@@ -143,7 +203,7 @@ export default function RecruitmentNews() {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {recruimentState.map((item: any, index: any) => (
+                    {currentInterviews.map((item: any, index: any) => (
                       <tr key={index}>
                         <td className="px-4 py-4 ">
                           <img
@@ -320,48 +380,43 @@ export default function RecruitmentNews() {
                   </tbody>
                 </table>
                 {/* phan trang */}
-                <div className="flex justify-end mb-5">
-                  <div className="flex items-center space-x-2">
-                    {/* <!-- Page number 1 (active) --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold">
-                      1
-                    </div>
+          <div className="flex items-center justify-center min-h-screen pb-[850px] ml-[600px] ">
+            <div className="flex items-center space-x-2">
+              {[...Array(totalPages)].map((_, index) => (
+                <button
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-400 font-semibold"
+                  onClick={() => handleSelectPage(index + 1)}
+                >
+                  {index + 1}
+                </button>
+              ))}
 
-                    {/* <!-- Page number 2 --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200 cursor-pointer">
-                      2
-                    </div>
+              {/* <!-- Previous arrow button --> */}
+              <button
+                className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer"
+                onClick={handlePrevPage}
+                disabled={currentPage === 1}
+              >
+                &lt;
+              </button>
 
-                    {/* <!-- Dots --> */}
-                    <div className="text-gray-600">...</div>
-
-                    {/* <!-- Page number 8 --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  cursor-pointer">
-                      8
-                    </div>
-
-                    {/* <!-- Page number 9 --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 hover:bg-gray-200 cursor-pointer">
-                      9
-                    </div>
-
-                    {/* <!-- Previous arrow button --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                      <img src="../src/assets/icons/arrow-left.png" alt="" />
-                    </div>
-
-                    {/* <!-- Next arrow button --> */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer">
-                      <img src="../src/assets/icons/arrow-right.png" alt="" />
-                    </div>
-                  </div>
-                </div>
+              {/* <!-- Next arrow button --> */}
+              <button
+                className="w-10 h-10 flex items-center justify-center rounded-full text-gray-500 bg-gray-200  text-xl cursor-pointer"
+                onClick={handleNextPage}
+                disabled={currentPage === totalPages}
+              >
+                &gt;
+              </button>
+            </div>
+          </div>
               </div>
             </div>
           </div>
         </div>
         {/* modal */}
       </div>
+      <Footer/>
     </>
   );
 }

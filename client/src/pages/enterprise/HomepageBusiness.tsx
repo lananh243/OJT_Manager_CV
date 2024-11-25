@@ -1,61 +1,67 @@
 import React, { useEffect, useState } from "react";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
 import { useDispatch, useSelector } from "react-redux";
-import MenuBusiness from "../../components/MenuBusiness";
 import { Link } from "react-router-dom";
 import {
   addDataCompanies,
   getAllCompanies,
 } from "@/services/companies.service";
 import { addEnterprise, getEnterprise } from "@/services/enterprise.service";
+import MenuBusiness from "../../components/MenuBusiness";
+import { Company } from "@/interface/company/Company";
+import Footer from "@/components/Footer";
 
 export default function HomepageBusiness() {
   const dispatch = useDispatch();
-  const [company, setCompany] = useState<string>("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // State quản lý dữ liệu form
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    address: "",
+    phone: "",
+    taxCode: "",
+    size: "",
+    img: null,
+  });
+  
   const getCompanies = useSelector((state: any) => state.companies.companies);
   const getEnterprises = useSelector(
     (state: any) => state.enterprised.enterprise
   );
-  console.log(getCompanies);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [companyName, setCompanyName] = useState("");
+  const userLocal = localStorage.getItem("user");
+  const getAccount = userLocal ? JSON.parse(userLocal) : {};
 
-  // Function to toggle modal visibility
+  // Tìm enterprise của user hiện tại
+  const findCompany = getEnterprises?.find(
+    (item: any) => item.userId === getAccount.id
+  );
+
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
   };
 
-  // Function to handle company name input
-  const handleCompanyNameChange = (e: any) => {
-    setCompanyName(e.target.value);
-  };
-  // add
-  const handleClickCompany = async () => {
-    const newCompany = {
-      email: "",
-      enterpriseId: findCompany.id,
-      address: [],
-      phone: "",
-      verifyCompany: "",
-      taxCode: "",
-      size: 1,
-      img: "",
-      name: company,
-      status: "Pending",
-    };
-    await dispatch(addDataCompanies(newCompany));
-    //close
-    toggleModal();
+  // Hàm cập nhật giá trị cho các trường input
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const getAccount = JSON.parse(localStorage.getItem("user") || "{}");
-  //find enterprise
-  const findCompany = getEnterprises.find(
-    (item: any) => item.userId === getAccount.id
-  );
-  console.log(findCompany);
+  // Xử lý thêm công ty
+  const handleClickCompany = async () => {
+    const newCompany = {
+      ...formData,
+      enterpriseId: findCompany?.id,
+      verifyCompany: "",
+      status: "Pending",
+    };
+
+    console.log(newCompany);
+
+    await dispatch(addDataCompanies(newCompany));
+    toggleModal(); // Đóng modal
+  };
 
   useEffect(() => {
     dispatch(getAllCompanies());
@@ -69,7 +75,7 @@ export default function HomepageBusiness() {
 
         <div className="bg-gray-100 w-full p-6">
           <div>
-            <div className=" flex justify-between">
+            <div className="flex justify-between">
               <div>
                 <h1 className="text-xl font-semibold mb-4">
                   Danh sách Doanh nghiệp
@@ -92,13 +98,13 @@ export default function HomepageBusiness() {
               </button>
             </div>
 
-            <table className="min-w-full border-collapse  rounded-2xl ">
+            <table className="min-w-full border-collapse rounded-2xl">
               <thead>
                 <tr className="bg-red-100">
-                  <th className="border  px-4 py-2 text-left text-red-700 font-medium">
+                  <th className="border px-4 py-2 text-left text-red-700 font-medium">
                     STT
                   </th>
-                  <th className="borderpx-4 py-2 text-left text-red-700 font-medium">
+                  <th className="border px-4 py-2 text-left text-red-700 font-medium">
                     Tên Doanh nghiệp
                   </th>
                   <th className="border px-4 py-2 text-left text-red-700 font-medium">
@@ -110,30 +116,30 @@ export default function HomepageBusiness() {
                 </tr>
               </thead>
               <tbody className="bg-white">
-                {/* <!-- Sample Row --> */}
-                {getCompanies.map((item: any, index: any) => (
-                  <tr className="hover:bg-gray-100">
-                    <td className=" px-4 py-2">{index + 1}</td>
-                    <td className=" px-4 py-2 text-[16px]">{item.name}</td>
-                    <td className=" px-4 py-2">
+                {getCompanies.map((item: any, index: number) => (
+                  <tr key={item.id} className="hover:bg-gray-100">
+                    <td className="px-4 py-2">{index + 1}</td>
+                    <td className="px-4 py-2 text-[16px]">{item.name}</td>
+                    <td className="px-4 py-2">
                       <span className="inline-block px-3 py-1 text-sm font-semibold text-black bg-gray-300 rounded-full">
-                        Chờ xác nhận
+                        {item.status || "Chờ xác nhận"}
                       </span>
                     </td>
                     <td className="px-4 py-2">
-                      <Link to={`/recruitmentNew/${item.id}`} >
-                        {" "}
-                        {/* Update to correct route */}
-                        <div className="flex items-center gap-[8px] text-black">
-                          Xem chi tiết
-                          <span className="ml-1 material-icons">
+                      {item.status === "Approved" ? (
+                        <Link to={`/recruitmentNew/${item.id}`}>
+                          <div className="flex items-center gap-[8px] text-black">
+                            Xem chi tiết
                             <img
                               src="../src/assets/icons/icon7.png"
                               alt="Icon"
+                              className="ml-1"
                             />
-                          </span>
-                        </div>
-                      </Link>
+                          </div>
+                        </Link>
+                      ) : (
+                        <div></div>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -148,15 +154,55 @@ export default function HomepageBusiness() {
           <div className="bg-white w-[400px] p-6 rounded-lg shadow-lg">
             <h2 className="text-xl font-semibold mb-4">Thêm Doanh Nghiệp</h2>
             <hr className="mb-6" />
-            <label className="block text-gray-700 text-sm font-bold mb-2">
-              Tên Doanh nghiệp
-            </label>
-            <input
-              type="text"
-              onChange={(e) => setCompany(e.target.value)}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-red-500 mb-4"
-              placeholder="Công ty Cổ phần Rikkeisoft"
-            />
+
+            {/* Các trường input */}
+            {[
+              { label: "Tên Doanh nghiệp", name: "name", type: "text" },
+              { label: "Email", name: "email", type: "text" },
+              { label: "Địa chỉ", name: "address", type: "text" },
+              { label: "Số điện thoại", name: "phone", type: "text" },
+              { label: "Mã số thuế", name: "taxCode", type: "text" },
+              { label: "Quy mô", name: "size", type: "text" },
+            ].map((item) => (
+              <div key={item.name} className="mb-4">
+                <label
+                  className="block text-gray-700 text-sm font-bold mb-2"
+                  htmlFor={item.name}
+                >
+                  {item.label}
+                </label>
+                <input
+                  id={item.name}
+                  name={item.name}
+                  type={item.type}
+                  onChange={handleInputChange}
+                  className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-red-500"
+                  placeholder={item.label}
+                />
+              </div>
+            ))}
+
+            <div className="mb-4">
+              <label
+                className="block text-gray-700 text-sm font-bold mb-2"
+                htmlFor="img"
+              >
+                Hình ảnh
+              </label>
+              <input
+                id="img"
+                name="img"
+                type="file"
+                onChange={(e: any) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    img: e.target.files[0],
+                  }))
+                }
+                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-red-500"
+              />
+            </div>
+
             <div className="flex justify-end gap-3">
               <button
                 onClick={toggleModal}
@@ -168,15 +214,13 @@ export default function HomepageBusiness() {
                 onClick={handleClickCompany}
                 className="bg-red-700 text-white px-4 py-2 rounded-md"
               >
-                <div className="flex gap-[6px]">
-                  <img src="../src/assets/icons/icon8.png" />
-                  <p className="text-white">Thêm Doanh nghiệp</p>
-                </div>
+                Thêm Doanh Nghiệp
               </button>
             </div>
           </div>
         </div>
       )}
+      <Footer/>
     </>
   );
 }

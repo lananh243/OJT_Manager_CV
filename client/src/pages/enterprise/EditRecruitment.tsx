@@ -8,19 +8,28 @@ import Header from "../../components/Header";
 import MenuEnterprise from "../../components/MenuEnterprise";
 import Footer from "../../components/Footer";
 import { useParams } from "react-router-dom";
+import { Currency } from "lucide-react";
 
 export default function EditRecruitment() {
+  const level = ["Fresher", "Junior", "Middle", "Senior"];
   const dispatch = useDispatch();
   const { id } = useParams();
 
   // Thêm giá trị mặc định cho `recruiment`
   const [recruiment, setRecruiment] = useState({
     title: "",
+    expireAt: "",
     address: "",
+    numberPeople: "",
+    positionEmployee: "",
     gender: "Không yêu cầu",
     type: "Toàn thời gian",
     salaryFrom: 0,
+    description: "",
+
     salaryTo: 0,
+    rank: "",
+    currency: "",
     workingTime: "",
     requirement: "",
     interest: "",
@@ -87,6 +96,28 @@ export default function EditRecruitment() {
               </div>
               <div>
                 <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
+                  Loại tiền tệ
+                </label>
+                <select className="border w-full h-10 rounded-lg" name="" id="">
+                  <option value="">USD</option>
+                  <option value="">VND</option>
+                  <option value="">Man</option>
+                </select>
+              </div>
+              <div>
+                <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
+                  Chức danh
+                </label>
+                <input
+                  type="text"
+                  name="rank"
+                  value={recruiment.rank}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
                   Địa chỉ
                 </label>
                 <input
@@ -96,6 +127,35 @@ export default function EditRecruitment() {
                   onChange={handleInputChange}
                   className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
+              </div>
+              <div>
+                <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
+                  Số người cần tuyển
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  name="numberPeople"
+                  value={recruiment.numberPeople}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
+                  Kinh nghiệm
+                </label>
+                {level.map((items: any) => (
+                  <>
+                    <input
+                      type="checkbox"
+                      name="positionEmployee"
+                      value={items}
+                      onChange={handleInputChange}
+                    />
+                    {items}
+                  </>
+                ))}
               </div>
             </div>
 
@@ -171,7 +231,29 @@ export default function EditRecruitment() {
                 className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-
+            <div>
+              <label className="block w-[2500px] text-sm font-medium text-gray-700 mb-1">
+                Thời gian hết hạn
+              </label>
+              <input
+                type="text"
+                name="expireAt"
+                value={recruiment.expireAt}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Mô tả
+              </label>
+              <textarea
+                name="description"
+                value={recruiment.description}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Yêu cầu

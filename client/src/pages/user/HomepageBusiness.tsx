@@ -5,7 +5,6 @@ import Footer from "../../components/Footer";
 export default function HomepageBusiness() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [companyName, setCompanyName] = useState("");
-
   // Function to toggle modal visibility
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
@@ -103,9 +102,7 @@ export default function HomepageBusiness() {
                   className="mr-2"
                 />
                 Thêm Doanh nghiệp
-              
               </button>
-              
             </div>
 
             <table className="min-w-full border-collapse  rounded-2xl ">
@@ -186,6 +183,7 @@ export default function HomepageBusiness() {
               className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-red-500 mb-4"
               placeholder="Công ty Cổ phần Rikkeisoft"
             />
+
             <div className="flex justify-end gap-3">
               <button
                 onClick={toggleModal}
@@ -200,10 +198,9 @@ export default function HomepageBusiness() {
                 className="bg-red-700 text-white px-4 py-2 rounded-md"
               >
                 <div className="flex gap-[6px]">
-                     <img src="../src/assets/icons/icon8.png" />
-                    <p className="text-white">Thêm Doanh nghiệp</p>
+                  <img src="../src/assets/icons/icon8.png" />
+                  <p className="text-white">Thêm Doanh nghiệp</p>
                 </div>
-               
               </button>
             </div>
           </div>
