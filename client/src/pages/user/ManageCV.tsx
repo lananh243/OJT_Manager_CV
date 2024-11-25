@@ -1,54 +1,130 @@
-import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { storage } from "../../config/firebase";
 import { useDispatch, useSelector } from "react-redux";
-import { addNewCv, getAllCandidateCv } from "../../services/cv.service";
+import {
+  addNewCv,
+  deleteCv,
+  getAllCandidateCv,
+} from "../../services/cv.service";
 import MenuCandidate from "@/components/MenuCandidate";
+import { Flex, Input, message, Modal, Select } from "antd";
+import { getAllCvLanguage } from "@/api/cvLanguageApi";
 
 export default function ManageCV() {
   const dispatch = useDispatch();
+
+  const [title, setTitle] = useState("");
+  const [error, setError] = useState("");
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const profileCandidateCv = useSelector(
     (state: any) => state.profileCv.profileCvs
   );
-  const [fileName, setFileName] = useState("");
 
   useEffect(() => {
     dispatch(getAllCandidateCv());
   }, [dispatch]);
 
-  const changeImage = async (e: any) => {
-    const selectedImage = e.target.files?.[0];
+  const [image, setImage] = useState(
+    "https://vnsteelthanglong.vn/core/img/default_image.png"
+  );
+  const changeImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    let selectedImage = e.target.files?.[0];
     if (selectedImage) {
-      const nameWithoutExtension = selectedImage.name.replace(/\.[^/.]+$/, "");
-      setFileName(nameWithoutExtension);
-
-      try {
-        const imageRef = ref(storage, `upload-image/${selectedImage.name}`);
-        const snapshot = await uploadBytes(imageRef, selectedImage);
-        const url = await getDownloadURL(snapshot.ref);
-
-        const newCvData = {
-          idUser: userData.id,
-          title: nameWithoutExtension,
-          bannerUrl: url,
-          createdAt: `${new Date().toLocaleDateString(
-            "vi-VN"
-          )} ${new Date().toLocaleTimeString("vi-VN")}`,
-          cvLanguage: "",
-          status: "pending",
-          updateAt: `${new Date().toLocaleDateString(
-            "vi-VN"
-          )} ${new Date().toLocaleTimeString("vi-VN")}`,
-          isMainCV: true,
-        };
-
-        await dispatch(addNewCv(newCvData));
-      } catch (error) {
-        console.log(error);
-      }
+      const imageRef = ref(storage, `upload-image/${selectedImage.name}`);
+      uploadBytes(imageRef, selectedImage).then((snapshot) => {
+        getDownloadURL(snapshot.ref).then((url) => {
+          setImage(url);
+        });
+      });
     }
+  };
+
+  const [cvLanguage, setCvLanguage] = useState([]);
+  const [selectedLanguage, setSelectedLanguage] = useState("");
+  const fetchDataCvLanguage = async () => {
+    try {
+      const response = await getAllCvLanguage();
+
+      const languageOptions = response.data.map((language: any) => ({
+        value: language.name,
+        label: language.name,
+      }));
+      setCvLanguage(languageOptions);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchDataCvLanguage();
+  }, []);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleCreate = async () => {
+    if (!title.trim()) {
+      setError("Tiêu đề CV không được để trống.");
+      return;
+    }
+
+    const newCv: any = {
+      idUser: userData.id,
+      title: title,
+      bannerUrl: image,
+      createdAt: new Date(),
+      cvLanguage: selectedLanguage,
+      status: "pending",
+      updateAt: new Date(),
+      isMainCV: true,
+    };
+
+    try {
+      await dispatch(addNewCv(newCv));
+      message.success("Thêm mới CV thành công !!");
+
+      setTitle("");
+      setSelectedLanguage("");
+      setImage("https://vnsteelthanglong.vn/core/img/default_image.png");
+      setError("");
+    } catch (error) {
+      console.log(error);
+    }
+
+    handleOk();
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+    setError("");
+  };
+
+  // Modal xóa
+  const [isModalOpenDelete, setIsModalOpenDelete] = useState(false);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const showModalDelete = (id: number) => {
+    setSelectedId(id);
+    setIsModalOpenDelete(true);
+  };
+
+  const handleAgree = () => {
+    if (selectedId !== null) {
+      dispatch(deleteCv(selectedId));
+    }
+    setIsModalOpenDelete(false);
+  };
+
+  const handleClose = () => {
+    setIsModalOpenDelete(false);
+    setSelectedId(null);
   };
   return (
     <>
@@ -65,11 +141,13 @@ export default function ManageCV() {
                 Hãy xem và cập nhật CV mới nhất của bạn.
               </p>
             </div>
-            <label className="ml-auto mr-14 flex items-center gap-2 bg-red-100 w-[149px] h-12 px-4 rounded-lg cursor-pointer">
-              <input type="file" onChange={changeImage} className="hidden" />
+            <div
+              onClick={showModal}
+              className="ml-auto mr-14 flex items-center gap-2 bg-red-100 w-[149px] h-12 px-4 rounded-lg cursor-pointer"
+            >
               <img src="../src/assets/icons/export.png" alt="" />
               <p className="text-red-700">Tải CV lên</p>
-            </label>
+            </div>
           </div>
 
           {/* Nội dung CV */}
@@ -96,11 +174,13 @@ export default function ManageCV() {
                   <p className="text-xs font-normal">
                     Cập nhật lần cuối {info.updateAt}
                   </p>
-                  <div className="flex justify-between items-center mt-4">
+                  <div className="flex justify-between items-center mt-3">
                     <div className="flex gap-4">
                       <a
                         href="https://f2-vn.joboko.com/202411/13/nguyen-thi-lan-anh_3071692_Joboko_5ef4e67ab5d4fed7_3071692.pdf?s=1731437191&_gl=1*q8izsz*_gcl_aw*R0NMLjE3MzEzOTgzMDYuQ2owS0NRaUE4OGE1QmhEUEFSSXNBRmo1OTVqX3hWbUwtbEwzbjBjTUhNZ0lneFpUempKekRGSHZMbTI5Sk9KRC01MlE1Uzk1cUIxLXpnc2FBaUFGRUFMd193Y0I.*_gcl_au*NzE3MDMxODA4LjE3MzEzOTc4ODI.*_ga*MTUwODA5MDcxNy4xNzMxMzk3ODgy*_ga_4J9J0KMYQD*MTczMTQzNjQ4NC40LjEuMTczMTQzNzE4OS4yMS4wLjA."
                         className="w-[75px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2"
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         <img
                           src="../src/assets/images/eye.svg"
@@ -109,9 +189,12 @@ export default function ManageCV() {
                         />
                         <span className="text-xs">Xem CV</span>
                       </a>
+
                       <a
                         href="https://f2-vn.joboko.com/202411/13/nguyen-thi-lan-anh_3071692_Joboko_5ef4e67ab5d4fed7_3071692.pdf?s=1731437191&_gl=1*q8izsz*_gcl_aw*R0NMLjE3MzEzOTgzMDYuQ2owS0NRaUE4OGE1QmhEUEFSSXNBRmo1OTVqX3hWbUwtbEwzbjBjTUhNZ0lneFpUempKekRGSHZMbTI5Sk9KRC01MlE1Uzk1cUIxLXpnc2FBaUFGRUFMd193Y0I.*_gcl_au*NzE3MDMxODA4LjE3MzEzOTc4ODI.*_ga*MTUwODA5MDcxNy4xNzMxMzk3ODgy*_ga_4J9J0KMYQD*MTczMTQzNjQ4NC40LjEuMTczMTQzNzE4OS4yMS4wLjA."
                         className="w-[85px] h-[24px] flex items-center justify-center bg-[#abaaaa] rounded-xl gap-2"
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
                         <svg
                           width="16"
@@ -135,12 +218,30 @@ export default function ManageCV() {
                         <span className="text-xs">Tải xuống</span>
                       </a>
                     </div>
-                    <button className="h-[24px] w-[24px] rounded-full bg-[#abaaaa] flex justify-center items-center">
+                    <button
+                      onClick={() => showModalDelete(info.id)}
+                      className="h-[24px] w-[24px] rounded-full bg-[#abaaaa] flex justify-center items-center"
+                    >
                       <img
                         src="../src/assets/images/trash.svg"
                         alt="Trash Icon"
                         className="w-[12px] h-[12px]"
                       />
+                    </button>
+                  </div>
+
+                  <div className="flex justify-center mt-3">
+                    <button
+                      className={`-mb-5 w-36 h-[28px] rounded-2xl ${
+                        info.status === "approved"
+                          ? "bg-green-400"
+                          : "bg-red-400"
+                      }`}
+                      disabled={info.status === "approved"}
+                    >
+                      {info.status === "approved"
+                        ? "Đã duyệt"
+                        : "Đang chờ duyệt"}
                     </button>
                   </div>
                 </div>
@@ -149,6 +250,61 @@ export default function ManageCV() {
           </div>
         </div>
       </div>
+      <Modal
+        title="Tạo CV Mới"
+        open={isModalOpen}
+        onOk={handleCreate}
+        onCancel={handleCancel}
+        okText="Tạo"
+        cancelText="Hủy"
+      >
+        <div>
+          <div>
+            <b>Ngôn ngữ</b>
+
+            <Flex className="mt-4">
+              <Select
+                placeholder="Chọn ngôn ngữ"
+                style={{ flex: 1 }}
+                options={cvLanguage}
+                value={selectedLanguage}
+                onChange={(value) => setSelectedLanguage(value)}
+              />
+            </Flex>
+          </div>
+          <div className="mt-4">
+            <b>Tiêu đề CV</b>
+            <Input
+              className="mt-4"
+              placeholder="Nhập tiêu đề"
+              value={title}
+              onChange={(e: any) => setTitle(e.target.value)}
+            />
+            {error && (
+              <div style={{ color: "red", marginTop: "8px" }}>{error}</div>
+            )}
+          </div>
+          <img src={image} alt="" className="w-24 h-16 mt-4" />
+          <div className="mt-3">
+            <b>File PDF</b>
+            <br />
+            <input className="mt-4" type="file" onChange={changeImage} />
+          </div>
+        </div>
+      </Modal>
+
+      {/* Modal Xóa cv Tải lên  */}
+
+      <Modal
+        title="Xóa CV"
+        open={isModalOpenDelete}
+        onOk={handleAgree}
+        onCancel={handleClose}
+        okText="Đồng ý"
+        cancelText="Hủy"
+      >
+        <p>Bạn có chắc chắn muốn CV này không?</p>
+      </Modal>
     </>
   );
 }

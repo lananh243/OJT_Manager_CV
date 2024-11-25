@@ -9,7 +9,7 @@ export default function MenuCandidate() {
   };
 
   const handlePersonalInfoClick = () => {
-    navigate("/changeinfo");
+    navigate("/private");
   };
 
   const handleManageCertificate = () => {

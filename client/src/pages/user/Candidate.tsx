@@ -15,7 +15,7 @@ export default function Candidate() {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortUsename, setSortUsename] = useState("");
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(2);
+  const [pageSize, setPageSize] = useState<number>(4);
   const [totalRecord, setTotalRecord] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(0);
 
@@ -92,6 +92,14 @@ export default function Candidate() {
     navigate(`/candidate-detail/${id}`);
     window.scrollTo(0, 0);
   };
+
+  // lấy những vị trí không trùng nhau ra
+  const uniquePosition = [...new Set(candidate.map((user: any) => user.skill))];
+
+  // lấy những kinh nghiệm không trùng nhau ra
+  const uniqueExperience = [
+    ...new Set(candidate.map((user: any) => user.experience)),
+  ];
   return (
     <div>
       <Header />
@@ -147,7 +155,7 @@ export default function Candidate() {
                           </div>
                         ),
                       },
-                      {
+                      ...uniquePosition.map((position) => ({
                         label: (
                           <div className="flex items-center">
                             <img
@@ -155,50 +163,11 @@ export default function Candidate() {
                               alt="briefcase icon"
                               className="w-[20px] h-[20px] mr-3"
                             />
-                            Project Manager
+                            {position}
                           </div>
                         ),
-                        value: "Project Manager",
-                      },
-                      {
-                        label: (
-                          <div className="flex items-center">
-                            <img
-                              src="../src/assets/images/briefcase.svg"
-                              alt="briefcase icon"
-                              className="w-[20px] h-[20px] mr-3"
-                            />
-                            Full-stack Developer
-                          </div>
-                        ),
-                        value: "Full-stack Developer",
-                      },
-                      {
-                        label: (
-                          <div className="flex items-center">
-                            <img
-                              src="../src/assets/images/briefcase.svg"
-                              alt="briefcase icon"
-                              className="w-[20px] h-[20px] mr-3"
-                            />
-                            Tester
-                          </div>
-                        ),
-                        value: "Tester",
-                      },
-                      {
-                        label: (
-                          <div className="flex items-center">
-                            <img
-                              src="../src/assets/images/briefcase.svg"
-                              alt="briefcase icon"
-                              className="w-[20px] h-[20px] mr-3"
-                            />
-                            Font-end Developer
-                          </div>
-                        ),
-                        value: "Font-end Developer",
-                      },
+                        value: position,
+                      })),
                     ]}
                   />
                 </div>
@@ -221,7 +190,7 @@ export default function Candidate() {
                           </div>
                         ),
                       },
-                      {
+                      ...uniqueExperience.map((experience: any) => ({
                         label: (
                           <div className="flex items-center">
                             <img
@@ -229,37 +198,11 @@ export default function Candidate() {
                               alt="briefcase icon"
                               className="w-[20px] h-[20px] mr-3"
                             />
-                            4 - 7 năm
+                            {experience}
                           </div>
                         ),
-                        value: "4 - 7 năm",
-                      },
-                      {
-                        label: (
-                          <div className="flex items-center">
-                            <img
-                              src="../src/assets/images/award.svg"
-                              alt="briefcase icon"
-                              className="w-[20px] h-[20px] mr-3"
-                            />
-                            3 - 5 năm
-                          </div>
-                        ),
-                        value: "3 - 5 năm",
-                      },
-                      {
-                        label: (
-                          <div className="flex items-center">
-                            <img
-                              src="../src/assets/images/award.svg"
-                              alt="briefcase icon"
-                              className="w-[20px] h-[20px] mr-3"
-                            />
-                            2 - 3 năm
-                          </div>
-                        ),
-                        value: "2 - 3 năm",
-                      },
+                        value: experience,
+                      })),
                     ]}
                   />
                 </div>
@@ -343,7 +286,6 @@ export default function Candidate() {
                       ? new Date().getFullYear() -
                         parseInt(user.dateOfBirth.split("/")[2], 10)
                       : "N/A"}
-                    {}
                     tuổi
                   </p>
                 </div>

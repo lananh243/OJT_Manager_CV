@@ -9,14 +9,14 @@ export default function ClientLayout() {
 
   useEffect(() => {
     if (userLogin?.role !== "candidate") {
-      navigate("/login");
+      navigate("/403");
     }
   });
 
   return (
     <>
       <Header />
-      {userLogin?.role !== "candidate" ? navigate("/login") : <Outlet />}
+      {userLogin?.role !== "candidate" ? navigate("/403") : <Outlet />}
       <Footer />
     </>
   );

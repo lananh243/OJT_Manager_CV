@@ -4,7 +4,7 @@ import Header from "../../components/Header";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { getDetailCandidate } from "../../services/candidate.service";
-import axios from "axios";
+import { getAllProfileCv } from "@/api/profileCvApi";
 
 export default function CandidateDetail() {
   const { id } = useParams();
@@ -18,7 +18,7 @@ export default function CandidateDetail() {
 
   const fetchDataCV = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/profile-cv");
+      const response = await getAllProfileCv();
       setProfileCV(response.data);
     } catch (error) {
       console.log(error);
@@ -42,7 +42,7 @@ export default function CandidateDetail() {
   return (
     <div>
       <Header />
-      <div className="w-[1270px] h-[204px] m-auto mt-[48px]">
+      <div className="w-[1270px] m-auto mt-[48px]">
         <div className="flex justify-between">
           <div className="flex gap-6">
             <img
@@ -129,7 +129,7 @@ export default function CandidateDetail() {
           />
           <p className="text-xl text-[#2D2C2C] font-semibold">Danh sách CV</p>
         </div>
-        {/* <div className="grid grid-cols-4 gap-x-6 mt-6">
+        <div className="grid grid-cols-4 gap-x-6 mt-6">
           {profileCV.map((info: any) => (
             <div
               key={info.id}
@@ -143,10 +143,10 @@ export default function CandidateDetail() {
               />
               <div className="absolute inset-0 flex flex-col justify-end bg-black bg-opacity-40 text-white p-4 border border-transparent rounded-md">
                 <h2 className="text-base font-semibold w-[227px]">
-                  {info.cv.title}
+                  {info.title}
                 </h2>
                 <p className="text-xs font-normal">
-                  Cập nhật lần cuối {info.cv.updateDate}
+                  Cập nhật lần cuối {info.updateAt}
                 </p>
                 <div className="flex justify-between items-center mt-4">
                   <div className="flex gap-4">
@@ -198,9 +198,9 @@ export default function CandidateDetail() {
               </div>
             </div>
           ))}
-        </div> */}
+        </div>
       </div>
-      <div className="mt-[630px]">
+      <div className="mt-[80px]">
         <Footer />
       </div>
     </div>

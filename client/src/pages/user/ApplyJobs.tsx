@@ -11,6 +11,7 @@ import { Job } from "@/interface/job/job";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { addToApply } from "@/services/interviewBooking.service";
+import { HeartFilled, HeartOutlined } from "@ant-design/icons";
 
 export default function ApplyJobs() {
   const [listJob, setListJob] = useState<Job[]>([]);
@@ -89,7 +90,7 @@ export default function ApplyJobs() {
   };
 
   const navigate = useNavigate();
-  const handleDetaiJob = (id: number) => {
+  const handleDetailJob = (id: number) => {
     navigate(`/job-detail/${id}`);
     window.scrollTo(0, 0);
   };
@@ -97,16 +98,14 @@ export default function ApplyJobs() {
   const [viewMode, setViewMode] = useState("listView");
 
   const dispatch = useDispatch();
-  const userData = JSON.parse(localStorage.getItem("user") || "[]");
-  const jobSaved = useSelector((state: any) => state.jobSaved.jobsSaved);
-  console.log(jobSaved);
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const jobSaved = useSelector((state: any) => state.jobSaved.jobSaved);
 
   useEffect(() => {
-    if (userData.id) {
-      dispatch(getJobSavedById(userData.id));
-    }
-  }, [dispatch, userData.id]);
+    dispatch(getJobSavedById());
+  }, [dispatch]);
 
+  const [savedJobs, setSavedJobs] = useState<any[]>([]);
   const handleAddJobToSave = async (job: Job) => {
     const existJob = jobSaved.find((item: any) => item.id === job.id);
     if (!existJob) {
@@ -117,6 +116,7 @@ export default function ApplyJobs() {
 
       try {
         await dispatch(addToJobSaved(newJobSaved));
+        setSavedJobs((prev) => [...prev, job.id]);
         message.success("Lưu công việc thành công !!");
       } catch (error) {
         console.log(error);
@@ -137,11 +137,14 @@ export default function ApplyJobs() {
   const interviewBookingJob = useSelector(
     (state: any) => state.interviewBooking.interviewBooking
   );
+
   const handleAddJobToApply = async (booking: any) => {
     const exisJobAndBooking = interviewBookingJob.find(
       (item: any) => item.job.id === booking.id
     );
-    console.log(exisJobAndBooking);
+
+    console.log("booking apply: ", booking);
+
     if (!exisJobAndBooking) {
       const newInterviewBooking = {
         idUser: userData.id,
@@ -181,9 +184,9 @@ export default function ApplyJobs() {
           />
         </div>
         <div className="w-[1270px] m-auto mt-[60px]">
-          <div className="flex justify-between">
-            <div className="w-[1070px] flex justify-between">
-              <div className="relative w-[583px]">
+          <div className="flex flex-wrap justify-between items-center gap-4 md:gap-6">
+            <div className="w-full md:w-auto flex flex-wrap justify-between items-center gap-4 md:gap-6">
+              <div className="relative w-full md:w-[583px]">
                 <Input
                   type="text"
                   className="w-full h-[48px] pl-10 pr-20 border rounded-md"
@@ -196,17 +199,17 @@ export default function ApplyJobs() {
                   alt="icon"
                   className="absolute top-1/2 left-3 transform -translate-y-1/2 w-[20px] h-[20px]"
                 />
-
                 <img
                   src="../src/assets/images/straightLine.svg"
                   alt=""
                   className="pl-7 absolute top-[30px]"
                 />
               </div>
-              <div className="relative">
+
+              <div className="relative w-full md:w-auto">
                 <Select
                   value={filterByProfession}
-                  className="w-[230px] h-[48px] rounded-md bg-[#FFFFFF]"
+                  className="w-full md:w-[230px] h-[48px] rounded-md bg-[#FFFFFF]"
                   onChange={(value) => setFilterByProfession(value)}
                   options={[
                     {
@@ -216,7 +219,7 @@ export default function ApplyJobs() {
                           <img
                             src="../src/assets/images/briefcase.svg"
                             alt="icon"
-                            className=" w-[20px] h-[20px] mr-3"
+                            className="w-[20px] h-[20px] mr-3"
                           />
                           Tất cả các ngành nghề
                         </div>
@@ -229,7 +232,7 @@ export default function ApplyJobs() {
                           <img
                             src="../src/assets/images/briefcase.svg"
                             alt="icon"
-                            className=" w-[20px] h-[20px] mr-3"
+                            className="w-[20px] h-[20px] mr-3"
                           />
                           {profession}
                         </div>
@@ -239,10 +242,10 @@ export default function ApplyJobs() {
                 />
               </div>
 
-              <div className="relative ">
+              <div className="relative w-full md:w-auto">
                 <Select
                   value={filterByAddress}
-                  className="w-[205px] h-[48px] rounded-md bg-[#FFFFFF]"
+                  className="w-full md:w-[205px] h-[48px] rounded-md bg-[#FFFFFF]"
                   onChange={(value) => setFilterByAddress(value)}
                   options={[
                     {
@@ -278,11 +281,12 @@ export default function ApplyJobs() {
 
             <button
               onClick={handleSearchClick}
-              className="w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white"
+              className="w-full md:w-[140px] h-[48px] bg-[#AB1F24] text-lg rounded-md font-semibold text-white"
             >
               Tìm kiếm
             </button>
           </div>
+
           <div className="flex justify-between mt-[48px] h-[56px] ">
             <h1 className="text-2xl font-bold">Tất cả việc làm</h1>
             <div className="flex items-center">
@@ -331,7 +335,7 @@ export default function ApplyJobs() {
                     <div className="h-[160px] pt-[20px] p-4 flex">
                       <div
                         className="w-[120px] mr-6"
-                        onClick={() => handleDetaiJob(job.id)}
+                        onClick={() => handleDetailJob(job.id)}
                       >
                         <img
                           src={job.thumbnail}
@@ -341,7 +345,7 @@ export default function ApplyJobs() {
                       </div>
                       <div className="flex-grow">
                         <div>
-                          <p className="text-[#AB1F24] text-2xl font-semibold">
+                          <p className="text-[#AB1F24] text-xl font-bold">
                             {job.title}
                           </p>
                           <div className="flex flex-wrap gap-2">
@@ -427,7 +431,11 @@ export default function ApplyJobs() {
                             onClick={() => handleAddJobToSave(job)}
                             className="w-[40px] h-[40px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm"
                           >
-                            <img src="../src/assets/images/heart.svg" alt="" />
+                            {savedJobs.includes(job.id) ? (
+                              <HeartFilled style={{ color: "red" }} />
+                            ) : (
+                              <HeartOutlined />
+                            )}
                           </button>
                         </div>
                       </div>
@@ -447,7 +455,7 @@ export default function ApplyJobs() {
                   <div className="flex gap-5">
                     <div
                       className="w-36"
-                      onClick={() => handleDetaiJob(job.id)}
+                      onClick={() => handleDetailJob(job.id)}
                     >
                       <img src={job.thumbnail} alt="" />
                     </div>

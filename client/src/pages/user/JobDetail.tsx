@@ -2,16 +2,18 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getDetailJob } from "../../services/job.service";
 import {
   addToJobSaved,
   getJobSavedById,
 } from "../../services/jobSaved.service";
+import { filterJobsByEnterprise } from "@/api/jobApi";
 
 export default function JobDetail() {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const [relatedJobs, setRelatedJobs] = useState([]);
 
   useEffect(() => {
     if (id) {
@@ -55,6 +57,21 @@ export default function JobDetail() {
       alert("Đã tồn tại trong yêu thích");
     }
   };
+  // Lấy công việc liên quan
+  const fetchRelatedJobs = async (enterpriseId: number) => {
+    try {
+      const response = await filterJobsByEnterprise(enterpriseId);
+      setRelatedJobs(response.data);
+    } catch (error) {
+      console.error("Error fetching related jobs:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (jobDetail && jobDetail.enterprise?.id) {
+      fetchRelatedJobs(jobDetail.enterprise.id);
+    }
+  }, [jobDetail]);
 
   if (!jobDetail) {
     return <p>Loading...</p>;
@@ -504,63 +521,89 @@ export default function JobDetail() {
           </div>
           <div>
             <h1 className="text-xl font-semibold">Việc làm liên quan</h1>
-            <div className="mt-[24px] w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5">
-              <div className="flex gap-5 ">
-                <div className="w-36">
-                  <img src="../src/assets/images/Goup2-IMG.png" alt="" />
-                </div>
-                <div className="w-full">
-                  <h1 className="font-semibold text-lg w-[256px]">
-                    Senior Java and zOS SW Engineers
-                  </h1>
-                  <button className="mt-3 w-[63px] h-[26px] bg-[#FEF3F2] text-[#B42318] rounded-2xl font-medium">
-                    Senior
-                  </button>
-                </div>
+            {relatedJobs.length > 0 ? (
+              <div>
+                {relatedJobs.map((job: any) => (
+                  <div className="mt-[24px] w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5">
+                    <div className="flex gap-5 ">
+                      <div className="w-36">
+                        <img src={job.thumbnail} alt="" />
+                      </div>
+                      <div className="w-full">
+                        <h1 className="font-semibold text-lg w-[256px]">
+                          {job.title}
+                        </h1>
+                        <div className="flex flex-wrap gap-2">
+                          {job.positionEmployee.map(
+                            (position: any, index: number) => (
+                              <button
+                                key={index}
+                                className={`mt-3 h-[26px] rounded-2xl font-medium ${
+                                  position === "Senior"
+                                    ? "w-[63px] bg-[#FEF3F2] text-[#B42318]"
+                                    : position === "Fresher"
+                                    ? "w-[70px] bg-[#ECFDF3] text-[#027A48]"
+                                    : position === "Junior"
+                                    ? "w-[62px] bg-[#EEF4FF] text-[#6941C6]"
+                                    : position === "Middle"
+                                    ? "w-[66px] bg-[#FFF6ED] text-[#C4320A]"
+                                    : "w-[27px] bg-[#DDDDDD] text-[#676767] rounded-full"
+                                }`}
+                              >
+                                {position}
+                              </button>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex gap-5 pt-4">
+                      <div className="flex gap-2 items-center">
+                        <img
+                          src="../src/assets/images/money.svg"
+                          alt=""
+                          className="w-6 h-6"
+                        />
+                        <p className="text-[#3D3D3D] whitespace-nowrap">
+                          {job.salaryFrom} - {job.salaryTo} man
+                        </p>
+                      </div>
+                      <div className="flex gap-2 items-center">
+                        <img src={job.flagImage} alt="" className="w-6 h-6" />
+                        <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                          {job.address}
+                        </p>
+                      </div>
+                      <div className="flex gap-2 items-center">
+                        <img
+                          src="../src/assets/images/briefcase.png"
+                          alt=""
+                          className="w-6 h-6"
+                        />
+                        <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
+                          {job.type}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="pt-4 flex justify-between">
+                      <span className=" text-[#848484] font-normal text-sm whitespace-nowrap">
+                        Cập nhật 3 giờ trước - Còn <b>10</b> ngày để ứng tuyển
+                      </span>
+                      <button className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
+                        <img
+                          src="../src/assets/images/heart.svg"
+                          alt=""
+                          className="w-[16px] h-[16px]"
+                        />
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div className="flex gap-5 pt-4">
-                <div className="flex gap-2 items-center">
-                  <img
-                    src="../src/assets/images/money.svg"
-                    alt=""
-                    className="w-6 h-6"
-                  />
-                  <p className="text-[#3D3D3D] whitespace-nowrap">Thỏa thuận</p>
-                </div>
-                <div className="flex gap-2 items-center">
-                  <img
-                    src="../src/assets/images/US.svg"
-                    alt=""
-                    className="w-6 h-6"
-                  />
-                  <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                    Mỹ
-                  </p>
-                </div>
-                <div className="flex gap-2 items-center">
-                  <img
-                    src="../src/assets/images/briefcase.png"
-                    alt=""
-                    className="w-6 h-6"
-                  />
-                  <p className="text-[#3D3D3D] font-normal whitespace-nowrap">
-                    Toàn thời gian
-                  </p>
-                </div>
-              </div>
-              <div className="pt-4 flex justify-between">
-                <span className=" text-[#848484] font-normal text-sm whitespace-nowrap">
-                  Cập nhật 3 giờ trước - Còn <b>10</b> ngày để ứng tuyển
-                </span>
-                <button className="w-[32px] h-[32px] bg-[#ffffff] flex justify-center items-center rounded-md border-[#DDDDDD] border shadow-sm">
-                  <img
-                    src="../src/assets/images/heart.svg"
-                    alt=""
-                    className="w-[16px] h-[16px]"
-                  />
-                </button>
-              </div>
-            </div>
+            ) : (
+              <p>Không có công việc liên quan.</p>
+            )}
+
             <div className="mt-[24px] w-[407px] h-[230px] bg-[#ffffff] rounded-md border p-5">
               <div className="flex gap-5 ">
                 <div className="w-36">

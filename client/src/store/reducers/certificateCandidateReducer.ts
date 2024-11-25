@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { addCertificateToCandidate, getAllCandidateCertificate } from "../../services/certificate.service";
+import { addCertificateToCandidate, getAllCandidateCertificate, updateCertificateToCandidate } from "../../services/certificate.service";
 
 const candidateCertificateReducer = createSlice({
     name: "certificates",
@@ -13,6 +13,14 @@ const candidateCertificateReducer = createSlice({
             })
             .addCase(addCertificateToCandidate.fulfilled, (state: any, action) => {
                 state.certificates.push(action.payload)
+            })
+            .addCase(updateCertificateToCandidate.fulfilled, (state: any, action) => {
+                const index = state.certificates.findIndex((certificate: any) => {
+                    return certificate.id === action.payload.id
+                })
+                if (index !== -1) {
+                    state.certificates[index] = action.payload
+                }
             })
     },
 })

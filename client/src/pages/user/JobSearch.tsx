@@ -11,6 +11,8 @@ import { Input, message, Select } from "antd";
 import { Job } from "src/interface/job/job";
 import { functionOfJob } from "@/api/jobApi";
 import { addToApply } from "@/services/interviewBooking.service";
+import { getAllCandidateCv } from "@/services/cv.service";
+import { useNavigate } from "react-router-dom";
 
 export default function JobSearch() {
   const [allJob, setAllJob] = useState<Job[]>([]);
@@ -20,18 +22,25 @@ export default function JobSearch() {
   const [filterByProfession, setFilterByProfession] = useState("");
   const [sortCreationDate, setSortCreationDate] = useState("");
   const dispatch = useDispatch();
-  let userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const jobSaved = useSelector((state: any) => state.jobSaved.jobSaved);
-  console.log(jobSaved);
+  const profileCandidateCv = useSelector(
+    (state: any) => state.profileCv.profileCvs
+  );
+
+  console.log("111111111111", allJob);
+
+  useEffect(() => {
+    dispatch(getAllCandidateCv());
+  }, [dispatch]);
+  console.log("profile", profileCandidateCv);
 
   const interviewBookingJob = useSelector(
     (state: any) => state.interviewBooking.interviewBooking
   );
   useEffect(() => {
-    if (userData.id) {
-      dispatch(getJobSavedById(userData.id));
-    }
-  }, [dispatch, userData.id]);
+    dispatch(getJobSavedById());
+  }, [dispatch]);
 
   const handleAddJobToSave = async (job: Job) => {
     const existJob = jobSaved.find((item: any) => item?.jobs.id === job.id);
@@ -55,6 +64,20 @@ export default function JobSearch() {
   };
 
   const handleAddJobToApply = async (booking: any) => {
+    if (!profileCandidateCv || profileCandidateCv.length === 0) {
+      message.warning("Vui lòng tải CV lên trước khi ứng tuyển công việc!");
+      return;
+    }
+
+    const pendingCv = profileCandidateCv.some(
+      (cv: any) => cv.status === "pending"
+    );
+    if (pendingCv) {
+      message.warning(
+        "Vui lòng chờ CV được duyệt trước khi ứng tuyển công việc!"
+      );
+      return;
+    }
     const exisJobAndBooking = interviewBookingJob.find(
       (item: any) => item.job.id === booking.id
     );
@@ -126,6 +149,12 @@ export default function JobSearch() {
   const uniqueProfession = [
     ...new Set(allJob.map((job: any) => job.profession)),
   ];
+
+  const navigate = useNavigate();
+  const handleDetailJob = (id: number) => {
+    navigate(`/job-detail/${id}`);
+    window.scroll(0, 0);
+  };
   return (
     <div className="min-h-screen">
       <Header />
@@ -290,7 +319,10 @@ export default function JobSearch() {
                 className="flex justify-between items-center border mt-[22px] rounded-md"
               >
                 <div className="h-[160px] pt-[20px] p-4 flex">
-                  <div className="w-[120px] mr-6">
+                  <div
+                    className="w-[120px] mr-6"
+                    onClick={() => handleDetailJob(job.id)}
+                  >
                     <img
                       src={job.thumbnail}
                       alt=""
@@ -299,7 +331,7 @@ export default function JobSearch() {
                   </div>
                   <div className="flex-grow">
                     <div>
-                      <p className="text-[#AB1F24] text-xl font-semibold">
+                      <p className="text-[#AB1F24] text-xl font-bold">
                         {job.title}
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -400,7 +432,7 @@ export default function JobSearch() {
                 className="w-[405px] h-[230px] bg-[#ffffff] rounded-md border p-5"
               >
                 <div className="flex gap-5">
-                  <div className="w-36">
+                  <div className="w-36" onClick={() => handleDetailJob(job.id)}>
                     <img src={job.thumbnail} alt="" />
                   </div>
                   <div className="w-full">
